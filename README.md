@@ -28,4 +28,4 @@ Product Discovery for H1 2027 focused on one funnel problem for young shoppers o
 - **Root cause:** shipping fees on small baskets. 78% of 18-24 carts sit below the 200k free-shipping threshold; checkout jumps from about 40% to 66% across it. Vouchers, payment, cancellations and delivery time were ruled out.
 - **Opportunity:** closing half the gap adds about 10,000 orders a month (+11%).
 
-Details: [analysis/README.md](analysis/README.md) · [full report (VN)](analysis/reports/Shopee_Shipping_Hypothesis.pdf) · [short report (EN)](analysis/reports/Shopee_Shipping_Hypothesis_EN.pdf) · [executive summary deck](deliverables/exec-summary/Shopee_ExecSummary_VN.pdf)
+Details: [analysis/README.md](analysis/README.md) · [full report (VN)](analysis/reports/SAIGONESE_DataAnalysis.pdf) · [short report (EN)](analysis/reports/Shopee_Shipping_Hypothesis_EN.pdf) · [executive summary deck](deliverables/exec-summary/Shopee_ExecSummary_VN.pdf)

@@ -4,7 +4,7 @@ Source for every number: Case dataset (simulated), `data/raw/Shopee_Case_Dataset
 
 | Path | What it is |
 |---|---|
-| `notebooks/Shopee_Shipping_Hypothesis.ipynb` | Full analysis in Vietnamese: cleaning, EDA, funnel, hypothesis tests, alternatives, regression, survey, sizing |
+| `notebooks/SAIGONESE_DataAnalysis.ipynb` | Full analysis in Vietnamese: cleaning, EDA, funnel, hypothesis tests, alternatives, regression, survey, sizing, solution directions, follow-up survey (appendix) |
 | `notebooks/Shopee_Shipping_Hypothesis_EN.ipynb` | Shorter English version |
 | `reports/` | HTML and PDF exports of both notebooks (PDF without code) |
 | `charts/` | Chart images exported from the Vietnamese notebook |
