@@ -136,6 +136,13 @@ button.ship{width:100%;text-align:left}
 .cart-tip .chev{width:16px;height:16px;color:#B5B5B5}
 .cart-tip b{color:var(--ink);font-weight:600}
 .obanner{background:#26AA99;color:#fff;padding:16px 16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.obanner.warn{background:var(--orange);display:block}
+.ob-acts{display:flex;gap:8px;margin-top:12px}
+.ob-acts button{flex:1;height:36px;border:1px solid rgba(255,255,255,.85);border-radius:2px;color:#fff;font-size:13px;font-weight:600}
+.ob-acts button.pri{background:#fff;color:var(--orange);border-color:#fff}
+.kv2.dec{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0 4px;font-size:13.5px}
+.kv2.dec dd{text-align:right}
+.kv2.dec s{color:var(--muted)}
 .obanner h3{font-size:15px;font-weight:600}
 .obanner p{font-size:12.5px;opacity:.92;margin-top:3px}
 .obanner svg.i{width:40px;height:40px;stroke-width:1.3;opacity:.9}
@@ -432,7 +439,8 @@ body.playing #stopFloat{display:inline-flex}
 <script>
 /* ============ constants ============ */
 const FEE = 23000, FREE = 200000, HOLD_DAYS = 5;
-const START = () => new Date(2026, 11, 9, 10, 0); // Wed 9 Dec 2026, 10:00
+const START = () => new Date(2026, 11, 8, 10, 0); // Tue 8 Dec 2026, 10:00
+const WAIT_FEE = 15000; // reduced fee when a parcel stays under 200,000 after waiting
 
 const PRODUCTS = {
   p1:{shop:'s1', price:59000, orig:79000, sold:'12,4k', rating:'4.9', reviews:'3,2k',
@@ -693,6 +701,88 @@ Object.assign(T.vi, {
   how3:'Kiện từ ₫200.000: hoàn phí ship đã trả. Dưới mức đó: chỉ trả một lần phí cho cả kiện.',
   how4:'Không cần mua thêm. Đến ngày vẫn giao, và bạn hủy được bất kỳ đơn nào trước giờ chốt.'
 });
+Object.assign(T.en, {
+  s4:'<b>Place the order.</b> Shipping is ₫0 now; it is settled at the cut-off.',
+  s5:'<b>Three days later.</b> Fast-forward to Friday morning.', s5b:'Fast-forward to Friday',
+  s7:'<b>Open My purchases.</b> The parcel passed ₫200,000, so shipping is free.',
+  s8:'<b>Saturday 23:59 cut-off.</b> The parcel ships free. Under ₫200,000 she would choose: ship for ₫15,000 or cancel.',
+  try1:'Cancel the face-wash order, then pass the cut-off: the parcel is under ₫200,000, so she chooses to ship for ₫15,000 or cancel.',
+  try2:'Demo 2 plays that path end to end.',
+  rules:'<code>parcel value = item prices of all orders in it</code><br><code>at checkout: shipping = 0</code><br><code>at cut-off: value ≥ 200,000 → free</code><br><code>otherwise → ship for 15,000 or cancel</code><br>Waiting up to 5 days earns a lower fee than the standard ₫23,000. Vouchers never lower the parcel value.',
+  bPhase:'Parcel status', ph_open:'Collecting', ph_decide:'Needs decision', ph_settled:'Shipped', ph_delivered:'Delivered', ph_void:'Cancelled',
+  bPaid:'Shipping paid', bDue:'Shipping at cut-off',
+  stRowSub:'Wait up to 5 days for one parcel · free from ₫200,000, ₫15,000 otherwise',
+  hintPaid:'Shipping ~<b>{fee}</b> ({pct}% of items). Can wait a few days? One parcel: free from ₫200,000, otherwise ₫15,000',
+  noteNew:'₫0 now. Free if your parcel reaches ₫200,000 by {cut}. Otherwise you choose: ship for {fee} or cancel.',
+  noteFree:'Free shipping: the parcel is over ₫200,000.', noteUnder:'If it stays under ₫200,000: ship for {fee} or cancel.',
+  noteJoin:'Ships with order #{n} · parcel {val}.',
+  cutLine:'Cut-off {cut}. Free from ₫200,000; under that, ship for {fee} or cancel.',
+  stSheetSub:'Pick a delivery day within 5 days. Orders placed until the cut-off ship together.',
+  pReached:'Parcel passed ₫200,000: shipping is free',
+  meterCap:'Order what you need before {cut}. If it stays under ₫200,000, you choose: ship for {fee} or cancel.',
+  bFreeH:'Free shipping unlocked · arrives {day}', bPackedPaid:'Shipped for {fee} instead of ₫23,000 per order', bPackedFree:'Free shipping: parcel over ₫200,000',
+  shipFreeLbl:'Free', shipUnderLbl:'{fee} or cancel', shipDecideLbl:'Your choice', tShipEnd:'Shipping at cut-off', tShipFinal:'Shipping charged',
+  bDecideH:'Your parcel stayed under ₫200,000', bDecideP:'Parcel value {v}. Because you waited, shipping is {fee} instead of {std}.',
+  decBody:'Nothing else was added before the cut-off. Because you waited, you can ship it for {fee} instead of {std}, or cancel and get a full refund.',
+  decStd:'Standard shipping', decNow:'Shipping Together rate', decShip:'Ship for {fee}', decCancel:'Cancel order',
+  decShipDone:'{fee} shipping charged · parcel on the way', decCancelDone:'Orders cancelled · full refund to ShopeePay',
+  decideFirst:'Choose to ship or cancel first', noOpen:'No parcel is collecting orders', settledFree:'Cut-off passed · parcel ships free',
+  cxDrop:'Your parcel drops below ₫200,000. At the cut-off you choose: ship for {fee} or cancel.',
+  how1:'Pick a delivery day within 5 days at checkout. You pay for the items now; shipping is ₫0 for now.',
+  how2:'Anything you order before the cut-off (the night before delivery) goes in the same parcel.',
+  how3:'Parcel worth ₫200,000 or more: free shipping.',
+  how4:'Under ₫200,000 at the cut-off: ship it for ₫15,000 instead of ₫23,000, or cancel for a full refund. Nobody asks you to buy more.',
+  d6:'Shipping ₫0 now. If the parcel reaches ₫200,000 by Saturday 23:59, it ships free.',
+  d8:'Three days later: Friday morning.', d12:'My purchases: the parcel passed ₫200,000, so shipping is free.',
+  d13:'The Saturday 23:59 cut-off passes. The parcel ships free.', d15:'Two real needs, one parcel, ₫0 shipping instead of ₫46,000.',
+  e1:'Scenario 2: Linh orders only the shampoo and picks Sunday delivery.', e2:'Shipping is ₫0 now.',
+  e3:'Nothing else comes up. Fast-forward past the Saturday cut-off.',
+  e4:'The parcel stayed at ₫59,000. Because she waited, shipping is ₫15,000 instead of ₫23,000. She could also cancel.',
+  e5:'She still needs the shampoo, so she ships it for ₫15,000.',
+  e6:'Sunday: it arrives. She paid ₫8,000 less for shipping and was never pushed to buy more.',
+  demoPlay:'Demo 1 · parcel reaches ₫200k', demoPlay2:'Demo 2 · parcel stays under ₫200k'
+});
+Object.assign(T.vi, {
+  s4:'<b>Đặt hàng.</b> Phí ship ₫0 lúc này, tính khi chốt đơn.',
+  s5:'<b>Ba ngày sau.</b> Tua tới sáng thứ Sáu.', s5b:'Tua tới thứ Sáu',
+  s7:'<b>Mở Đơn mua.</b> Kiện đã vượt ₫200.000 nên được freeship.',
+  s8:'<b>Chốt đơn 23:59 thứ Bảy.</b> Kiện giao miễn phí. Nếu dưới ₫200.000, Linh chọn: giao với ₫15.000 hoặc hủy.',
+  try1:'Hủy đơn sữa rửa mặt rồi qua giờ chốt: kiện dưới ₫200.000, Linh chọn giao với ₫15.000 hoặc hủy.',
+  try2:'Demo 2 chạy trọn nhánh này.',
+  rules:'<code>giá trị kiện = tổng giá sản phẩm các đơn trong kiện</code><br><code>khi thanh toán: phí ship = 0</code><br><code>khi chốt: giá trị ≥ 200.000 → miễn phí</code><br><code>nếu không → giao với 15.000 hoặc hủy</code><br>Chờ tối đa 5 ngày được phí thấp hơn mức tiêu chuẩn ₫23.000. Voucher không làm giảm giá trị kiện.',
+  bPhase:'Trạng thái kiện', ph_open:'Đang gom', ph_decide:'Chờ quyết định', ph_settled:'Đang giao', ph_delivered:'Đã giao', ph_void:'Đã hủy',
+  bPaid:'Phí ship đã trả', bDue:'Phí ship khi chốt',
+  stRowSub:'Chờ tối đa 5 ngày, giao một kiện · miễn phí từ ₫200.000, nếu không ₫15.000',
+  hintPaid:'Phí ship ~<b>{fee}</b> ({pct}% giá trị hàng). Chờ được vài ngày? Một kiện: miễn phí từ ₫200.000, nếu không ₫15.000',
+  noteNew:'₫0 lúc này. Miễn phí nếu kiện đạt ₫200.000 trước {cut}. Nếu không, bạn chọn: giao với {fee} hoặc hủy.',
+  noteFree:'Miễn phí vận chuyển: kiện trên ₫200.000.', noteUnder:'Nếu vẫn dưới ₫200.000: giao với {fee} hoặc hủy.',
+  noteJoin:'Đi cùng đơn #{n} · kiện {val}.',
+  cutLine:'Chốt đơn {cut}. Miễn phí từ ₫200.000; dưới mức đó, giao với {fee} hoặc hủy.',
+  stSheetSub:'Chọn ngày nhận trong vòng 5 ngày. Các đơn đặt trước giờ chốt giao chung.',
+  pReached:'Kiện đã vượt ₫200.000: miễn phí vận chuyển',
+  meterCap:'Cần gì thì đặt trước {cut}. Nếu vẫn dưới ₫200.000, bạn chọn: giao với {fee} hoặc hủy.',
+  bFreeH:'Đã được miễn phí ship · giao {day}', bPackedPaid:'Giao với {fee} thay vì ₫23.000 mỗi đơn', bPackedFree:'Miễn phí vận chuyển: kiện trên ₫200.000',
+  shipFreeLbl:'Miễn phí', shipUnderLbl:'{fee} hoặc hủy', shipDecideLbl:'Bạn chọn', tShipEnd:'Phí ship khi chốt', tShipFinal:'Phí ship đã tính',
+  bDecideH:'Kiện của bạn chưa đạt ₫200.000', bDecideP:'Giá trị kiện {v}. Vì bạn đã chờ, phí ship chỉ {fee} thay vì {std}.',
+  decBody:'Không có đơn nào thêm trước giờ chốt. Vì bạn đã chờ, bạn có thể giao với {fee} thay vì {std}, hoặc hủy và được hoàn tiền toàn bộ.',
+  decStd:'Phí giao tiêu chuẩn', decNow:'Phí Gom Đơn', decShip:'Giao với {fee}', decCancel:'Hủy đơn',
+  decShipDone:'Đã tính {fee} phí ship · kiện đang giao', decCancelDone:'Đã hủy đơn · hoàn toàn bộ về ShopeePay',
+  decideFirst:'Hãy chọn giao hoặc hủy trước', noOpen:'Chưa có kiện đang gom', settledFree:'Đã chốt đơn · kiện được miễn phí ship',
+  cxDrop:'Kiện sẽ xuống dưới ₫200.000. Khi chốt đơn, bạn chọn: giao với {fee} hoặc hủy.',
+  how1:'Chọn ngày nhận trong vòng 5 ngày khi thanh toán. Bạn trả tiền hàng ngay; phí ship tạm thời ₫0.',
+  how2:'Mọi đơn đặt trước giờ chốt (tối hôm trước ngày giao) đi chung một kiện.',
+  how3:'Kiện từ ₫200.000: miễn phí vận chuyển.',
+  how4:'Dưới ₫200.000 khi chốt: giao với ₫15.000 thay vì ₫23.000, hoặc hủy và được hoàn tiền toàn bộ. Không ai bắt bạn mua thêm.',
+  d6:'Phí ship ₫0 lúc này. Nếu kiện đạt ₫200.000 trước 23:59 thứ Bảy, kiện được miễn phí.',
+  d8:'Ba ngày sau: sáng thứ Sáu.', d12:'Đơn mua: kiện đã vượt ₫200.000 nên được miễn phí ship.',
+  d13:'Qua giờ chốt 23:59 thứ Bảy. Kiện được giao miễn phí.', d15:'Hai nhu cầu thật, một kiện, phí ship ₫0 thay vì ₫46.000.',
+  e1:'Kịch bản 2: Linh chỉ đặt dầu gội và chọn nhận Chủ nhật.', e2:'Phí ship ₫0 lúc này.',
+  e3:'Không phát sinh nhu cầu nào khác. Tua qua giờ chốt thứ Bảy.',
+  e4:'Kiện vẫn ₫59.000. Vì đã chờ, phí ship chỉ ₫15.000 thay vì ₫23.000. Linh cũng có thể hủy.',
+  e5:'Linh vẫn cần dầu gội nên chọn giao với ₫15.000.',
+  e6:'Chủ nhật: nhận hàng. Linh trả ít hơn ₫8.000 phí ship và không bị ép mua thêm.',
+  demoPlay:'Demo 1 · kiện đạt ₫200k', demoPlay2:'Demo 2 · kiện dưới ₫200k'
+});
 function t(k, vars){ let s = (T[state.lang][k] ?? T.en[k] ?? k); if(vars) for(const [a,b] of Object.entries(vars)) s = s.split('{'+a+'}').join(b); return s; }
 
 /* ============ helpers ============ */
@@ -707,7 +797,7 @@ function ftm(d){ return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
 function fcut(d){ return `${fd(d)}, ${ftm(d)}`; }
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const dayStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-function cutoffFor(delivery){ const c = addDays(delivery,-2); c.setHours(23,59,0,0); return c; }
+function cutoffFor(delivery){ const c = addDays(delivery,-1); c.setHours(23,59,0,0); return c; }
 function nextDow(dow, from){ for(let i=2;i<=8;i++){ const d = dayStart(addDays(from,i)); if(d.getDay()===dow) return d; } }
 function dayOptions(){ // Sat, Sun, Mon
   return [6,0,1].map(dow => { const d = nextDow(dow, state.now); const diff = Math.round((d - dayStart(state.now))/864e5); return {dow, date:d, cut:cutoffFor(d), ok: diff<=HOLD_DAYS}; });
@@ -763,9 +853,9 @@ function bundleOpen(){ const b = state.bundle; return b && b.phase==='open' && s
 function bOrders(b=state.bundle){ return b ? state.orders.filter(o => o.bundle===b.id && !o.cx) : []; }
 function bStats(b=state.bundle){
   const os = bOrders(b); const value = os.reduce((s,o)=>s+o.merch,0);
-  const due = os.length ? (value>=FREE?0:FEE) : 0;
+  const free = value>=FREE;
   const paid = os.reduce((s,o)=>s+o.ship,0);
-  return {os, value, due, paid, refund:Math.max(0, paid-due), stdFees:os.reduce((s,o)=>s+o.stdFee,0)};
+  return {os, value, free, paid, stdFees:os.reduce((s,o)=>s+o.stdFee,0)};
 }
 
 /* ============ checkout math ============ */
@@ -781,8 +871,8 @@ function calc(co){
   const join = co.ship==='together' && bundleOpen();
   let ship;
   if(co.ship==='standard') ship = stdFeeOf(co.items);
-  else if(join) ship = 0;
-  else ship = merch>=FREE ? 0 : FEE;
+  else ship = 0; // Shipping Together: nothing charged at checkout
+  const projected = co.ship==='together' ? (join ? bStats().value : 0) + merch : merch;
   const pctOk = merch >= VOUCHERS.pct10.min;
   const fsOk = merch >= VOUCHERS.fs15.min && ship>0;
   const vDisc = co.pv==='pct10' && pctOk ? Math.min(VOUCHERS.pct10.cap, Math.round(merch*VOUCHERS.pct10.pct/1000)*1000) : 0;
@@ -790,7 +880,7 @@ function calc(co){
   const stdShip = stdFeeOf(co.items);
   const total = merch - shopDisc - vDisc + ship - sDisc;
   return {L, merch, shopDisc, ship, sDisc, vDisc, total, join, pctOk, fsOk, stdShip, items:L.reduce((s,l)=>s+l.qty,0),
-    saved: shopDisc + vDisc + sDisc + Math.max(0, stdShip - ship)};
+    projected, saved: shopDisc + vDisc + sDisc + (co.ship==='standard' ? 0 : (projected>=FREE ? stdShip : 0))};
 }
 function normalizeVoucher(silent){
   const co = state.co; if(!co || !co.pv) return;
@@ -898,17 +988,17 @@ function shipBox(c){
       <div class="eta">${ic('truck')}${t('stdEta',{a:fd(a),b:fd(bb)})}</div></button>`;
   }
   if(c.join){
-    const st = bStats(); const val = st.value + c.merch;
+    const val = c.projected;
     return `<button class="shipbox" data-act="sheetShip" data-new="Shipping Together" data-coach="ship-row"><div class="top">${t('shipOpt')}<span>${t('change')} ${ic('chev')}</span></div>
       <div class="mid"><span>${t('stOpt')}</span><span class="fee"><s>${vnd(c.stdShip)}</s>${vnd(0)}</span></div>
       <div class="eta">${ic('pkg')}${t('stJoinEta',{day:fd(b.delivery)})}</div>
-      <div class="note">${t('noteJoin',{n:bOrders(b)[0].code,val:vnd(val)})}</div></button>`;
+      <div class="note">${t('noteJoin',{n:bOrders(b)[0].code,val:vnd(val)})} ${val>=FREE?t('noteFree'):t('noteUnder',{fee:vnd(WAIT_FEE)})}</div></button>`;
   }
   const o = dayOptions().find(x=>x.dow===co.day);
   return `<button class="shipbox" data-act="sheetShip" data-new="Shipping Together" data-coach="ship-row"><div class="top">${t('shipOpt')}<span>${t('change')} ${ic('chev')}</span></div>
-    <div class="mid"><span>${t('stOpt')}</span><span class="fee">${vnd(c.ship)}</span></div>
+    <div class="mid"><span>${t('stOpt')}</span><span class="fee"><s>${vnd(c.stdShip)}</s>${vnd(0)}</span></div>
     <div class="eta">${ic('cal')}${t('stEta',{day:fd(o.date),cut:fcut(o.cut)})}</div>
-    ${c.ship?`<div class="note">${t('noteNew',{fee:vnd(c.ship),cut:fcut(o.cut)})}</div>`:''}</button>`;
+    <div class="note">${c.merch>=FREE ? t('noteFree') : t('noteNew',{cut:fcut(o.cut),fee:vnd(WAIT_FEE)})}</div></button>`;
 }
 
 function vCheckout(){
@@ -955,7 +1045,7 @@ function vSuccess(oid){
     const b = state.bundle; const st = bStats(b); const pct = Math.min(100, st.value/FREE*100);
     card = `<div class="card" style="margin-top:8px"><button class="ship srow" data-act="toOrders" data-coach="view-bundle" data-new="Parcel status">${ic('pkg')}<div><div class="ln">${t('pAdded',{day:fd(b.delivery)})}</div>
        <div class="sub">${t('pValue')} <b class="num">${vnd(st.value)}</b> / ${vnd(FREE)}</div><div class="track"><i style="width:${pct}%"></i></div>
-       <div class="sub">${st.value>=FREE ? t('pReached',{fee:vnd(st.paid)}) : t('meterCap',{cut:fcut(b.cut),day:fd(b.delivery)})}</div></div>${ic('chev','chev')}</button></div>`;
+       <div class="sub">${st.free ? t('pReached') : t('meterCap',{cut:fcut(b.cut),fee:vnd(WAIT_FEE)})}</div></div>${ic('chev','chev')}</button></div>`;
   } else {
     card = `<div class="card" style="margin-top:8px"><button class="ship srow" data-act="toOrders">${ic('truck')}<div><div class="ln">${t('std')}</div><div class="sub">${t('stdPlaced',{a:fd(addDays(o.at,2)),b:fd(addDays(o.at,3))})}</div></div>${ic('chev','chev')}</button></div>`;
   }
@@ -979,27 +1069,31 @@ function vOrders(){
   const tabs = [['bundle','tabBundle'],['ship','tabShip'],['recv','tabRecv'],['done','tabDone'],['cx','tabCx']];
   let content = '';
   if(tab==='bundle'){
-    if(b && b.phase!=='delivered' && bStats(b).os.length){
-      const st = bStats(b); const pct = Math.min(100, st.value/FREE*100); const open = b.phase==='open';
+    if(b && (b.phase==='open' || b.phase==='decide' || b.phase==='settled') && bStats(b).os.length){
+      const st = bStats(b); const pct = Math.min(100, st.value/FREE*100); const open = b.phase==='open', decide = b.phase==='decide';
       const allB = state.orders.filter(o=>o.bundle===b.id);
       const n = st.os.length;
-      content = `<div class="obanner" data-new="Parcel tracker"><div><h3>${open?t('bOpenH',{day:fd(b.delivery)}):t('bPackedH',{day:fd(b.delivery)})}</h3><p>${open?t('bOpenP',{cut:fcut(b.cut)}):(b.refunded?t('bPackedP',{v:vnd(b.refunded)}):t('bPackedP0'))}</p></div>${ic('pkg')}</div>
+      const head = decide
+        ? `<div class="obanner warn" data-new="Decision at cut-off"><div><h3>${t('bDecideH')}</h3><p>${t('bDecideP',{v:vnd(st.value),fee:vnd(WAIT_FEE),std:vnd(st.stdFees)})}</p>
+             <div class="ob-acts"><button data-act="decideCancel">${t('decCancel')}</button><button class="pri" data-act="decideShip" data-coach="decide-ship">${t('decShip',{fee:vnd(WAIT_FEE)})}</button></div></div></div>`
+        : `<div class="obanner" data-new="Parcel tracker"><div><h3>${open?(st.free?t('bFreeH',{day:fd(b.delivery)}):t('bOpenH',{day:fd(b.delivery)})):t('bPackedH',{day:fd(b.delivery)})}</h3><p>${open?t('bOpenP',{cut:fcut(b.cut)}):(st.paid?t('bPackedPaid',{fee:vnd(st.paid)}):t('bPackedFree'))}</p></div>${ic('pkg')}</div>`;
+      const shipEnd = open ? (st.free ? t('shipFreeLbl') : t('shipUnderLbl',{fee:vnd(WAIT_FEE)})) : decide ? t('shipDecideLbl') : (st.paid ? vnd(st.paid) : t('shipFreeLbl'));
+      content = `${head}
        <div class="card"><div class="ship srow" style="cursor:default">${ic('truck')}<div><div class="ln">${t('bShipInfo')}</div>
          <div class="sub">${n>1?t('bSubN',{n}):t('bSub',{n})} · ${t('pValue')} <b class="num">${vnd(st.value)}</b> / ${vnd(FREE)}</div><div class="track"><i style="width:${pct}%"></i></div></div>
          ${open?`<button class="lnk" data-act="sheetDay">${t('changeDay')}</button>`:'<span></span>'}</div></div>
        ${allB.map(o=>orderBlock(o,true)).join('')}
        <div class="card pd" style="margin-top:8px"><h3>${ic('doc')}${t('bFeeH')}</h3><dl class="kv2">
         <dt>${t('tValue')}</dt><dd>${vnd(st.value)}</dd>
-        <dt>${t('tDue')}</dt><dd>${vnd(st.due)}</dd>
         <dt>${t('tPaid')}</dt><dd>${vnd(st.paid)}</dd>
-        ${open ? `<dt class="grand">${t('tRefund')}</dt><dd class="grand">${vnd(st.refund)}</dd>` : `<dt class="grand">${t('tRefunded')}</dt><dd class="grand">${vnd(b.refunded||0)}</dd>`}
+        <dt class="grand">${open||decide?t('tShipEnd'):t('tShipFinal')}</dt><dd class="grand">${shipEnd}</dd>
        </dl><button class="lnk" style="margin-top:10px" data-act="stInfo">${t('howShort')}</button></div>`;
     } else content = `<div class="empty">${ic('pkg')}<div>${t('emptyB')}</div></div>`;
   } else {
     const pick = {ship:o=>!o.cx&&!o.bundle&&o.status==='toShip', recv:o=>!o.cx&&o.status==='shipping', done:o=>!o.cx&&o.status==='delivered', cx:o=>o.cx}[tab];
     const os = state.orders.filter(pick);
     content = os.length ? `<div class="bcard">${os.map(o=>orderBlock(o,false)).join('')}</div>` : `<div class="empty">${ic('bag')}<div>${t('emptyO')}</div></div>`;
-    if(tab==='done' && b && b.phase==='delivered' && b.stdFees - (bStats(b).paid - (b.refunded||0)) > 0){ const saved = b.stdFees - (bStats(b).paid - (b.refunded||0)); content =`<div class="bnote" style="margin:10px">${t('savedTxt',{v:vnd(Math.max(0,saved))})}</div>` + content; }
+    if(tab==='done' && b && b.phase==='delivered' && b.stdFees - bStats(b).paid > 0){ const saved = b.stdFees - bStats(b).paid; content =`<div class="bnote" style="margin:10px">${t('savedTxt',{v:vnd(Math.max(0,saved))})}</div>` + content; }
   }
   return `<div class="view"><div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('myP')}</div><button class="ib" aria-label="Search">${ic('search')}</button></div>
    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="ordTab" data-tab="${k}" ${k==='bundle'?'data-new="New tab" data-coach="orders-tab"':''}>${t(l)}</button>`).join('')}</div>
@@ -1027,10 +1121,10 @@ function sheetHTML(){
       stInner = `<span class="t1">${t('stOpt')}<span class="fee"><s>${vnd(stdC.ship)}</s>${vnd(0)}</span></span><span class="tick">${ic('check')}</span>
         <span class="t2">${t('stJoinSub',{day:fd(b.delivery),n:first.code})}</span>`;
     } else {
-      stInner = `<span class="t1">${t('stOpt')}<span class="fee">${vnd(stC.ship)}</span></span><span class="tick">${ic('check')}</span>
+      stInner = `<span class="t1">${t('stOpt')}<span class="fee"><s>${vnd(stdC.ship)}</s>${vnd(0)}</span></span><span class="tick">${ic('check')}</span>
         <span class="t2">${t('stSheetSub')}</span>
         <span class="days" role="radiogroup" aria-label="${t('pickDay')}">${opts.map(o=>`<span class="day" role="radio" tabindex="0" aria-checked="${pick.ship==='together' && pick.day===o.dow}" data-act="pickDay" data-dow="${o.dow}" ${o.ok?'':'aria-disabled="true"'}>${fd(o.date)}</span>`).join('')}</span>
-        <span class="t2 cutline">${(()=>{ const o = opts.find(x=>x.dow===pick.day) || opts[1]; return t('cutLine',{cut:fcut(o.cut)}); })()}</span>`;
+        <span class="t2 cutline">${(()=>{ const o = opts.find(x=>x.dow===pick.day) || opts[1]; return t('cutLine',{cut:fcut(o.cut),fee:vnd(WAIT_FEE)}); })()}</span>`;
     }
     return `${head(t('shSheet'))}<div class="sh-b">
       <button class="opt" role="radio" aria-checked="${pick.ship==='standard'}" data-act="pickShip" data-ship="standard"><span class="t1">${t('std')}<span class="fee">${vnd(stdC.ship)}</span></span><span class="tick">${ic('check')}</span><span class="t2">${t('stdEta',{a:fd(a),b:fd(bb)})}</span></button>
@@ -1060,8 +1154,7 @@ function sheetHTML(){
     let extra = '';
     if(o.bundle && state.bundle.phase==='open'){
       const before = bStats(); const after = bStatsWithout(o.id);
-      if(after.os.length && after.due > after.paid) extra = t('cxMove',{fee:vnd(after.due-after.paid),n:after.os[0].code});
-      else if(before.refund>0 && after.refund===0 && after.os.length) extra = t('cxLost',{fee:vnd(before.refund)});
+      if(before.free && !after.free && after.os.length) extra = t('cxDrop',{fee:vnd(WAIT_FEE)});
     }
     return `${head(t('cxTitle'))}<div class="sh-b info-sh"><p>${t('cxBody',{v:vnd(o.total)})}</p>${extra?`<div class="bnote warn" style="margin:8px 0">${extra}</div>`:''}</div>
       <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="closeSheet">${t('cxKeep')}</button><button class="btn-full" data-act="doCancel" data-oid="${o.id}">${t('cxDo')}</button></div></div>`;
@@ -1069,14 +1162,20 @@ function sheetHTML(){
   if(s.name==='day'){
     const b = state.bundle; const first = bOrders(b)[0];
     const opts = [6,0,1].map(dow=>{ const d = nextDow(dow, first.at); const cut = cutoffFor(d); const diff = Math.round((d-dayStart(first.at))/864e5); return {dow,date:d,cut,ok: diff<=HOLD_DAYS && cut>=state.now}; });
-    return `${head(t('dayTitle'))}<div class="sh-b info-sh"><p>${t('dayBody')}</p><div class="days" role="radiogroup">${opts.map(o=>`<button class="day" role="radio" aria-checked="${s.pick===o.dow}" data-act="pickDay2" data-dow="${o.dow}" ${o.ok?'':'disabled'}>${fd(o.date)}</button>`).join('')}</div><p class="cutline">${(()=>{ const o = opts.find(x=>x.dow===s.pick); return o ? t('cutLine',{cut:fcut(o.cut)}) : ''; })()}</p></div>
+    return `${head(t('dayTitle'))}<div class="sh-b info-sh"><p>${t('dayBody')}</p><div class="days" role="radiogroup">${opts.map(o=>`<button class="day" role="radio" aria-checked="${s.pick===o.dow}" data-act="pickDay2" data-dow="${o.dow}" ${o.ok?'':'disabled'}>${fd(o.date)}</button>`).join('')}</div><p class="cutline">${(()=>{ const o = opts.find(x=>x.dow===s.pick); return o ? t('cutLine',{cut:fcut(o.cut),fee:vnd(WAIT_FEE)}) : ''; })()}</p></div>
       <div class="sh-f"><button class="btn-full" data-act="confirmDay">${t('confirm')}</button></div>`;
+  }
+  if(s.name==='decide'){
+    const st = bStats();
+    return `${head(t('bDecideH'))}<div class="sh-b info-sh"><p>${t('decBody',{v:vnd(st.value),fee:vnd(WAIT_FEE),std:vnd(st.stdFees)})}</p>
+      <dl class="kv2 dec"><dt>${t('tValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('decStd')}</dt><dd><s>${vnd(st.stdFees)}</s></dd><dt><b>${t('decNow')}</b></dt><dd><b class="price">${vnd(WAIT_FEE)}</b></dd></dl></div>
+      <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="decideCancel">${t('decCancel')}</button><button class="btn-full" data-act="decideShip" data-coach="decide-ship">${t('decShip',{fee:vnd(WAIT_FEE)})}</button></div></div>`;
   }
   return '';
 }
 function bStatsWithout(oid){
   const os = bOrders().filter(o=>o.id!==oid); const value = os.reduce((s,o)=>s+o.merch,0);
-  return {os, value, due: os.length?(value>=FREE?0:FEE):0, paid: os.reduce((s,o)=>s+o.ship,0), get refund(){return Math.max(0,this.paid-this.due);}};
+  return {os, value, free: value>=FREE};
 }
 function renderSheet(){
   const el = document.getElementById('sheet');
@@ -1135,10 +1234,12 @@ const A = {
   lang(d){ state.lang = d.l; document.documentElement.lang = d.l; render(); if(state.sheet) renderSheet(); },
   annot(){ state.annotate = !state.annotate; render(); },
   reset(){ const l = state.lang, a = state.annotate; state = freshState(l, a); render(); renderSheet(); },
-  ff2(){ advanceTo(new Date(2026,11,11,9,30)); state.flags.ff = true; toast(t('ff2',{t:fcut(state.now)})); render(); },
+  ff2(){ advanceTo(new Date(Math.max(state.now.getTime(), new Date(2026,11,11,9,30).getTime()))); state.flags.ff = true; toast(t('ff2',{t:fcut(state.now)})); render(); },
   search(){ state.flags.searched = true; log('search',{q:'face wash'}); toast(t('searching')); state.stack.push({v:'pdp',pid:'p2'}); closeSheet(true); render(); },
-  cutoff(){ const b = state.bundle; const target = b && b.phase==='open' ? new Date(b.cut.getTime()+6*60000) : new Date(2026,11,12,0,5); advanceTo(target < state.now ? state.now : target); render(); },
-  deliver(){ const b = state.bundle; let target = b ? new Date(b.delivery) : addDays(dayStart(state.now),2); target.setHours(14,0,0,0); if(target<state.now) target = new Date(state.now.getTime()+60000); advanceTo(target); deliverAll(); render(); }
+  cutoff(){ const b = state.bundle; if(!b || b.phase!=='open'){ toast(t('noOpen')); return; } const target = new Date(b.cut.getTime()+6*60000); advanceTo(target < state.now ? state.now : target); render(); if(state.bundle.phase==='decide') openSheet('decide'); },
+  decideShip(){ decide('ship'); },
+  decideCancel(){ decide('cancel'); },
+  deliver(){ const b = state.bundle; if(b && b.phase==='decide'){ toast(t('decideFirst')); openSheet('decide'); return; } let target = b ? new Date(b.delivery) : addDays(dayStart(state.now),2); target.setHours(14,0,0,0); if(target<state.now) target = new Date(state.now.getTime()+60000); advanceTo(target); deliverAll(); render(); }
 };
 
 function startCheckout(items, from){
@@ -1163,30 +1264,42 @@ function placeOrder(){
   if(o.items.some(i=>i.pid==='p2')) state.flags.p2placed = true;
   const st = o.bundle ? bStats() : null;
   log('order_placed',{order:o.code, ship_mode:co.ship, merch:o.merch, ship_fee:o.ship, total:o.total, ...(st?{bundle_value:st.value}:{})});
-  if(st && st.value>=FREE && st.value - o.merch < FREE) log('bundle_threshold_reached',{bundle_value:st.value, refund_pending:st.refund});
+  if(st && st.value>=FREE && st.value - o.merch < FREE) log('bundle_threshold_reached',{bundle_value:st.value, shipping:'free'});
   state.co = null;
   state.stack = [{v:'pdp',pid:'p1'},{v:'success', oid:id}]; closeSheet(true); render();
 }
 
 function cancelOrder(oid){
-  const o = state.orders.find(x=>x.id===oid); const wasPayer = o.ship>0;
-  const after = o.bundle ? bStatsWithout(oid) : null;
-  o.cx = true; state.spay += o.total;
-  if(o.bundle){
-    const b = state.bundle; b.stdFees -= o.stdFee;
-    if(after.os.length && after.due > after.paid){ const n = after.os[0]; const diff = after.due - after.paid; n.ship += diff; n.total += diff; if(n.pay==='spay') state.spay -= diff; log('bundle_fee_moved',{to:n.code, fee:diff}); }
-  }
+  const o = state.orders.find(x=>x.id===oid);
+  o.cx = true; if(o.pay==='spay') state.spay += o.total;
+  if(o.bundle){ const b = state.bundle; b.stdFees -= o.stdFee; if(!bOrders(b).length) b.phase = 'void'; }
   log('order_cancel',{order:o.code, in_bundle:!!o.bundle, refund:o.total});
   closeSheet(); toast(t('cxDone',{v:vnd(o.total)})); render();
 }
 
+function shipBundle(b){ b.phase = 'settled'; bOrders(b).forEach(o=>o.status='shipping'); }
 function settle(){
   const b = state.bundle; if(!b || b.phase!=='open') return;
-  const st = bStats(b); b.phase = 'settled';
-  if(st.refund>0){ state.spay += st.refund; b.refunded = st.refund; }
-  st.os.forEach(o=>o.status='shipping');
-  log('bundle_settled',{orders:st.os.length, bundle_value:st.value, refund:st.refund});
-  toast(st.refund?t('settledToast',{v:vnd(st.refund)}):t('settledNo'));
+  const st = bStats(b);
+  if(st.free){ shipBundle(b); log('bundle_settled',{orders:st.os.length, bundle_value:st.value, shipping:0}); toast(t('settledFree')); }
+  else { b.phase = 'decide'; log('bundle_decision_needed',{bundle_value:st.value, offered_fee:WAIT_FEE}); }
+}
+function decide(choice){
+  const b = state.bundle; if(!b || b.phase!=='decide') return;
+  const st = bStats(b);
+  if(choice==='ship'){
+    const o = st.os[0]; o.ship += WAIT_FEE; o.total += WAIT_FEE; if(o.pay==='spay') state.spay -= WAIT_FEE;
+    shipBundle(b); log('bundle_decision',{choice:'ship_reduced_fee', fee:WAIT_FEE, bundle_value:st.value});
+    toast(t('decShipDone',{fee:vnd(WAIT_FEE)}));
+  } else {
+    st.os.forEach(o=>{ o.cx = true; if(o.pay==='spay') state.spay += o.total; });
+    b.phase = 'void'; log('bundle_decision',{choice:'cancel', refund:st.os.reduce((x,o)=>x+o.total,0)});
+    toast(t('decCancelDone'));
+  }
+  closeSheet(true);
+  state.ordTab = choice==='ship' ? 'recv' : 'cx';
+  if(top_().v!=='orders') state.stack.push({v:'orders'});
+  render();
 }
 function deliverAll(){
   state.orders.forEach(o=>{ if(!o.cx && o.status==='shipping') o.status='delivered'; });
@@ -1211,10 +1324,11 @@ function progress(){
     {k:'s5', done: f.ff, coach:['g-ff2'], btn:['ff2','s5b','fwd']},
     {k:'s6', done: !!f.p2placed, coach:['g-search','sheet-confirm','buy','place','ship-row'], btn:['search','s6b','search']},
     {k:'s7', done: f.viewedAfter2 || (b && b.phase!=='open'), coach:['view-bundle','orders-tab']},
-    {k:'s8', done: !!(b && b.phase!=='open'), coach:['g-cutoff'], btn:['cutoff','s8b','clock']},
+    {k:'s8', done: !!(b && b.phase!=='open'), coach:['decide-ship','g-cutoff'], btn:['cutoff','s8b','clock']},
     {k:'s9', done: !!(b && b.phase==='delivered'), coach:['g-deliver'], btn:['deliver','s9b','pkg']}
   ];
 }
+function btnOk(act){ const b = state.bundle; if(act==='cutoff') return !!(b && b.phase==='open'); if(act==='deliver') return !!(b && (b.phase==='settled'||b.phase==='decide')) || state.orders.some(o=>!o.cx&&!o.bundle&&o.status!=='delivered'); return true; }
 function currentStep(){ const p = progress(); const i = p.findIndex(s=>!s.done); return i; }
 function renderPanels(){
   const P = progress(); const cur = currentStep();
@@ -1225,9 +1339,9 @@ function renderPanels(){
     <button class="switch" data-act="annot" aria-pressed="${state.annotate}"><span class="track"></span>${t('annot')}</button></div>
    <div class="play-row">${demo.on
      ? `<button class="btn-s" data-act="demoStop">${ic('x')}${t('demoStop')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t('demoRunning')}</span>`
-     : `<button class="btn-s btn-play" data-act="demoPlay" data-coach="g-demo">${ic('play')}${t('demoPlay')}</button>`}</div>
+     : `<button class="btn-s btn-play" data-act="demoPlay" data-s="1">${ic('play')}${t('demoPlay')}</button><button class="btn-s ghost" data-act="demoPlay" data-s="2">${ic('play')}${t('demoPlay2')}</button>`}</div>
    <h2>${t('stepsH')}</h2>
-   <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><span class="dot">${s.done?ic('check'):i+1}</span><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${(i<=cur||s.done)?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
+   <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><span class="dot">${s.done?ic('check'):i+1}</span><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${btnOk(s.btn[0])?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
    <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
    <div class="row-ctl" style="margin-top:16px"><button class="btn-s ghost" data-act="reset">${ic('reset')}${t('reset')}</button></div>`;
   const b = state.bundle; const st = b ? bStats(b) : null;
@@ -1235,7 +1349,7 @@ function renderPanels(){
    <h1 style="font-size:16px">${t('hoodH')}</h1>
    <h2>${t('liveH')}</h2>
    <dl class="kv"><dt>${t('demoTime')}</dt><dd>${fcut(state.now)}</dd><dt>${t('spay')}</dt><dd>${vnd(state.spay)}</dd>
-    ${st && st.os.length ? `<dt>${t('bValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('bDue')}</dt><dd>${vnd(st.due)}</dd><dt>${t('bPaid')}</dt><dd>${vnd(st.paid)}</dd><dt>${b.phase==='open'?t('bRefund'):t('tRefunded')}</dt><dd class="pos">${vnd(b.phase==='open'?st.refund:b.refunded)}</dd>` : `<dt>${t('bValue')}</dt><dd style="font-weight:400;color:#737B86">${t('bNone')}</dd>`}</dl>
+    ${st && st.os.length ? `<dt>${t('bValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('bPhase')}</dt><dd>${t('ph_'+b.phase)}</dd><dt>${t('bPaid')}</dt><dd>${vnd(st.paid)}</dd><dt>${t('bDue')}</dt><dd class="pos">${b.phase==='open'||b.phase==='decide' ? (st.free?t('shipFreeLbl'):t('shipUnderLbl',{fee:vnd(WAIT_FEE)})) : (st.paid?vnd(st.paid):t('shipFreeLbl'))}</dd>` : `<dt>${t('bValue')}</dt><dd style="font-weight:400;color:#737B86">${t('bNone')}</dd>`}</dl>
    <h2>${t('rulesH')}</h2><div class="rule">${t('rules')}</div>
    <h2>${t('eventsH')}</h2>
    ${state.events.length ? `<ul class="log">${state.events.map(e=>`<li><span class="t">${ftm(e.at)}</span><b>${e.name}</b>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('')}</ul>` : `<p class="log-empty">${t('eventsEmpty')}</p>`}`;
@@ -1308,6 +1422,16 @@ Object.assign(T.vi, {
   d14:'Chủ nhật: nhận một kiện duy nhất.',
   d15:'Hai nhu cầu thật, một kiện, tiết kiệm ₫46.000 phí ship so với đặt riêng từng đơn.'
 });
+const SCRIPT2 = [
+  {c:'e1', tap:'#app [data-coach="add"]'}, {tap:'#sheet [data-act="confirmAdd"]'}, {tap:'#app [data-act="openCart"]'}, {tap:'#app [data-act="toCheckout"]'},
+  {tap:'#app [data-act="sheetShip"]'}, {tap:'#sheet [data-dow="0"]'}, {tap:'#sheet [data-act="confirmShip"]'},
+  {c:'e2', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'},
+  {c:'e3', tap:'#guide [data-act="cutoff"]'},
+  {c:'e4', p:'#sheet .kv2.dec'},
+  {c:'e5', tap:'#sheet [data-act="decideShip"]'},
+  {tap:'#guide [data-act="deliver"]'}, {tap:'#app [data-tab="done"]'},
+  {c:'e6', p:'#app .ocard'}
+];
 const SCRIPT = [
   {c:'d1', p:'#app .st-row'},
   {tap:'#app [data-coach="add"]'}, {tap:'#sheet [data-act="confirmAdd"]'},
@@ -1365,11 +1489,12 @@ function showCaption(n, total, key){
   cap.querySelector('.cap-n').textContent = n ? `${n}/${total}` : '';
   cap.querySelector('.cap-n').style.display = n ? '' : 'none';
   cap.querySelector('.cap-t').textContent = t(key);
+  if(document.getElementById('sheet').classList.contains('open')) cap.classList.add('top');
   cap.classList.add('on');
 }
-async function runDemo(){
-  const total = SCRIPT.filter(s=>s.c).length; let n = 0;
-  for(const s of SCRIPT){
+async function runDemo(script){
+  const total = script.filter(s=>s.c).length; let n = 0;
+  for(const s of script){
     if(s.c){ n++; showCaption(n, total, s.c); await dwait(1500); }
     if(s.p){ await pointAt(s.p); await dwait(1300); }
     if(s.tap){ const el = await pointAt(s.tap); fingerEl.classList.remove('tap'); void fingerEl.offsetWidth; fingerEl.classList.add('tap'); await dwait(220); el.click(); await dwait(800); }
@@ -1381,7 +1506,7 @@ function endDemo(){
   fingerEl.classList.remove('on','tap'); document.getElementById('cap').classList.remove('on');
   renderPanels(); applyCoach();
 }
-A.demoPlay = async () => {
+A.demoPlay = async (d) => {
   if(demo.on) return;
   A.reset(); demo.on = true; document.body.classList.add('playing');
   const scr = document.getElementById('screen').getBoundingClientRect();
@@ -1389,7 +1514,7 @@ A.demoPlay = async () => {
   void fingerEl.offsetWidth; fingerEl.style.transition = '';
   renderPanels();
   document.querySelectorAll('.body, .panel').forEach(b=>b.scrollTop=0);
-  try{ await runDemo(); } catch(err){ if(err!=='stop') console.error(err); }
+  try{ await runDemo(d && d.s==='2' ? SCRIPT2 : SCRIPT); } catch(err){ if(err!=='stop') console.error(err); }
   endDemo();
 };
 A.demoStop = () => endDemo();

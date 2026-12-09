@@ -17,7 +17,7 @@ Secondary audience for this prototype: H4TF PMA 2026 judges, who operate it once
 
 ## Product Purpose
 
-"Shipping Together" lets a shopper order now, hold the order up to 5 days, and receive everything ordered before the cut-off in one parcel on a day they pick. If the bundle reaches 200,000 VND, shipping is free (the fee already paid is refunded at cut-off); otherwise they pay one shipping fee for the whole parcel. Success = higher Cart -> Order placed rate for 18-24 without a rise in 24h cancellations (baseline 5.9%) or returns.
+"Shipping Together" lets a shopper order now with ₫0 shipping, pick a delivery day within 5 days, and receive everything ordered before the cut-off (the night before delivery) in one parcel. If the parcel reaches 200,000 VND, shipping is free. If not, at the cut-off the shopper chooses: ship it for a reduced ₫15,000 (instead of the standard ₫23,000, as a reward for waiting) or cancel for a full refund. Success = higher Cart -> Order placed rate for 18-24 without a rise in 24h cancellations (baseline 5.9%) or returns.
 
 ## Positioning
 
