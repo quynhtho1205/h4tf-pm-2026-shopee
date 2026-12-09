@@ -60,6 +60,14 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .kv dt{color:var(--ink-2)}
 .kv dd{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
 .kv dd.pos{color:var(--teal-strong)}
+.jump{margin-top:10px;padding-top:8px;border-top:1px solid #E1E5EA}
+.jump-h{font-weight:650;color:var(--ink)}
+.jump-l{margin-top:6px;font-size:11.5px;color:#737B86}
+.jump-r{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.jn{width:26px;height:26px;border-radius:6px;border:1px solid #D5DAE0;background:#fff;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer}
+.jn:hover{border-color:var(--orange);color:var(--orange)}
+.jn.cur{background:var(--orange);border-color:var(--orange);color:#fff}
+body.ff #cap,body.ff #scene,body.ff #finger{opacity:0}
 .cmp{margin-top:14px;background:#fff;border:1px solid #E1E5EA;border-radius:10px;padding:10px 12px}
 .cmp h3{font-size:12.5px;font-weight:700;margin:0 0 6px}
 .cmp table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
@@ -411,6 +419,8 @@ body.playing #shield{display:block}
 body.playing #stopFloat,body.playing #pauseFloat{display:inline-flex}
 #pauseFloat{display:none}
 .demo-ctl{display:flex;gap:8px;justify-content:center}
+.demo-ctl [data-act=demoPrev],.demo-ctl [data-act=demoNext]{display:none;background:#fff;color:var(--navy);border:1px solid #C9CED6}
+body.playing .demo-ctl [data-act=demoPrev],body.playing .demo-ctl [data-act=demoNext]{display:inline-flex}
 body.paused #pauseFloat{background:var(--orange,#EE4D2D)}
 body.paused #finger{animation-play-state:paused}
 .play-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
@@ -462,7 +472,7 @@ body.paused #finger{animation-play-state:paused}
         </div>
       </div>
     </div>
-    <div class="demo-ctl"><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Tạm dừng · Space</button><button class="btn-s" id="stopFloat" data-act="demoStop">Dừng demo · Esc</button></div>
+    <div class="demo-ctl"><button class="btn-s ghost-d" data-act="demoPrev" title="←">‹ Bước trước</button><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Tạm dừng · Space</button><button class="btn-s" id="stopFloat" data-act="demoStop">Dừng demo · Esc</button><button class="btn-s ghost-d" data-act="demoNext" title="→">Bước sau ›</button></div>
   </main>
   <aside class="panel hood" id="hood" aria-label="Under the hood"></aside>
 </div>
@@ -1385,11 +1395,12 @@ function renderPanels(){
    <div class="play-row">${demo.on
      ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><button class="btn-s" data-act="demoStop">${ic('x')}${t('demoStop')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>`
      : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
-   <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol></div>
+   <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol>${jumpHtml()}</div>
    <h2>${t('stepsH')}</h2>
    <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><span class="dot">${s.done?ic('check'):i+1}</span><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${btnOk(s.btn[0])?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
    <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
    <div class="row-ctl" style="margin-top:16px"><button class="btn-s ghost" data-act="reset">${ic('reset')}${t('reset')}</button></div>`;
+  markJump();
   const b = state.bundle; const st = b ? bStats(b) : null;
   const shipTxt = !st || !st.os.length ? '' : (b.phase==='open' ? (st.free ? t('hShipFree') : t('hShipOpen',{fee:vnd(WAIT_FEE)})) : b.phase==='decide' ? t('hShipWait') : (st.paid ? t('hShipPaid',{fee:vnd(st.paid)}) : t('hShipFree')));
   document.getElementById('hood').innerHTML = `
@@ -1519,14 +1530,31 @@ const demo = {on:false};
 const fingerEl = Object.assign(document.createElement('div'), {id:'finger'}); document.body.appendChild(fingerEl);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function dwait(ms){
-  let left = ms;
+  const run = demo.run;
+  let left = demo.fast ? Math.min(ms, 15) : ms;
+  if(demo.fast){ await sleep(left); if(!demo.on || demo.run!==run) throw 'stop'; return; }
   while(left > 0 || demo.paused){
-    if(!demo.on) throw 'stop';
+    if(!demo.on || demo.run!==run) throw 'stop';
     const step = Math.min(50, left > 0 ? left : 50);
     await sleep(step);
     if(!demo.paused) left -= step;
   }
-  if(!demo.on) throw 'stop';
+  if(!demo.on || demo.run!==run) throw 'stop';
+}
+function setPaused(v){
+  demo.paused = v;
+  document.body.classList.toggle('paused', v);
+  const f = document.getElementById('pauseFloat');
+  f.textContent = t(v ? 'demoResume' : 'demoPauseB') + ' · Space';
+  f.setAttribute('aria-pressed', v);
+  renderPanels();
+}
+function capCount(sc){ try { return (sc===1 ? SCRIPT : SCRIPT2).filter(s=>s.c).length; } catch(e){ return sc===1 ? 15 : 6; } }
+function jumpHtml(){
+  return `<div class="jump"><div class="jump-h">${t('jumpH')}</div>${[1,2].map(sc=>`<div class="jump-l">${t('jumpSc',{n:sc})}</div><div class="jump-r">${Array.from({length:capCount(sc)},(_,i)=>`<button class="jn" data-act="demoJump" data-s="${sc}" data-n="${i+1}" aria-label="${t('jumpSc',{n:sc})}, ${i+1}">${i+1}</button>`).join('')}</div>`).join('')}</div>`;
+}
+function markJump(){
+  document.querySelectorAll('.jn').forEach(b => b.classList.toggle('cur', !!(demo.on && demo.cur && +b.dataset.s===demo.cur.s && +b.dataset.n===demo.cur.n)));
 }
 async function findEl(sel){
   for(let i=0;i<30;i++){ const el = document.querySelector(sel); if(el && el.getClientRects().length) return el; await dwait(100); }
@@ -1564,10 +1592,14 @@ function showCaption(n, total, key){
   if(document.getElementById('sheet').classList.contains('open')) cap.classList.add('top');
   cap.classList.add('on');
 }
-async function runDemo(script){
+async function runDemo(script, sc){
   const total = script.filter(s=>s.c).length; let n = 0;
   for(const s of script){
-    if(s.c){ n++; showCaption(n, total, s.c); await dwait(1500); }
+    if(s.c){
+      n++; demo.cur = {s:sc, n}; showCaption(n, total, s.c); markJump();
+      if(demo.target && demo.target.s===sc && demo.target.n===n){ demo.target = null; demo.fast = false; document.body.classList.remove('ff'); clearTimeout(toastT); document.getElementById('toast').classList.remove('on'); setPaused(true); markJump(); }
+      await dwait(1500);
+    }
     if(s.p){ await pointAt(s.p); await dwait(1300); }
     if(s.tap){ const el = await pointAt(s.tap); fingerEl.classList.remove('tap'); void fingerEl.offsetWidth; fingerEl.classList.add('tap'); await dwait(220); el.click(); await dwait(800); }
   }
@@ -1586,6 +1618,8 @@ function endDemo(){
 }
 A.demoPlay = async (d) => {
   if(demo.on) return;
+  demo.run = (demo.run||0) + 1; const myRun = demo.run;
+  const tg = demo.target; demo.fast = !!tg; document.body.classList.toggle('ff', !!tg); demo.cur = null;
   A.reset(); demo.on = true; document.body.classList.add('playing');
   const scr = document.getElementById('screen').getBoundingClientRect();
   fingerEl.style.transition = 'none'; fingerEl.style.transform = `translate(${scr.left+scr.width/2}px, ${scr.top+scr.height*0.6}px)`;
@@ -1593,26 +1627,34 @@ A.demoPlay = async (d) => {
   renderPanels();
   document.querySelectorAll('.body, .panel').forEach(b=>b.scrollTop=0);
   try{
-    showScene('sc1T','sc1H',`<p>${t('sc1P')}</p>`); await dwait(3200); hideScene(); await dwait(350);
-    demo.scen = 'capS1'; await runDemo(SCRIPT); await dwait(1200);
-    showScene('sc2T','sc2H',`<p>${t('sc2P')}</p>`); await dwait(1200);
+    if(!tg || tg.s===1){
+      showScene('sc1T','sc1H',`<p>${t('sc1P')}</p>`); await dwait(3200); hideScene(); await dwait(350);
+      demo.scen = 'capS1'; await runDemo(SCRIPT, 1); await dwait(1200);
+      showScene('sc2T','sc2H',`<p>${t('sc2P')}</p>`); await dwait(1200);
+    }
     A.reset(); document.querySelectorAll('.body').forEach(b=>b.scrollTop=0); await dwait(2000); hideScene(); await dwait(350);
-    demo.scen = 'capS2'; await runDemo(SCRIPT2); await dwait(1500);
+    demo.scen = 'capS2'; await runDemo(SCRIPT2, 2); await dwait(1500);
     demo.scen = null;
     showScene('endT','endH',`<ul><li>${t('end1')}</li><li>${t('end2')}</li></ul>`); await dwait(6500);
   } catch(err){ if(err!=='stop') console.error(err); }
-  endDemo();
+  if(demo.run===myRun){ demo.fast = false; demo.target = null; document.body.classList.remove('ff'); endDemo(); }
 };
 A.demoStop = () => endDemo();
-A.demoPause = () => {
-  if(!demo.on) return;
-  demo.paused = !demo.paused;
-  document.body.classList.toggle('paused', demo.paused);
-  const f = document.getElementById('pauseFloat');
-  f.textContent = t(demo.paused ? 'demoResume' : 'demoPauseB') + ' · Space';
-  f.setAttribute('aria-pressed', demo.paused);
-  renderPanels();
+A.demoJump = (d) => {
+  demo.target = {s:+d.s, n:+d.n};
+  demo.on = false; demo.paused = false; document.body.classList.remove('paused');
+  A.demoPlay();
 };
+A.demoPause = () => { if(demo.on) setPaused(!demo.paused); };
+function stepMove(dir){
+  if(!demo.on || !demo.cur) return;
+  let {s, n} = demo.cur; n += dir;
+  if(n < 1){ if(s===1) return; s = 1; n = capCount(1); }
+  if(n > capCount(s)){ if(s===2) return; s = 2; n = 1; }
+  A.demoJump({s, n});
+}
+A.demoPrev = () => stepMove(-1);
+A.demoNext = () => stepMove(1);
 Object.assign(T.en, {demoPauseB:'Pause', demoResume:'Resume', demoPausedTxt:'Demo paused'});
 Object.assign(T.vi, {demoPauseB:'Tạm dừng', demoResume:'Tiếp tục', demoPausedTxt:'Đang tạm dừng'});
 A.evToggle = () => { state.evOpen = !state.evOpen; renderPanels(); };
@@ -1628,7 +1670,7 @@ Object.assign(T.vi, {hoodH:'Đối chiếu số tiền', hoodSub:'Số liệu tr
 Object.assign(T.en, {
   guideLead:'Linh is a 20-year-old student in Thu Duc. She wants a ₫59,000 bottle of shampoo, but shipping adds ₫23,000, 39% of the order, so she would probably leave it in the cart. Follow her week with Shipping Together.',
   stepsH:'Step by step', hoodH:'Cost check', hoodSub:'Updates live as you tap through the phone.',
-  scExpH:'The demo plays two cases:',
+  scExpH:'The demo plays two cases:', jumpH:'Click a number to jump to that demo step (it pauses there):', jumpSc:'Case {n}',
   scExp1:'Linh later orders a face wash she needs, the parcel passes ₫200,000 and ships free.',
   scExp2:'Linh orders nothing else, the parcel stays under ₫200,000 and she ships it for ₫15,000 instead of ₫23,000 (or cancels).',
   cmpH:'Standard vs Shipping Together', cmpEmpty:'Place an order with Shipping Together to see the before and after cost.',
@@ -1638,7 +1680,7 @@ Object.assign(T.en, {
 Object.assign(T.vi, {
   guideLead:'Linh 20 tuổi, là sinh viên ở Thủ Đức. Linh muốn mua một chai dầu gội giá ₫59.000, nhưng phí ship tới ₫23.000, bằng 39% tiền hàng, nên nhiều khả năng Linh sẽ bỏ lại trong giỏ. Cùng theo dõi một tuần mua sắm của Linh khi có Gom đơn ship cùng.',
   stepsH:'Tự bấm từng bước', hoodH:'So sánh chi phí', hoodSub:'Tự cập nhật theo từng thao tác trên điện thoại.',
-  scExpH:'Demo chạy lần lượt 2 trường hợp:',
+  scExpH:'Demo chạy lần lượt 2 trường hợp:', jumpH:'Bấm số để nhảy tới bước đó trong demo (demo sẽ dừng ở đó):', jumpSc:'Trường hợp {n}',
   scExp1:'Vài ngày sau Linh mua thêm sữa rửa mặt đang cần, kiện vượt ₫200.000 nên được miễn phí ship.',
   scExp2:'Linh không mua thêm gì, kiện dưới ₫200.000 nên Linh trả ₫15.000 thay vì ₫23.000 (hoặc hủy đơn).',
   cmpH:'Giao thường và Gom đơn ship cùng', cmpEmpty:'Đặt một đơn bằng Gom đơn ship cùng để xem chi phí trước và sau.',
@@ -1649,13 +1691,15 @@ Object.assign(T.vi, {
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if(!el) return;
-  if(demo.on && e.isTrusted && el.dataset.act!=='demoStop' && el.dataset.act!=='demoPause') return;
+  if(demo.on && e.isTrusted && el.dataset.act!=='demoStop' && el.dataset.act!=='demoPause' && el.dataset.act!=='demoJump' && el.dataset.act!=='demoPrev' && el.dataset.act!=='demoNext') return;
   if(el.disabled || el.getAttribute('aria-disabled')==='true' && el.dataset.act!=='toCheckout') return;
   const fn = A[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset); }
 });
 document.addEventListener('keydown', e => {
   if((e.key==='Enter'||e.key===' ') && e.target.matches('[role="radio"][tabindex],[role="button"][tabindex]')){ e.preventDefault(); e.target.click(); }
   if(e.key===' ' && demo.on){ e.preventDefault(); A.demoPause(); return; }
+  if(e.key==='ArrowLeft' && demo.on){ e.preventDefault(); A.demoPrev(); return; }
+  if(e.key==='ArrowRight' && demo.on){ e.preventDefault(); A.demoNext(); return; }
   if(e.key==='Escape' && demo.on){ endDemo(); return; }
   if(e.key==='Escape' && state.sheet) closeSheet();
 });
