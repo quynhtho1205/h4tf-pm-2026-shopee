@@ -397,7 +397,11 @@ body.playing #shield{display:block}
 #finger.tap::after{animation:tap .45s ease-out}
 @keyframes tap{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
 #stopFloat{display:none}
-body.playing #stopFloat{display:inline-flex}
+body.playing #stopFloat,body.playing #pauseFloat{display:inline-flex}
+#pauseFloat{display:none}
+.demo-ctl{display:flex;gap:8px;justify-content:center}
+body.paused #pauseFloat{background:var(--orange,#EE4D2D)}
+body.paused #finger{animation-play-state:paused}
 .play-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .btn-play{background:var(--orange);color:#fff}
 #toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.96);background:rgba(0,0,0,.78);color:#fff;font-size:13.5px;padding:12px 18px;border-radius:6px;max-width:280px;text-align:center;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:60}
@@ -447,7 +451,7 @@ body.playing #stopFloat{display:inline-flex}
         </div>
       </div>
     </div>
-    <button class="btn-s" id="stopFloat" data-act="demoStop">Stop demo · Esc</button>
+    <div class="demo-ctl"><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Pause · Space</button><button class="btn-s" id="stopFloat" data-act="demoStop">Stop demo · Esc</button></div>
     <p class="disclaimer" id="disc"></p>
   </main>
   <aside class="panel hood" id="hood" aria-label="Under the hood"></aside>
@@ -1350,12 +1354,12 @@ function currentStep(){ const p = progress(); const i = p.findIndex(s=>!s.done);
 function renderPanels(){
   const P = progress(); const cur = currentStep();
   document.getElementById('guide').innerHTML = `
-   <h1>${t('guideTitle')}</h1><p style="font-size:12px;color:#737B86;margin-top:2px">${t('guideSub')}</p>
+   <h1>${t('guideTitle')}</h1>
    <p class="lead">${t('guideLead')}</p>
    <div class="row-ctl"><span class="seg" role="group" aria-label="${t('lang')}"><button data-act="lang" data-l="en" aria-pressed="${state.lang==='en'}">EN</button><button data-act="lang" data-l="vi" aria-pressed="${state.lang==='vi'}">VI</button></span>
     <button class="switch" data-act="annot" aria-pressed="${state.annotate}"><span class="track"></span>${t('annot')}</button></div>
    <div class="play-row">${demo.on
-     ? `<button class="btn-s" data-act="demoStop">${ic('x')}${t('demoStop')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t('demoRunning')}</span>`
+     ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><button class="btn-s" data-act="demoStop">${ic('x')}${t('demoStop')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>`
      : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
    <h2>${t('stepsH')}</h2>
    <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><span class="dot">${s.done?ic('check'):i+1}</span><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${btnOk(s.btn[0])?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
@@ -1411,16 +1415,11 @@ Object.assign(T.en, {
   d3:'The cart shows the shipping cost up front, before checkout.',
   d4:'At checkout she opens Shipping option.',
   d5:'She picks Shipping Together with Sunday delivery. No countdown, no add-on suggestions.',
-  d6:'She pays ₫23,000 shipping now. It is refunded if her parcel reaches ₫200,000 by Friday 23:59.',
   d7:'Order placed and held for her Sunday parcel.',
-  d8:'Two days later: Friday morning.',
   d9:'She searches for a face wash she actually needs.',
   d10:'The product page says it can join her Sunday parcel for ₫0 shipping.',
   d11:'Shipping ₫0. Her parcel is now worth ₫204,000.',
-  d12:'My purchases: the parcel passed ₫200,000, so ₫23,000 is waiting to be refunded.',
-  d13:'Friday 23:59 passes. The parcel is settled and ₫23,000 goes back to ShopeePay.',
-  d14:'Sunday: one parcel arrives.',
-  d15:'Two real needs, one parcel, ₫46,000 shipping saved compared with ordering separately.'
+  d14:'Sunday: one parcel arrives.'
 });
 Object.assign(T.vi, {
   demoPlay:'Chạy demo tự động', demoStop:'Dừng', demoRunning:'Đang chạy demo…', demoDone:'Hết demo. Hãy tự thử các edge case.',
@@ -1494,7 +1493,16 @@ const SCRIPT = [
 const demo = {on:false};
 const fingerEl = Object.assign(document.createElement('div'), {id:'finger'}); document.body.appendChild(fingerEl);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function dwait(ms){ await sleep(ms); if(!demo.on) throw 'stop'; }
+async function dwait(ms){
+  let left = ms;
+  while(left > 0 || demo.paused){
+    if(!demo.on) throw 'stop';
+    const step = Math.min(50, left > 0 ? left : 50);
+    await sleep(step);
+    if(!demo.paused) left -= step;
+  }
+  if(!demo.on) throw 'stop';
+}
 async function findEl(sel){
   for(let i=0;i<30;i++){ const el = document.querySelector(sel); if(el && el.getClientRects().length) return el; await dwait(100); }
   throw new Error('demo target missing: '+sel);
@@ -1547,7 +1555,7 @@ async function showScene(tag, h, body){
 }
 function hideScene(){ document.getElementById('scene').classList.remove('on'); }
 function endDemo(){
-  demo.on = false; document.body.classList.remove('playing');
+  demo.on = false; demo.paused = false; document.body.classList.remove('paused'); document.body.classList.remove('playing');
   fingerEl.classList.remove('on','tap'); document.getElementById('cap').classList.remove('on'); hideScene(); demo.scen = null;
   renderPanels(); applyCoach();
 }
@@ -1571,6 +1579,17 @@ A.demoPlay = async (d) => {
   endDemo();
 };
 A.demoStop = () => endDemo();
+A.demoPause = () => {
+  if(!demo.on) return;
+  demo.paused = !demo.paused;
+  document.body.classList.toggle('paused', demo.paused);
+  const f = document.getElementById('pauseFloat');
+  f.textContent = t(demo.paused ? 'demoResume' : 'demoPauseB') + ' · Space';
+  f.setAttribute('aria-pressed', demo.paused);
+  renderPanels();
+};
+Object.assign(T.en, {demoPauseB:'Pause', demoResume:'Resume', demoPausedTxt:'Demo paused'});
+Object.assign(T.vi, {demoPauseB:'Tạm dừng', demoResume:'Tiếp tục', demoPausedTxt:'Đang tạm dừng'});
 A.evToggle = () => { state.evOpen = !state.evOpen; renderPanels(); };
 Object.assign(T.en, {hoodH:'Money check', hoodSub:'Live numbers so you can verify every total in the phone.',
   hShipFree:'Free (parcel ≥ ₫200,000)', hShipOpen:'₫0 now · {fee} or cancel at cut-off', hShipWait:'Waiting for her choice', hShipPaid:'{fee} paid',
@@ -1583,12 +1602,13 @@ Object.assign(T.vi, {hoodH:'Kiểm tra tiền', hoodSub:'Số liệu trực ti�
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if(!el) return;
-  if(demo.on && e.isTrusted && el.dataset.act!=='demoStop') return;
+  if(demo.on && e.isTrusted && el.dataset.act!=='demoStop' && el.dataset.act!=='demoPause') return;
   if(el.disabled || el.getAttribute('aria-disabled')==='true' && el.dataset.act!=='toCheckout') return;
   const fn = A[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset); }
 });
 document.addEventListener('keydown', e => {
   if((e.key==='Enter'||e.key===' ') && e.target.matches('[role="radio"][tabindex],[role="button"][tabindex]')){ e.preventDefault(); e.target.click(); }
+  if(e.key===' ' && demo.on){ e.preventDefault(); A.demoPause(); return; }
   if(e.key==='Escape' && demo.on){ endDemo(); return; }
   if(e.key==='Escape' && state.sheet) closeSheet();
 });
