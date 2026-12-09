@@ -4,8 +4,8 @@ Source for every number: Case dataset (simulated), `data/raw/Shopee_Case_Dataset
 
 | Path | What it is |
 |---|---|
-| `notebooks/SAIGONESE_DataAnalysis.ipynb` | Full analysis in Vietnamese: cleaning, EDA, funnel, hypothesis tests, alternatives, regression, survey, sizing, solution directions, follow-up survey (appendix) |
-| `notebooks/SAIGONESE_MetricsPlan.ipynb` | Baseline and opportunity sizing, metric framework (primary, secondary, guardrails), post-launch measurement plan (events, segment cuts, A/B design, decision rule) |
+| `notebooks/SAIGONESE_DataAnalysis.ipynb` | Full analysis in Vietnamese: cleaning, EDA, funnel, hypothesis tests, alternatives, regression, survey, sizing, chosen solution (Shipping Together) with RICE comparison, follow-up survey (appendix) |
+| `notebooks/SAIGONESE_MetricsPlan.ipynb` | Metrics plan for the chosen solution (Shipping Together): baseline and opportunity sizing, required opt-in, metric framework (primary, secondary, guardrails), post-launch measurement plan (events, segment cuts, A/B design, decision rule) |
 | `notebooks/Shopee_Shipping_Hypothesis_EN.ipynb` | Shorter English version |
 | `reports/` | HTML and PDF exports of the notebooks (PDF without code) |
 | `charts/` | Chart images exported from the Vietnamese notebook |

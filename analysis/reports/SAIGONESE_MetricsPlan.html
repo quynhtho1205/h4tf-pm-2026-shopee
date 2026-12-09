@@ -7796,19 +7796,24 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32da81d7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bff12ed0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Baseline,-khung-ch%E1%BB%89-s%E1%BB%91-v%C3%A0-k%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng:-b%C3%A0i-to%C3%A1n-b%E1%BB%8F-gi%E1%BB%8F-c%E1%BB%A7a-ng%C6%B0%E1%BB%9Di-mua-18-24-tr%C3%AAn-Shopee">Baseline, khung chỉ số và kế hoạch đo lường: bài toán bỏ giỏ của người mua 18-24 trên Shopee<a class="anchor-link" href="#Baseline,-khung-ch%E1%BB%89-s%E1%BB%91-v%C3%A0-k%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng:-b%C3%A0i-to%C3%A1n-b%E1%BB%8F-gi%E1%BB%8F-c%E1%BB%A7a-ng%C6%B0%E1%BB%9Di-mua-18-24-tr%C3%AAn-Shopee">¶</a></h1><p><strong>Dataset (do BTC cung cấp):</strong> <a href="https://docs.google.com/spreadsheets/d/1DySCWZQI29LrW-CVl4ealHRctcyN3Z2T/edit?rtpof=true&amp;sd=true">Shopee Case Dataset</a></p>
-<p><strong>Bối cảnh.</strong> File SAIGONESE_DataAnalysis đã xác định vấn đề: người mua 18-24 bỏ giỏ ở bước Giỏ → Checkout vì giỏ hàng nhỏ (trung vị khoảng 104.000đ), chưa đạt ngưỡng freeship 200.000đ, nên 78% giỏ phải trả phí ship. Ba hướng giải pháp đang cân nhắc là (10.1) minh bạch phí ship ngay từ trang sản phẩm, (10.2) gom đơn từ món đã lưu để đạt freeship và (10.3) ship tiết kiệm hoặc nhận tại điểm.</p>
-<p><strong>Nội dung file này:</strong> (1) chốt baseline, đặt mục tiêu và ước tính quy mô cơ hội; (2) khung chỉ số gồm primary metric, chỉ số phụ và guardrail; (3) kế hoạch đo lường sau launch gồm event tracking, chiều cắt phân khúc, thiết kế A/B test và quy tắc ra quyết định.</p>
+<h1 id="Metrics-Plan-cho-Shipping-Together:-baseline,-khung-ch%E1%BB%89-s%E1%BB%91-v%C3%A0-k%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng">Metrics Plan cho Shipping Together: baseline, khung chỉ số và kế hoạch đo lường<a class="anchor-link" href="#Metrics-Plan-cho-Shipping-Together:-baseline,-khung-ch%E1%BB%89-s%E1%BB%91-v%C3%A0-k%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng">¶</a></h1><p><strong>Dataset (do BTC cung cấp):</strong> <a href="https://docs.google.com/spreadsheets/d/1DySCWZQI29LrW-CVl4ealHRctcyN3Z2T/edit?rtpof=true&amp;sd=true">Shopee Case Dataset</a></p>
+<p><strong>Bối cảnh.</strong> File này nối tiếp file SAIGONESE_DataAnalysis, nên đọc file đó trước. Phân tích ở đó cho thấy người mua 18-24 bỏ giỏ ở bước Giỏ → Checkout chủ yếu vì phí ship: giỏ trung vị chỉ khoảng 104.000đ, chưa tới ngưỡng freeship 200.000đ, nên 78% giỏ phải trả ship. Sau khi so sánh bằng RICE với FreeShip Hours và Smart Shipping Deal, giải pháp được chọn là <mark style="background:#FDE0D2;padding:0 2px">Shipping Together</mark>. Ngay trong giỏ hàng, khi giỏ chưa đạt 200.000đ, người mua thấy và chọn được lựa chọn gom đơn, nhận vào Chủ nhật hoặc một ngày tự chọn; mọi đơn đặt trong 5 ngày được giữ lại và giao chung vào ngày đó. Nếu tổng các đơn đạt 200.000đ, cả gói được freeship; nếu chưa đạt, người mua chỉ trả phí ship một lần cho cả gói, vẫn rẻ hơn trả cho từng đơn. Giải pháp không gợi ý mua thêm và không dùng đếm ngược hay khan hiếm, nên phù hợp yêu cầu tránh mua bốc đồng của đề bài. File này đặt ra con số cần cải thiện, cách đo và cách quyết định cho giải pháp đó.</p>
+<p><strong>Mục lục</strong></p>
+<ol>
+<li>Baseline, quy mô cơ hội và mức sử dụng cần đạt</li>
+<li>Khung chỉ số: primary metric, chỉ số phụ và guardrail</li>
+<li>Kế hoạch đo lường sau launch</li>
+</ol>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1fb6cf2c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7e3b3671">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7844,87 +7849,29 @@ a.anchor-link {
              <span class="s1">'r_price'</span><span class="p">,</span><span class="s1">'r_ship'</span><span class="p">,</span><span class="s1">'r_min_spend'</span><span class="p">,</span><span class="s1">'r_slow'</span><span class="p">,</span><span class="s1">'r_payment'</span><span class="p">,</span><span class="s1">'r_quality'</span><span class="p">,</span><span class="s1">'r_browsing'</span><span class="p">,</span><span class="s1">'regret'</span><span class="p">,</span><span class="s1">'regret_platform'</span><span class="p">]</span>
 <span class="n">A</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">atc</span><span class="o">==</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>   <span class="c1"># các visit đã thêm vào giỏ: đầu vào của bước Cart -&gt; Checkout</span>
 <span class="n">A</span><span class="p">[</span><span class="s1">'paid_ship'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">ship</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">);</span> <span class="n">A</span><span class="p">[</span><span class="s1">'young'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Nguồn'</span><span class="p">:[</span><span class="s1">'Sheet 1: Funnel theo tháng'</span><span class="p">,</span><span class="s1">'Sheet 2: Visit mẫu'</span><span class="p">,</span><span class="s1">'   trong đó: visit đã thêm vào giỏ'</span><span class="p">,</span><span class="s1">'Sheet 3: Khảo sát'</span><span class="p">],</span>
-                      <span class="s1">'Số dòng'</span><span class="p">:[</span><span class="nb">len</span><span class="p">(</span><span class="n">F</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">S</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">Q</span><span class="p">)]})</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'Nguồn'</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>Số dòng</th>
-</tr>
-<tr>
-<th>Nguồn</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>Sheet 1: Funnel theo tháng</th>
-<td>48</td>
-</tr>
-<tr>
-<th>Sheet 2: Visit mẫu</th>
-<td>30000</td>
-</tr>
-<tr>
-<th>trong đó: visit đã thêm vào giỏ</th>
-<td>3402</td>
-</tr>
-<tr>
-<th>Sheet 3: Khảo sát</th>
-<td>800</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=56c272cc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98ca6321">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Baseline-v%C3%A0-quy-m%C3%B4-c%C6%A1-h%E1%BB%99i">1. Baseline và quy mô cơ hội<a class="anchor-link" href="#1.-Baseline-v%C3%A0-quy-m%C3%B4-c%C6%A1-h%E1%BB%99i">¶</a></h2><p><strong>Mục tiêu:</strong> chốt baseline, đặt mục tiêu và ước tính số đơn, GMV tăng thêm nếu đạt mục tiêu.</p>
+<h2 id="1.-Baseline-v%C3%A0-quy-m%C3%B4-c%C6%A1-h%E1%BB%99i">1. Baseline và quy mô cơ hội<a class="anchor-link" href="#1.-Baseline-v%C3%A0-quy-m%C3%B4-c%C6%A1-h%E1%BB%99i">¶</a></h2><p><strong>Mục tiêu:</strong> chốt baseline và mục tiêu cho tỷ lệ Giỏ → Checkout của 18-24, ước tính số đơn và GMV tăng thêm nếu đạt mục tiêu, và kiểm tra Shipping Together cần bao nhiêu người dùng thì mới đạt được mục tiêu đó.</p>
 <h3 id="1.1-Ch%E1%BB%91t-baseline">1.1 Chốt baseline<a class="anchor-link" href="#1.1-Ch%E1%BB%91t-baseline">¶</a></h3><p>Baseline là tỷ lệ Giỏ → Checkout của nhóm 18-24, tính gộp ba tháng 9, 10 và 11/2026 từ Sheet 1 (tổng số checkout chia tổng số lượt thêm giỏ). Lý do chọn:</p>
 <ol>
-<li><strong>Trùng kỳ với dữ liệu mẫu (Sheet 2).</strong> Mọi phân tích nguyên nhân trong file SAIGONESE_DataAnalysis đều dựa trên ba tháng này, nên baseline và nguyên nhân nói về cùng một giai đoạn.</li>
-<li><strong>Phản ánh mức hiện tại.</strong> Tỷ lệ đang giảm dần, nên dùng trung bình 12 tháng (cao hơn) sẽ đặt baseline quá lạc quan.</li>
-<li><strong>Gộp ba tháng thay vì lấy một tháng</strong> để giảm nhiễu. Tháng 11 có mùa sale, lượng giỏ tăng mạnh nhưng tỷ lệ chỉ chênh khoảng 0,5 điểm so với trung bình.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Trùng kỳ với dữ liệu mẫu (Sheet 2).</mark> Mọi phân tích nguyên nhân trong file SAIGONESE_DataAnalysis đều dựa trên ba tháng này, nên baseline và nguyên nhân nói về cùng một giai đoạn.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Phản ánh mức hiện tại.</mark> Tỷ lệ đang giảm dần, nên dùng trung bình 12 tháng (cao hơn) sẽ đặt baseline quá lạc quan.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Gộp ba tháng thay vì lấy một tháng</mark> để giảm nhiễu. Tháng 11 có mùa sale, lượng giỏ tăng mạnh nhưng tỷ lệ chỉ chênh khoảng 0,5 điểm so với trung bình.</li>
 </ol>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e80efb9f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fd6581b2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8014,18 +7961,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=287c03df">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73b26e4e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.2-%C4%90%E1%BA%B7t-m%E1%BB%A5c-ti%C3%AAu">1.2 Đặt mục tiêu<a class="anchor-link" href="#1.2-%C4%90%E1%BA%B7t-m%E1%BB%A5c-ti%C3%AAu">¶</a></h3><p>Mục tiêu là <strong>44,5%</strong>, tức thu hẹp một nửa khoảng cách với nhóm 25-29. Không đặt mục tiêu bắt kịp hẳn 48,8% vì hai lý do. Thứ nhất, kể cả khi giỏ được freeship, mọi nhóm tuổi cũng chỉ checkout khoảng 62 đến 68%, nên không thể kỳ vọng xóa hết tác động của phí ship. Thứ hai, các hướng giải pháp (phần 10 của file SAIGONESE_DataAnalysis) chỉ chạm tới một phần số giỏ dưới ngưỡng (ví dụ chỉ những người có món trong wishlist). Mức 44,5% cũng khớp với phép tính ở phần 4.2 của file SAIGONESE_DataAnalysis: nếu tỷ lệ giỏ phải trả ship của 18-24 giảm về mức của 25-29, checkout lên khoảng 45,8%.</p>
+<h3 id="1.2-%C4%90%E1%BA%B7t-m%E1%BB%A5c-ti%C3%AAu">1.2 Đặt mục tiêu<a class="anchor-link" href="#1.2-%C4%90%E1%BA%B7t-m%E1%BB%A5c-ti%C3%AAu">¶</a></h3><p>Mục tiêu là <mark style="background:#FDE0D2;padding:0 2px">44,5%</mark>, tức thu hẹp một nửa khoảng cách với nhóm 25-29. Không đặt mục tiêu bắt kịp hẳn 48,8% vì hai lý do. Thứ nhất, kể cả khi giỏ được freeship, mọi nhóm tuổi cũng chỉ checkout khoảng 62 đến 68%, nên không thể kỳ vọng xóa hết tác động của phí ship. Thứ hai, Shipping Together chỉ giúp được người có từ hai đơn trở lên trong 5 ngày; người chỉ mua một đơn nhỏ vẫn phải trả ship như cũ. Mức 44,5% cũng khớp với phép tính ở phần 4.2 của file SAIGONESE_DataAnalysis: nếu tỷ lệ giỏ phải trả ship của 18-24 giảm về mức của 25-29, checkout lên khoảng 45,8%.</p>
 <h3 id="1.3-Quy-m%C3%B4-c%C6%A1-h%E1%BB%99i">1.3 Quy mô cơ hội<a class="anchor-link" href="#1.3-Quy-m%C3%B4-c%C6%A1-h%E1%BB%99i">¶</a></h3><p>Giả định: (1) số lượt thêm giỏ mỗi tháng giữ ở mức trung bình tháng 9 đến 11/2026; (2) các bước sau checkout (thanh toán, đặt hàng) giữ nguyên tỷ lệ hiện tại; (3) đơn tăng thêm chủ yếu đến từ giỏ phải trả ship, nên giá trị mỗi đơn tăng thêm lấy theo trung bình các đơn 18-24 có trả ship trong Sheet 2, thấp hơn giá trị đơn trung bình chung.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cdff1e9b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c0a51b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8118,14 +8065,14 @@ a.anchor-link {
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
 </style>
-<table id="T_7a750">
+<table id="T_647c0">
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_7a750_level0_col0">Giỏ → Checkout</th>
-<th class="col_heading level0 col1" id="T_7a750_level0_col1">Đơn tăng thêm/tháng</th>
-<th class="col_heading level0 col2" id="T_7a750_level0_col2">% so với đơn hiện tại</th>
-<th class="col_heading level0 col3" id="T_7a750_level0_col3">GMV tăng thêm/tháng (tỷ đồng)</th>
+<th class="col_heading level0 col0" id="T_647c0_level0_col0">Giỏ → Checkout</th>
+<th class="col_heading level0 col1" id="T_647c0_level0_col1">Đơn tăng thêm/tháng</th>
+<th class="col_heading level0 col2" id="T_647c0_level0_col2">% so với đơn hiện tại</th>
+<th class="col_heading level0 col3" id="T_647c0_level0_col3">GMV tăng thêm/tháng (tỷ đồng)</th>
 </tr>
 <tr>
 <th class="index_name level0">Kịch bản</th>
@@ -8137,25 +8084,25 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_7a750_level0_row0">Thận trọng: thu hẹp 1/4 khoảng cách</th>
-<td class="data row0 col0" id="T_7a750_row0_col0">42,3%</td>
-<td class="data row0 col1" id="T_7a750_row0_col1">5,112</td>
-<td class="data row0 col2" id="T_7a750_row0_col2">+5%</td>
-<td class="data row0 col3" id="T_7a750_row0_col3">0,6</td>
+<th class="row_heading level0 row0" id="T_647c0_level0_row0">Thận trọng: thu hẹp 1/4 khoảng cách</th>
+<td class="data row0 col0" id="T_647c0_row0_col0">42,3%</td>
+<td class="data row0 col1" id="T_647c0_row0_col1">5,112</td>
+<td class="data row0 col2" id="T_647c0_row0_col2">+5%</td>
+<td class="data row0 col3" id="T_647c0_row0_col3">0,6</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_7a750_level0_row1">Mục tiêu: thu hẹp 1/2 khoảng cách</th>
-<td class="data row1 col0" id="T_7a750_row1_col0">44,5%</td>
-<td class="data row1 col1" id="T_7a750_row1_col1">10,224</td>
-<td class="data row1 col2" id="T_7a750_row1_col2">+11%</td>
-<td class="data row1 col3" id="T_7a750_row1_col3">1,2</td>
+<th class="row_heading level0 row1" id="T_647c0_level0_row1">Mục tiêu: thu hẹp 1/2 khoảng cách</th>
+<td class="data row1 col0" id="T_647c0_row1_col0">44,5%</td>
+<td class="data row1 col1" id="T_647c0_row1_col1">10,224</td>
+<td class="data row1 col2" id="T_647c0_row1_col2">+11%</td>
+<td class="data row1 col3" id="T_647c0_row1_col3">1,2</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_7a750_level0_row2">Lạc quan: bắt kịp nhóm 25-29</th>
-<td class="data row2 col0" id="T_7a750_row2_col0">48,8%</td>
-<td class="data row2 col1" id="T_7a750_row2_col1">20,447</td>
-<td class="data row2 col2" id="T_7a750_row2_col2">+21%</td>
-<td class="data row2 col3" id="T_7a750_row2_col3">2,4</td>
+<th class="row_heading level0 row2" id="T_647c0_level0_row2">Lạc quan: bắt kịp nhóm 25-29</th>
+<td class="data row2 col0" id="T_647c0_row2_col0">48,8%</td>
+<td class="data row2 col1" id="T_647c0_row2_col1">20,447</td>
+<td class="data row2 col2" id="T_647c0_row2_col2">+21%</td>
+<td class="data row2 col3" id="T_647c0_row2_col3">2,4</td>
 </tr>
 </tbody>
 </table>
@@ -8170,34 +8117,29 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46a893b1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1537f8aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Kết luận.</strong> Baseline chốt ở <strong>40,2%</strong>, mục tiêu <strong>44,5%</strong>. Đạt mục tiêu tương đương khoảng <strong>10.000 đơn tăng thêm mỗi tháng</strong> từ nhóm 18-24 (tăng khoảng 11% số đơn của nhóm này) và khoảng 1,2 tỷ đồng GMV mỗi tháng. GMV tăng thêm chỉ là ước tính thô vì giá trị đơn lấy từ mẫu, và chưa trừ chi phí nếu giải pháp có trợ giá ship. Con số này dùng để so sánh độ lớn giữa các giải pháp, không phải cam kết doanh thu.</p>
+<p><strong>Kết luận.</strong> Baseline chốt ở <mark style="background:#FDE0D2;padding:0 2px">40,2%</mark>, mục tiêu <mark style="background:#FDE0D2;padding:0 2px">44,5%</mark>. Đạt mục tiêu tương đương khoảng <mark style="background:#FDE0D2;padding:0 2px">10.000 đơn tăng thêm mỗi tháng</mark> từ nhóm 18-24 (tăng khoảng 11% số đơn của nhóm này) và khoảng 1,2 tỷ đồng GMV mỗi tháng. GMV tăng thêm chỉ là ước tính thô vì giá trị đơn lấy từ mẫu, và chưa trừ chi phí nếu giải pháp có trợ giá ship. Con số này dùng để thấy độ lớn của cơ hội, không phải cam kết doanh thu.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec3eb053">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5fbb7cdd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Khung-ch%E1%BB%89-s%E1%BB%91:-primary-metric,-ch%E1%BB%89-s%E1%BB%91-ph%E1%BB%A5-v%C3%A0-guardrail">2. Khung chỉ số: primary metric, chỉ số phụ và guardrail<a class="anchor-link" href="#2.-Khung-ch%E1%BB%89-s%E1%BB%91:-primary-metric,-ch%E1%BB%89-s%E1%BB%91-ph%E1%BB%A5-v%C3%A0-guardrail">¶</a></h2><p><strong>Mục tiêu:</strong> xác định chỉ số đo thành công, chỉ số giải thích và chỉ số bảo vệ cho giải pháp.</p>
-<p>Ba lớp chỉ số có vai trò khác nhau:</p>
-<ol>
-<li><strong>Primary metric (chỉ số chính):</strong> một con số duy nhất quyết định giải pháp thành công hay không. Mọi thử nghiệm đều được đánh giá trước hết bằng chỉ số này.</li>
-<li><strong>Secondary metrics (chỉ số phụ):</strong> giải thích vì sao chỉ số chính thay đổi, ví dụ người dùng có thật sự trả ship ít hơn không. Chúng giúp xác nhận giải pháp tác động đúng cơ chế đã chẩn đoán.</li>
-<li><strong>Guardrail metrics (chỉ số bảo vệ):</strong> những chỉ số không được xấu đi khi chạy giải pháp. Nếu một guardrail xấu đi quá ngưỡng cho phép, giải pháp bị dừng hoặc chỉnh lại, kể cả khi chỉ số chính tăng. Với bài này, guardrail còn để đảm bảo giải pháp không đẩy người dùng vào mua bốc đồng, đúng yêu cầu của đề bài.</li>
-</ol>
+<h3 id="1.4-Shipping-Together-c%E1%BA%A7n-bao-nhi%C3%AAu-ng%C6%B0%E1%BB%9Di-d%C3%B9ng-%C4%91%E1%BB%83-%C4%91%E1%BA%A1t-m%E1%BB%A5c-ti%C3%AAu?">1.4 Shipping Together cần bao nhiêu người dùng để đạt mục tiêu?<a class="anchor-link" href="#1.4-Shipping-Together-c%E1%BA%A7n-bao-nhi%C3%AAu-ng%C6%B0%E1%BB%9Di-d%C3%B9ng-%C4%91%E1%BB%83-%C4%91%E1%BA%A1t-m%E1%BB%A5c-ti%C3%AAu?">¶</a></h3><p>Mục tiêu yêu cầu tỷ lệ Giỏ → Checkout tăng khoảng 4,3 điểm phần trăm. Có thể tính ngược mức sử dụng cần thiết từ ba con số trong dữ liệu: (1) 78% giỏ của 18-24 phải trả ship; (2) giỏ phải trả ship checkout khoảng 33%, còn giỏ freeship khoảng 62%, chênh khoảng 29 điểm; (3) dữ liệu mẫu không có mã người dùng nên chưa đo được trực tiếp ai có nhiều đơn trong 5 ngày, nên dùng con số thay thế: 39,8% giỏ trả ship chỉ cách ngưỡng 200k không quá 100k, tức hai giỏ như vậy gộp lại là đủ freeship.</p>
+<p>Giả định thận trọng: chỉ những gói gom đạt 200k mới được tính là tăng checkout (lên mức freeship); gói chưa đạt 200k tuy có giảm phí ship nhưng không được tính thêm.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a6fa8285">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e5c4c62a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8205,18 +8147,176 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">m18</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">win</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">();</span> <span class="n">s18</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="n">S</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">];</span> <span class="n">a18</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">A</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">];</span> <span class="n">o18all</span> <span class="o">=</span> <span class="n">S</span><span class="p">[(</span><span class="n">S</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">od</span><span class="o">==</span><span class="mi">1</span><span class="p">)]</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">pd_</span> <span class="o">=</span> <span class="n">A</span><span class="p">[(</span><span class="n">A</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">paid_ship</span><span class="o">==</span><span class="mi">1</span><span class="p">)];</span> <span class="n">fr_</span> <span class="o">=</span> <span class="n">A</span><span class="p">[(</span><span class="n">A</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">paid_ship</span><span class="o">==</span><span class="mi">0</span><span class="p">)]</span>
+<span class="n">share_paid</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">A</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">]</span><span class="o">.</span><span class="n">paid_ship</span><span class="o">.</span><span class="n">mean</span><span class="p">();</span> <span class="n">lift</span> <span class="o">=</span> <span class="n">fr_</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">pd_</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">mean</span><span class="p">();</span> <span class="n">near</span> <span class="o">=</span> <span class="p">((</span><span class="mi">200000</span><span class="o">-</span><span class="n">pd_</span><span class="o">.</span><span class="n">basket</span><span class="p">)</span><span class="o">&lt;=</span><span class="mi">100000</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">need</span> <span class="o">=</span> <span class="n">target</span> <span class="o">-</span> <span class="n">base</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">p200</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">near</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]:</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'Tỷ lệ gói gom đạt 200k (giả định)'</span><span class="p">:</span> <span class="n">pct</span><span class="p">(</span><span class="n">p200</span><span class="p">),</span> <span class="s1">'Tỷ lệ giỏ trả ship cần chọn gom đơn'</span><span class="p">:</span> <span class="n">need</span><span class="o">/</span><span class="p">(</span><span class="n">share_paid</span><span class="o">*</span><span class="n">p200</span><span class="o">*</span><span class="n">lift</span><span class="p">)})</span>
+<span class="n">fe</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'Tỷ lệ gói gom đạt 200k (giả định)'</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Giá trị'</span><span class="p">:[</span><span class="n">pct</span><span class="p">(</span><span class="n">share_paid</span><span class="p">),</span> <span class="n">pct</span><span class="p">(</span><span class="n">pd_</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="n">pct</span><span class="p">(</span><span class="n">fr_</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="n">pct</span><span class="p">(</span><span class="n">near</span><span class="p">),</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">need</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> điểm'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span><span class="s1">','</span><span class="p">)]},</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'</span><span class="si">% g</span><span class="s1">iỏ 18-24 phải trả ship'</span><span class="p">,</span><span class="s1">'Checkout của giỏ trả ship'</span><span class="p">,</span><span class="s1">'Checkout của giỏ freeship'</span><span class="p">,</span><span class="s1">'</span><span class="si">% g</span><span class="s1">iỏ trả ship cách ngưỡng không quá 100k'</span><span class="p">,</span><span class="s1">'Mức tăng cần đạt'</span><span class="p">])</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s1">'Đầu vào (Sheet 2, 18-24)'</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">fe</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">pct</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mf">2.6</span><span class="p">));</span> <span class="n">lab</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Gói đạt 200k: 30%'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'Gói đạt 200k: </span><span class="si">{</span><span class="n">near</span><span class="si">:</span><span class="s1">.0%</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'Gói đạt 200k: 50%'</span><span class="p">]</span>
+<span class="n">bb</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">lab</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">fe</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="n">GRAY</span><span class="p">,</span> <span class="n">ORANGE</span><span class="p">,</span> <span class="n">GRAY</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bb</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s1">'</span><span class="si">%.0f%%</span><span class="s1">'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">3</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'</span><span class="si">% g</span><span class="s1">iỏ trả ship cần chọn gom đơn để đạt mục tiêu 44,5%'</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'left'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Giá trị</th>
+</tr>
+<tr>
+<th>Đầu vào (Sheet 2, 18-24)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>% giỏ 18-24 phải trả ship</th>
+<td>78,3%</td>
+</tr>
+<tr>
+<th>Checkout của giỏ trả ship</th>
+<td>32,5%</td>
+</tr>
+<tr>
+<th>Checkout của giỏ freeship</th>
+<td>61,9%</td>
+</tr>
+<tr>
+<th>% giỏ trả ship cách ngưỡng không quá 100k</th>
+<td>39,8%</td>
+</tr>
+<tr>
+<th>Mức tăng cần đạt</th>
+<td>4,3 điểm</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<style type="text/css">
+</style>
+<table id="T_1e5e2">
+<thead>
+<tr>
+<th class="blank level0"> </th>
+<th class="col_heading level0 col0" id="T_1e5e2_level0_col0">Tỷ lệ giỏ trả ship cần chọn gom đơn</th>
+</tr>
+<tr>
+<th class="index_name level0">Tỷ lệ gói gom đạt 200k (giả định)</th>
+<th class="blank col0"> </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="row_heading level0 row0" id="T_1e5e2_level0_row0">30,0%</th>
+<td class="data row0 col0" id="T_1e5e2_row0_col0">62,4%</td>
+</tr>
+<tr>
+<th class="row_heading level0 row1" id="T_1e5e2_level0_row1">39,8%</th>
+<td class="data row1 col0" id="T_1e5e2_row1_col0">47,0%</td>
+</tr>
+<tr>
+<th class="row_heading level0 row2" id="T_1e5e2_level0_row2">50,0%</th>
+<td class="data row2 col0" id="T_1e5e2_row2_col0">37,5%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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8PBweHl5YcuWLalObTlr1izlVte7VqxYgb59+yI+Ph6jRo3Seh6CiIiIiHKGnohITgeRnTI7gwv9MyICjUYDQ8OsXx+mTMk5Z84cnZ9rloiIiDLWs2fPnA4hR2g0GlWHb3bI8pj7T92jR4/QqlUr1ZSNlP309PQ+KLEnIiIion+PziX3L1++hI+PD54/f57ToRARERERfVQ61/Vavnx5BAUF5XQYREREREQfnc713BMRERER/VcxuSciIiIi0hFM7omIiIiIdASTeyIiIiIiHcHknoiIiIhIRzC5JyIiIiLSEUzuiYiIiIh0BJN7IiIiIiIdweSeiIiIiEhHMLknIiIiItIRTO6JiIiIiHQEk3siIiIiIh3B5J6IiIiISEcwuSciIiIi0hGGOR0A/Xd16NABLi4uOR3GZ02j0SA0NBR2dnYwMDDI6XA+a2zL7MO2zD5sy+zDtsw+bMtPG3vuiYiIiIh0BJN7IiIiIiIdweSeiIiIiEhHMLknIiIiItIRTO6JiIiIiHQEk3siIiIiIh3B5J6IiIiISEcwuSciIiIi0hFM7omIiIiIdASTeyIiIiIiHcHknoiIiIhIRzC5JyIiIiLSEYY5HQD9d8VPb4qY3MY5HcZnzxJAXE4HoSPYltmHbZl9/ittaf6TT06HQKQT2HNPRERERKQjmNwTEREREekIJvdERERERDqCyT0RERERkY5gck9EREREpCOY3BMRERER6Qgm90REREREOoLJPRERERGRjmByT0RERESkI5jcExERERHpCCb3REREREQ6gsk9EREREZGOYHJPRERERKQjmNwTEREREekIJvdERERERDqCyT0RERERkY5gck9EREREpCOY3BMRERER6Qgm90REREREOsIwpwMgIiIiyozXr19DT08PuXPnBgBEREQgOTlZVUdfXx958uQBACQlJSEgIACFChWCiYmJql54eDhsbGw+TuBEH9EHJ/eJiYm4evUqrly5AgsLC1SpUgVFixZNd53OnTvDwcEBP/30k1J2+/Zt/Pzzz5gxYwZsbW0zvf9Lly4hJiYGderU+dBDSFNcXBwOHjyIR48ewcPDA40aNYKBgYFWvXv37uHUqVPIlSsXateuDUdHR606Go0G3t7e8PHxQYkSJVCjRg3VB0xAQABu376NVq1aZesx7N+/H7GxsWjfvr3WsvDwcJw8eRIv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"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f165ab86">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Kết luận.</strong> Với giả định 39,8% gói gom đạt 200k, cần khoảng <mark style="background:#FDE0D2;padding:0 2px">47% giỏ trả ship của 18-24 chọn gom đơn</mark> thì mới đạt mục tiêu. Đây là mức sử dụng khá cao cho một tính năng mới, nên tỷ lệ chọn gom đơn (opt-in) phải được theo dõi sát như chỉ số phụ quan trọng nhất. Con số này bảo thủ vì chưa tính phần tăng từ các gói chưa đạt 200k nhưng đã giảm phí ship, và sẽ được thay bằng số đo thật sau khi chạy thử.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ffc3711">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="2.-Khung-ch%E1%BB%89-s%E1%BB%91:-primary-metric,-ch%E1%BB%89-s%E1%BB%91-ph%E1%BB%A5-v%C3%A0-guardrail">2. Khung chỉ số: primary metric, chỉ số phụ và guardrail<a class="anchor-link" href="#2.-Khung-ch%E1%BB%89-s%E1%BB%91:-primary-metric,-ch%E1%BB%89-s%E1%BB%91-ph%E1%BB%A5-v%C3%A0-guardrail">¶</a></h2><p><strong>Mục tiêu:</strong> dựa trên baseline và mục tiêu ở phần 1, chọn chỉ số chính để đo thành công, chỉ số phụ để kiểm tra Shipping Together có được dùng và có giảm phí ship thật không, và guardrail để giải pháp không làm xấu trải nghiệm giao hàng, chi phí hay kích thích mua bốc đồng.</p>
+<p>Ba lớp chỉ số có vai trò khác nhau:</p>
+<ol>
+<li><mark style="background:#FDE0D2;padding:0 2px">Primary metric (chỉ số chính):</mark> một con số duy nhất quyết định giải pháp thành công hay không.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Secondary metrics (chỉ số phụ):</mark> giải thích vì sao chỉ số chính thay đổi. Với Shipping Together, chuỗi cần kiểm tra là: người dùng có chọn gom đơn không, gói gom có đạt 200k không, và phí ship mỗi đơn có giảm không.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Guardrail metrics (chỉ số bảo vệ):</mark> những chỉ số không được xấu đi. Nếu một guardrail vượt ngưỡng, giải pháp bị dừng hoặc chỉnh lại, kể cả khi chỉ số chính tăng.</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5825bfdc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">a18</span> <span class="o">=</span> <span class="n">A</span><span class="p">[</span><span class="n">A</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">];</span> <span class="n">o18</span> <span class="o">=</span> <span class="n">S</span><span class="p">[(</span><span class="n">S</span><span class="o">.</span><span class="n">age</span><span class="o">==</span><span class="s1">'18-24'</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">od</span><span class="o">==</span><span class="mi">1</span><span class="p">)];</span> <span class="n">m18</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">win</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="n">older</span> <span class="o">=</span> <span class="n">F</span><span class="p">[</span><span class="n">F</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">win</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">age</span><span class="o">!=</span><span class="s1">'18-24'</span><span class="p">)][[</span><span class="s1">'atc'</span><span class="p">,</span><span class="s1">'co'</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="n">km</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
- <span class="p">[</span><span class="s1">'Primary'</span><span class="p">,</span><span class="s1">'Tỷ lệ Giỏ → Checkout của 18-24'</span><span class="p">,</span><span class="s1">'Số giỏ 18-24 bắt đầu checkout / số giỏ 18-24 có sản phẩm'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">m18</span><span class="o">.</span><span class="n">co</span><span class="o">/</span><span class="n">m18</span><span class="o">.</span><span class="n">atc</span><span class="p">),</span> <span class="s1">'Tăng lên 44,5%'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'</span><span class="si">% g</span><span class="s1">iỏ 18-24 phải trả ship'</span><span class="p">,</span><span class="s1">'Số giỏ có phí ship lớn hơn 0 / tổng số giỏ'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">a18</span><span class="o">.</span><span class="n">paid_ship</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s1">'Giảm'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'Phí ship / giá trị giỏ'</span><span class="p">,</span><span class="s1">'Trung bình (phí ship / giá trị giỏ) trên mỗi giỏ'</span><span class="p">,</span> <span class="n">pct</span><span class="p">((</span><span class="n">a18</span><span class="o">.</span><span class="n">ship</span><span class="o">/</span><span class="n">a18</span><span class="o">.</span><span class="n">basket</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s1">'Giảm'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'Checkout của giỏ dưới 200k'</span><span class="p">,</span><span class="s1">'Số giỏ dưới 200k bắt đầu checkout / số giỏ dưới 200k'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">a18</span><span class="p">[</span><span class="n">a18</span><span class="o">.</span><span class="n">basket</span><span class="o">&lt;</span><span class="mi">200000</span><span class="p">]</span><span class="o">.</span><span class="n">co</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s1">'Tăng'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'Chuyển đổi toàn funnel của 18-24'</span><span class="p">,</span><span class="s1">'Số đơn / số lượt xem trang sản phẩm'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">m18</span><span class="o">.</span><span class="n">od</span><span class="o">/</span><span class="n">m18</span><span class="o">.</span><span class="n">pv</span><span class="p">),</span> <span class="s1">'Tăng'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Tỷ lệ thêm giỏ của 18-24'</span><span class="p">,</span><span class="s1">'Số lượt thêm giỏ / số lượt xem trang sản phẩm'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">m18</span><span class="o">.</span><span class="n">atc</span><span class="o">/</span><span class="n">m18</span><span class="o">.</span><span class="n">pv</span><span class="p">),</span> <span class="s1">'Không giảm quá 0,5 điểm'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Tỷ lệ hủy đơn trong 24h của 18-24'</span><span class="p">,</span><span class="s1">'Số đơn bị hủy trong 24h / số đơn'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">o18all</span><span class="o">.</span><span class="n">cancel</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s1">'Không tăng quá 1 điểm'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Tỷ lệ trả hàng'</span><span class="p">,</span><span class="s1">'Số đơn trả hàng / số đơn giao thành công'</span><span class="p">,</span> <span class="s1">'Chưa có trong dataset'</span><span class="p">,</span> <span class="s1">'Không tăng quá 1 điểm'</span><span class="p">],</span>
- <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Số món không đến từ wishlist hoặc giỏ cũ trong đơn gom'</span><span class="p">,</span><span class="s1">'Số món mới được thêm vào đơn sau gợi ý gom đơn / số đơn gom'</span><span class="p">,</span> <span class="s1">'Chưa có (tính năng mới)'</span><span class="p">,</span> <span class="s1">'Gần 0'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Primary'</span><span class="p">,</span><span class="s1">'Giỏ → Checkout của 18-24'</span><span class="p">,</span><span class="s1">'Số giỏ 18-24 bắt đầu checkout / số giỏ 18-24 có sản phẩm'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">m18</span><span class="o">.</span><span class="n">co</span><span class="o">/</span><span class="n">m18</span><span class="o">.</span><span class="n">atc</span><span class="p">),</span> <span class="s1">'Tăng lên 44,5%'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'Tỷ lệ chọn gom đơn (opt-in)'</span><span class="p">,</span><span class="s1">'Số giỏ chọn Shipping Together / số giỏ đủ điều kiện (giỏ dưới 200k)'</span><span class="p">,</span> <span class="s1">'Chưa có (tính năng mới)'</span><span class="p">,</span> <span class="s1">'Khoảng 47% để đạt mục tiêu'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'</span><span class="si">% g</span><span class="s1">ói gom đạt 200k'</span><span class="p">,</span><span class="s1">'Số gói gom có tổng giá trị từ 200k / số gói gom'</span><span class="p">,</span> <span class="s1">'Chưa có; proxy 39,8%'</span><span class="p">,</span> <span class="s1">'Từ 40% trở lên'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'Số đơn trung bình mỗi gói'</span><span class="p">,</span><span class="s1">'Số đơn trong gói gom / số gói gom'</span><span class="p">,</span> <span class="s1">'Chưa có'</span><span class="p">,</span> <span class="s1">'Từ 2 trở lên'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'Phí ship người mua trả trên mỗi đơn của 18-24'</span><span class="p">,</span><span class="s1">'Tổng phí ship người mua trả / số đơn'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">o18</span><span class="o">.</span><span class="n">ship</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">,.0f</span><span class="si">}</span><span class="s1">đ'</span><span class="p">,</span> <span class="s1">'Giảm'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'% đơn 18-24 phải trả ship'</span><span class="p">,</span><span class="s1">'Số đơn có phí ship lớn hơn 0 / số đơn'</span><span class="p">,</span> <span class="n">pct</span><span class="p">((</span><span class="n">o18</span><span class="o">.</span><span class="n">ship</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="s1">'Giảm'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Secondary'</span><span class="p">,</span><span class="s1">'Giỏ → Đơn hàng của 18-24'</span><span class="p">,</span><span class="s1">'Số giỏ 18-24 thành đơn / số giỏ 18-24'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">m18</span><span class="o">.</span><span class="n">od</span><span class="o">/</span><span class="n">m18</span><span class="o">.</span><span class="n">atc</span><span class="p">),</span> <span class="s1">'Tăng'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Tỷ lệ hủy đơn trong thời gian giữ hàng'</span><span class="p">,</span><span class="s1">'Số đơn gom bị hủy trước ngày giao / số đơn gom'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'Chưa có; hủy 24h hiện tại </span><span class="si">{</span><span class="n">pct</span><span class="p">(</span><span class="n">o18</span><span class="o">.</span><span class="n">cancel</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'Không cao hơn mức hủy hiện tại quá 1 điểm'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Mức hài lòng về thời gian giao (CSAT)'</span><span class="p">,</span><span class="s1">'Điểm khảo sát 1-5 sau khi nhận gói gom, so với giao thường'</span><span class="p">,</span> <span class="s1">'Chưa có'</span><span class="p">,</span> <span class="s1">'Không thấp hơn giao thường quá 0,2 điểm'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Giao trễ so với ngày đã hẹn'</span><span class="p">,</span><span class="s1">'Số gói giao sau ngày đã chọn / số gói gom'</span><span class="p">,</span> <span class="s1">'Chưa có'</span><span class="p">,</span> <span class="s1">'Dưới 5%'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Giá trị đơn trung bình của 18-24'</span><span class="p">,</span><span class="s1">'Tổng giá trị đơn / số đơn'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">o18</span><span class="o">.</span><span class="n">total</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">,.0f</span><span class="si">}</span><span class="s1">đ'</span><span class="p">,</span> <span class="s1">'Không tăng bất thường (dấu hiệu mua thêm để đủ ngưỡng)'</span><span class="p">],</span>
+ <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Chi phí trợ ship của Shopee trên mỗi đơn tăng thêm'</span><span class="p">,</span><span class="s1">'Chi phí freeship tăng thêm / số đơn tăng thêm'</span><span class="p">,</span> <span class="s1">'Chưa có'</span><span class="p">,</span> <span class="s1">'Thấp hơn biên lợi nhuận mỗi đơn'</span><span class="p">],</span>
  <span class="p">[</span><span class="s1">'Guardrail'</span><span class="p">,</span><span class="s1">'Giỏ → Checkout của các nhóm tuổi khác'</span><span class="p">,</span><span class="s1">'Như chỉ số chính, cho nhóm 25 tuổi trở lên'</span><span class="p">,</span> <span class="n">pct</span><span class="p">(</span><span class="n">older</span><span class="o">.</span><span class="n">co</span><span class="o">/</span><span class="n">older</span><span class="o">.</span><span class="n">atc</span><span class="p">),</span> <span class="s1">'Không giảm'</span><span class="p">],</span>
 <span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'Lớp'</span><span class="p">,</span><span class="s1">'Chỉ số'</span><span class="p">,</span><span class="s1">'Công thức'</span><span class="p">,</span><span class="s1">'Giá trị hiện tại (9-11/2026)'</span><span class="p">,</span><span class="s1">'Kỳ vọng'</span><span class="p">])</span>
 <span class="n">display</span><span class="p">(</span><span class="n">km</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s1">'Lớp'</span><span class="p">,</span><span class="s1">'Chỉ số'</span><span class="p">])</span><span class="o">.</span><span class="n">style</span><span class="p">)</span>
@@ -8234,14 +8334,14 @@ a.anchor-link {
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
 </style>
-<table id="T_1131e">
+<table id="T_9e15c">
 <thead>
 <tr>
 <th class="blank"> </th>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_1131e_level0_col0">Công thức</th>
-<th class="col_heading level0 col1" id="T_1131e_level0_col1">Giá trị hiện tại (9-11/2026)</th>
-<th class="col_heading level0 col2" id="T_1131e_level0_col2">Kỳ vọng</th>
+<th class="col_heading level0 col0" id="T_9e15c_level0_col0">Công thức</th>
+<th class="col_heading level0 col1" id="T_9e15c_level0_col1">Giá trị hiện tại (9-11/2026)</th>
+<th class="col_heading level0 col2" id="T_9e15c_level0_col2">Kỳ vọng</th>
 </tr>
 <tr>
 <th class="index_name level0">Lớp</th>
@@ -8253,67 +8353,85 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_1131e_level0_row0">Primary</th>
-<th class="row_heading level1 row0" id="T_1131e_level1_row0">Tỷ lệ Giỏ → Checkout của 18-24</th>
-<td class="data row0 col0" id="T_1131e_row0_col0">Số giỏ 18-24 bắt đầu checkout / số giỏ 18-24 có sản phẩm</td>
-<td class="data row0 col1" id="T_1131e_row0_col1">40,2%</td>
-<td class="data row0 col2" id="T_1131e_row0_col2">Tăng lên 44,5%</td>
+<th class="row_heading level0 row0" id="T_9e15c_level0_row0">Primary</th>
+<th class="row_heading level1 row0" id="T_9e15c_level1_row0">Giỏ → Checkout của 18-24</th>
+<td class="data row0 col0" id="T_9e15c_row0_col0">Số giỏ 18-24 bắt đầu checkout / số giỏ 18-24 có sản phẩm</td>
+<td class="data row0 col1" id="T_9e15c_row0_col1">40,2%</td>
+<td class="data row0 col2" id="T_9e15c_row0_col2">Tăng lên 44,5%</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_1131e_level0_row1" rowspan="4">Secondary</th>
-<th class="row_heading level1 row1" id="T_1131e_level1_row1">% giỏ 18-24 phải trả ship</th>
-<td class="data row1 col0" id="T_1131e_row1_col0">Số giỏ có phí ship lớn hơn 0 / tổng số giỏ</td>
-<td class="data row1 col1" id="T_1131e_row1_col1">78,3%</td>
-<td class="data row1 col2" id="T_1131e_row1_col2">Giảm</td>
+<th class="row_heading level0 row1" id="T_9e15c_level0_row1" rowspan="6">Secondary</th>
+<th class="row_heading level1 row1" id="T_9e15c_level1_row1">Tỷ lệ chọn gom đơn (opt-in)</th>
+<td class="data row1 col0" id="T_9e15c_row1_col0">Số giỏ chọn Shipping Together / số giỏ đủ điều kiện (giỏ dưới 200k)</td>
+<td class="data row1 col1" id="T_9e15c_row1_col1">Chưa có (tính năng mới)</td>
+<td class="data row1 col2" id="T_9e15c_row1_col2">Khoảng 47% để đạt mục tiêu</td>
 </tr>
 <tr>
-<th class="row_heading level1 row2" id="T_1131e_level1_row2">Phí ship / giá trị giỏ</th>
-<td class="data row2 col0" id="T_1131e_row2_col0">Trung bình (phí ship / giá trị giỏ) trên mỗi giỏ</td>
-<td class="data row2 col1" id="T_1131e_row2_col1">28,6%</td>
-<td class="data row2 col2" id="T_1131e_row2_col2">Giảm</td>
+<th class="row_heading level1 row2" id="T_9e15c_level1_row2">% gói gom đạt 200k</th>
+<td class="data row2 col0" id="T_9e15c_row2_col0">Số gói gom có tổng giá trị từ 200k / số gói gom</td>
+<td class="data row2 col1" id="T_9e15c_row2_col1">Chưa có; proxy 39,8%</td>
+<td class="data row2 col2" id="T_9e15c_row2_col2">Từ 40% trở lên</td>
 </tr>
 <tr>
-<th class="row_heading level1 row3" id="T_1131e_level1_row3">Checkout của giỏ dưới 200k</th>
-<td class="data row3 col0" id="T_1131e_row3_col0">Số giỏ dưới 200k bắt đầu checkout / số giỏ dưới 200k</td>
-<td class="data row3 col1" id="T_1131e_row3_col1">32,5%</td>
-<td class="data row3 col2" id="T_1131e_row3_col2">Tăng</td>
+<th class="row_heading level1 row3" id="T_9e15c_level1_row3">Số đơn trung bình mỗi gói</th>
+<td class="data row3 col0" id="T_9e15c_row3_col0">Số đơn trong gói gom / số gói gom</td>
+<td class="data row3 col1" id="T_9e15c_row3_col1">Chưa có</td>
+<td class="data row3 col2" id="T_9e15c_row3_col2">Từ 2 trở lên</td>
 </tr>
 <tr>
-<th class="row_heading level1 row4" id="T_1131e_level1_row4">Chuyển đổi toàn funnel của 18-24</th>
-<td class="data row4 col0" id="T_1131e_row4_col0">Số đơn / số lượt xem trang sản phẩm</td>
-<td class="data row4 col1" id="T_1131e_row4_col1">3,0%</td>
-<td class="data row4 col2" id="T_1131e_row4_col2">Tăng</td>
+<th class="row_heading level1 row4" id="T_9e15c_level1_row4">Phí ship người mua trả trên mỗi đơn của 18-24</th>
+<td class="data row4 col0" id="T_9e15c_row4_col0">Tổng phí ship người mua trả / số đơn</td>
+<td class="data row4 col1" id="T_9e15c_row4_col1">14,542đ</td>
+<td class="data row4 col2" id="T_9e15c_row4_col2">Giảm</td>
 </tr>
 <tr>
-<th class="row_heading level0 row5" id="T_1131e_level0_row5" rowspan="5">Guardrail</th>
-<th class="row_heading level1 row5" id="T_1131e_level1_row5">Tỷ lệ thêm giỏ của 18-24</th>
-<td class="data row5 col0" id="T_1131e_row5_col0">Số lượt thêm giỏ / số lượt xem trang sản phẩm</td>
-<td class="data row5 col1" id="T_1131e_row5_col1">9,0%</td>
-<td class="data row5 col2" id="T_1131e_row5_col2">Không giảm quá 0,5 điểm</td>
+<th class="row_heading level1 row5" id="T_9e15c_level1_row5">% đơn 18-24 phải trả ship</th>
+<td class="data row5 col0" id="T_9e15c_row5_col0">Số đơn có phí ship lớn hơn 0 / số đơn</td>
+<td class="data row5 col1" id="T_9e15c_row5_col1">64,2%</td>
+<td class="data row5 col2" id="T_9e15c_row5_col2">Giảm</td>
 </tr>
 <tr>
-<th class="row_heading level1 row6" id="T_1131e_level1_row6">Tỷ lệ hủy đơn trong 24h của 18-24</th>
-<td class="data row6 col0" id="T_1131e_row6_col0">Số đơn bị hủy trong 24h / số đơn</td>
-<td class="data row6 col1" id="T_1131e_row6_col1">5,9%</td>
-<td class="data row6 col2" id="T_1131e_row6_col2">Không tăng quá 1 điểm</td>
+<th class="row_heading level1 row6" id="T_9e15c_level1_row6">Giỏ → Đơn hàng của 18-24</th>
+<td class="data row6 col0" id="T_9e15c_row6_col0">Số giỏ 18-24 thành đơn / số giỏ 18-24</td>
+<td class="data row6 col1" id="T_9e15c_row6_col1">33,4%</td>
+<td class="data row6 col2" id="T_9e15c_row6_col2">Tăng</td>
 </tr>
 <tr>
-<th class="row_heading level1 row7" id="T_1131e_level1_row7">Tỷ lệ trả hàng</th>
-<td class="data row7 col0" id="T_1131e_row7_col0">Số đơn trả hàng / số đơn giao thành công</td>
-<td class="data row7 col1" id="T_1131e_row7_col1">Chưa có trong dataset</td>
-<td class="data row7 col2" id="T_1131e_row7_col2">Không tăng quá 1 điểm</td>
+<th class="row_heading level0 row7" id="T_9e15c_level0_row7" rowspan="6">Guardrail</th>
+<th class="row_heading level1 row7" id="T_9e15c_level1_row7">Tỷ lệ hủy đơn trong thời gian giữ hàng</th>
+<td class="data row7 col0" id="T_9e15c_row7_col0">Số đơn gom bị hủy trước ngày giao / số đơn gom</td>
+<td class="data row7 col1" id="T_9e15c_row7_col1">Chưa có; hủy 24h hiện tại 5,9%</td>
+<td class="data row7 col2" id="T_9e15c_row7_col2">Không cao hơn mức hủy hiện tại quá 1 điểm</td>
 </tr>
 <tr>
-<th class="row_heading level1 row8" id="T_1131e_level1_row8">Số món không đến từ wishlist hoặc giỏ cũ trong đơn gom</th>
-<td class="data row8 col0" id="T_1131e_row8_col0">Số món mới được thêm vào đơn sau gợi ý gom đơn / số đơn gom</td>
-<td class="data row8 col1" id="T_1131e_row8_col1">Chưa có (tính năng mới)</td>
-<td class="data row8 col2" id="T_1131e_row8_col2">Gần 0</td>
+<th class="row_heading level1 row8" id="T_9e15c_level1_row8">Mức hài lòng về thời gian giao (CSAT)</th>
+<td class="data row8 col0" id="T_9e15c_row8_col0">Điểm khảo sát 1-5 sau khi nhận gói gom, so với giao thường</td>
+<td class="data row8 col1" id="T_9e15c_row8_col1">Chưa có</td>
+<td class="data row8 col2" id="T_9e15c_row8_col2">Không thấp hơn giao thường quá 0,2 điểm</td>
 </tr>
 <tr>
-<th class="row_heading level1 row9" id="T_1131e_level1_row9">Giỏ → Checkout của các nhóm tuổi khác</th>
-<td class="data row9 col0" id="T_1131e_row9_col0">Như chỉ số chính, cho nhóm 25 tuổi trở lên</td>
-<td class="data row9 col1" id="T_1131e_row9_col1">50,3%</td>
-<td class="data row9 col2" id="T_1131e_row9_col2">Không giảm</td>
+<th class="row_heading level1 row9" id="T_9e15c_level1_row9">Giao trễ so với ngày đã hẹn</th>
+<td class="data row9 col0" id="T_9e15c_row9_col0">Số gói giao sau ngày đã chọn / số gói gom</td>
+<td class="data row9 col1" id="T_9e15c_row9_col1">Chưa có</td>
+<td class="data row9 col2" id="T_9e15c_row9_col2">Dưới 5%</td>
+</tr>
+<tr>
+<th class="row_heading level1 row10" id="T_9e15c_level1_row10">Giá trị đơn trung bình của 18-24</th>
+<td class="data row10 col0" id="T_9e15c_row10_col0">Tổng giá trị đơn / số đơn</td>
+<td class="data row10 col1" id="T_9e15c_row10_col1">218,399đ</td>
+<td class="data row10 col2" id="T_9e15c_row10_col2">Không tăng bất thường (dấu hiệu mua thêm để đủ ngưỡng)</td>
+</tr>
+<tr>
+<th class="row_heading level1 row11" id="T_9e15c_level1_row11">Chi phí trợ ship của Shopee trên mỗi đơn tăng thêm</th>
+<td class="data row11 col0" id="T_9e15c_row11_col0">Chi phí freeship tăng thêm / số đơn tăng thêm</td>
+<td class="data row11 col1" id="T_9e15c_row11_col1">Chưa có</td>
+<td class="data row11 col2" id="T_9e15c_row11_col2">Thấp hơn biên lợi nhuận mỗi đơn</td>
+</tr>
+<tr>
+<th class="row_heading level1 row12" id="T_9e15c_level1_row12">Giỏ → Checkout của các nhóm tuổi khác</th>
+<td class="data row12 col0" id="T_9e15c_row12_col0">Như chỉ số chính, cho nhóm 25 tuổi trở lên</td>
+<td class="data row12 col1" id="T_9e15c_row12_col1">50,3%</td>
+<td class="data row12 col2" id="T_9e15c_row12_col2">Không giảm</td>
 </tr>
 </tbody>
 </table>
@@ -8322,25 +8440,30 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df51f7cd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3641953a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Ghi chú.</strong> Primary và chuyển đổi toàn funnel lấy từ Sheet 1; các chỉ số còn lại lấy từ mẫu Sheet 2 nên có sai số vài điểm phần trăm. Tỷ lệ thêm giỏ được chọn làm guardrail vì giải pháp 10.1 hiện phí ship sớm hơn có thể khiến một số người không thêm vào giỏ nữa: chỉ số chính có thể tăng chỉ vì người khó tính đã rời đi từ bước trước, trong khi tổng số đơn không đổi. Theo dõi thêm chuyển đổi toàn funnel giúp phát hiện trường hợp này. Tỷ lệ trả hàng và tỷ lệ hối hận sau mua chưa có trong dataset, cần thu thập sau launch.</p>
+<p><strong>Ghi chú.</strong> Chỉ số chính và Giỏ → Đơn hàng lấy từ Sheet 1; các con số còn lại lấy từ mẫu Sheet 2 nên có sai số vài điểm phần trăm. Có ba điểm cần lưu ý khi đọc khung chỉ số này:</p>
+<ol>
+<li><mark style="background:#FDE0D2;padding:0 2px">Lựa chọn gom đơn nằm ngay trong giỏ hàng.</mark> Chỉ số chính đo bước Giỏ → Checkout, tức là lúc người mua nhìn thấy phí ship và quyết định có đi tiếp hay không. Vì vậy lựa chọn gom đơn được đặt ngay tại giỏ, trước khi bấm thanh toán, thay vì chỉ xuất hiện ở trang checkout. Giỏ → Đơn hàng được theo dõi thêm để chắc chắn người chọn gom đơn đi tiếp đến đặt hàng thành công.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Giữ hàng 5 ngày làm thời gian giao dài hơn.</mark> Trong file phân tích, mỗi ngày giao thêm chỉ làm khả năng checkout giảm nhẹ (odds ratio 0,94), còn phải trả ship làm giảm mạnh (0,44), nên người trẻ được kỳ vọng chấp nhận đổi thời gian lấy phí ship. Dù vậy, hủy đơn trong thời gian giữ, CSAT và giao trễ vẫn là ba guardrail cần theo dõi chặt nhất.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Guardrail giá trị đơn trung bình</mark> để phát hiện trường hợp người dùng mua thêm món chỉ để đủ 200k, trái với tinh thần không kích thích mua bốc đồng. Nếu giải pháp đúng như thiết kế, số đơn mỗi người có thể tăng nhờ gom nhu cầu thật, nhưng giá trị mỗi đơn không nên tăng bất thường.</li>
+</ol>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8711f9a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e17b6bd4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-K%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng-sau-launch">3. Kế hoạch đo lường sau launch<a class="anchor-link" href="#3.-K%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng-sau-launch">¶</a></h2><p><strong>Mục tiêu:</strong> xác định cần ghi nhận dữ liệu gì, cắt theo phân khúc nào, thiết kế A/B test và quy tắc ra quyết định.</p>
-<h3 id="3.1-Danh-s%C3%A1ch-event-c%E1%BA%A7n-tracking">3.1 Danh sách event cần tracking<a class="anchor-link" href="#3.1-Danh-s%C3%A1ch-event-c%E1%BA%A7n-tracking">¶</a></h3><p>Mọi event đều kèm các thuộc tính chung: user_id, nhóm tuổi, người dùng mới hay cũ, thiết bị, nguồn truy cập và nhóm thử nghiệm (control hoặc treatment).</p>
+<h2 id="3.-K%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng-sau-launch">3. Kế hoạch đo lường sau launch<a class="anchor-link" href="#3.-K%E1%BA%BF-ho%E1%BA%A1ch-%C4%91o-l%C6%B0%E1%BB%9Dng-sau-launch">¶</a></h2><p><strong>Mục tiêu:</strong> chuẩn bị sẵn cách đo các chỉ số ở phần 2 khi Shipping Together chạy thật, gồm event cần ghi nhận, phân khúc cần cắt, cỡ mẫu và thời gian chạy A/B test, và quy tắc để quyết định launch, lặp lại hay dừng.</p>
+<h3 id="3.1-Danh-s%C3%A1ch-event-c%E1%BA%A7n-tracking">3.1 Danh sách event cần tracking<a class="anchor-link" href="#3.1-Danh-s%C3%A1ch-event-c%E1%BA%A7n-tracking">¶</a></h3><p>Mọi event đều kèm các thuộc tính chung: user_id, nhóm tuổi, người dùng mới hay cũ, thiết bị, thành phố, nguồn truy cập và nhóm thử nghiệm (control hoặc treatment).</p>
 <table>
 <thead>
 <tr>
@@ -8351,85 +8474,90 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<td>product_view</td>
-<td>Mở trang sản phẩm</td>
-<td>product_id, category, price, shipping_fee_shown, gap_to_freeship</td>
-</tr>
-<tr>
-<td>shipping_info_view</td>
-<td>Xem chi tiết phí ship trên trang sản phẩm (hướng 10.1)</td>
-<td>shipping_fee, gap_to_freeship</td>
-</tr>
-<tr>
-<td>add_to_cart</td>
-<td>Thêm sản phẩm vào giỏ</td>
-<td>product_id, price, qty, from_wishlist</td>
-</tr>
-<tr>
 <td>cart_view</td>
 <td>Mở giỏ hàng</td>
-<td>basket_value, shipping_fee, gap_to_freeship, is_freeship</td>
+<td>basket_value, shipping_fee, gap_to_freeship, st_eligible</td>
 </tr>
 <tr>
-<td>bundle_suggestion_impression</td>
-<td>Hiển thị gợi ý gom đơn (hướng 10.2)</td>
-<td>n_items_suggested, source (wishlist hoặc giỏ cũ), gap_to_freeship</td>
+<td>st_option_view</td>
+<td>Hiển thị lựa chọn gom đơn trong giỏ hàng</td>
+<td>open_package_id (nếu đang có gói), package_value, days_left_in_window, shipping_fee_saved</td>
 </tr>
 <tr>
-<td>bundle_item_added</td>
-<td>Thêm món từ gợi ý gom đơn</td>
-<td>product_id, price, source</td>
-</tr>
-<tr>
-<td>shipping_option_select</td>
-<td>Chọn phương thức ship (hướng 10.3)</td>
-<td>option (tiêu chuẩn, tiết kiệm, nhận tại điểm), fee, eta_days</td>
+<td>st_option_select</td>
+<td>Chọn gom đơn ngay trong giỏ</td>
+<td>delivery_day (Chủ nhật mặc định hoặc tự chọn), is_default_day, new_or_existing_package</td>
 </tr>
 <tr>
 <td>checkout_start</td>
 <td>Bấm thanh toán từ giỏ</td>
-<td>basket_value, shipping_fee, voucher_applied, n_items</td>
+<td>basket_value, shipping_fee, st_selected</td>
 </tr>
 <tr>
-<td>payment_submit</td>
-<td>Gửi thanh toán</td>
-<td>payment_method, success</td>
+<td>st_package_created</td>
+<td>Tạo gói gom mới</td>
+<td>package_id, window_start, window_end, delivery_date</td>
 </tr>
 <tr>
 <td>order_placed</td>
 <td>Đặt hàng thành công</td>
-<td>order_id, order_value, shipping_fee</td>
+<td>order_id, order_value, shipping_fee_charged, st_flag, package_id</td>
+</tr>
+<tr>
+<td>st_package_update</td>
+<td>Có thêm đơn vào gói</td>
+<td>package_id, n_orders, package_value, reached_200k</td>
+</tr>
+<tr>
+<td>st_opt_out</td>
+<td>Rút đơn khỏi gói để giao ngay</td>
+<td>package_id, order_id, days_held, reason</td>
 </tr>
 <tr>
 <td>order_cancelled</td>
 <td>Hủy đơn</td>
-<td>order_id, hours_after_order, reason</td>
+<td>order_id, package_id, hours_after_order, in_hold_window, reason</td>
+</tr>
+<tr>
+<td>st_package_closed</td>
+<td>Gói chốt lại để giao</td>
+<td>package_id, n_orders, package_value, shipping_fee_charged, is_free, subsidy_cost</td>
+</tr>
+<tr>
+<td>package_delivered</td>
+<td>Giao thành công</td>
+<td>package_id, promised_date, actual_date, is_late</td>
+</tr>
+<tr>
+<td>delivery_csat</td>
+<td>Người mua chấm điểm sau khi nhận</td>
+<td>package_id hoặc order_id, score, st_flag</td>
 </tr>
 <tr>
 <td>order_returned</td>
 <td>Trả hàng</td>
-<td>order_id, reason</td>
+<td>order_id, package_id, reason</td>
 </tr>
 </tbody>
 </table>
 <h3 id="3.2-C%C3%A1c-chi%E1%BB%81u-c%E1%BA%AFt-ph%C3%A2n-kh%C3%BAc">3.2 Các chiều cắt phân khúc<a class="anchor-link" href="#3.2-C%C3%A1c-chi%E1%BB%81u-c%E1%BA%AFt-ph%C3%A2n-kh%C3%BAc">¶</a></h3><ol>
-<li><strong>Nhóm tuổi:</strong> 18-24 là nhóm mục tiêu, các nhóm còn lại để kiểm tra guardrail.</li>
-<li><strong>Giá trị giỏ so với ngưỡng 200k:</strong> dưới 100k, 100 đến 149k, 150 đến 199k, từ 200k trở lên. Giải pháp phải tác động mạnh nhất ở các giỏ dưới ngưỡng.</li>
-<li><strong>Người dùng mới hay cũ:</strong> người dùng mới ít quen với phí ship của Shopee, nên có thể phản ứng khác.</li>
-<li><strong>Thiết bị:</strong> App và mobile web có giao diện khác nhau, cần kiểm tra tính năng hiển thị đúng trên cả hai.</li>
-<li><strong>Ngành hàng:</strong> Daily essentials có giỏ nhỏ nhất và checkout thấp nhất, là nơi kỳ vọng hiệu quả lớn nhất.</li>
-<li><strong>Nguồn truy cập:</strong> nhất là wishlist, vì giải pháp 10.2 dựa vào món đã lưu.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Nhóm tuổi:</mark> 18-24 là nhóm mục tiêu, các nhóm còn lại để kiểm tra guardrail.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Giá trị giỏ so với ngưỡng 200k:</mark> dưới 100k, 100 đến 149k, 150 đến 199k. Giỏ càng gần ngưỡng thì gói gom càng dễ đạt freeship.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Tần suất mua:</mark> người mua 1 đơn mỗi tháng và người mua nhiều đơn mỗi tháng. Giải pháp chỉ có ích khi có từ hai đơn trong 5 ngày, nên đây là chiều cắt quan trọng nhất.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Ngày giao đã chọn:</mark> Chủ nhật mặc định hay ngày tự chọn, để biết lựa chọn mặc định có phù hợp không.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Thành phố:</mark> TP.HCM, Hà Nội và tỉnh khác, vì năng lực giao hàng và thời gian giao khác nhau.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Người dùng mới hay cũ, thiết bị, ngành hàng:</mark> người dùng mới chưa quen tính năng; App và mobile web hiển thị khác nhau; Daily essentials có giỏ nhỏ nhất nên kỳ vọng hiệu quả lớn nhất.</li>
 </ol>
-<h3 id="3.3-Thi%E1%BA%BFt-k%E1%BA%BF-A/B-test">3.3 Thiết kế A/B test<a class="anchor-link" href="#3.3-Thi%E1%BA%BFt-k%E1%BA%BF-A/B-test">¶</a></h3><p>Đơn vị chia ngẫu nhiên là <strong>người dùng</strong> (không phải lượt truy cập), để một người luôn thấy cùng một phiên bản. Đối tượng là người dùng 18-24, chia 50/50 giữa control và treatment. Cỡ mẫu tính cho kiểm định hai tỷ lệ với mức ý nghĩa 5% và power 80%:</p>
+<h3 id="3.3-Thi%E1%BA%BFt-k%E1%BA%BF-A/B-test">3.3 Thiết kế A/B test<a class="anchor-link" href="#3.3-Thi%E1%BA%BFt-k%E1%BA%BF-A/B-test">¶</a></h3><p>Đơn vị chia ngẫu nhiên là <mark style="background:#FDE0D2;padding:0 2px">người dùng</mark>, không phải lượt truy cập hay đơn hàng, vì một gói gom gồm nhiều đơn của cùng một người. Đối tượng là người dùng 18-24, chia 50/50 giữa control (giao như hiện tại) và treatment (có Shipping Together). Cỡ mẫu tính cho kiểm định hai tỷ lệ với mức ý nghĩa 5% và power 80%:</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ee2381cf">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8b3d1fc4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.power</span><span class="w"> </span><span class="kn">import</span> <span class="n">NormalIndPower</span>
@@ -8459,12 +8587,12 @@ a.anchor-link {
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
 <style type="text/css">
 </style>
-<table id="T_61bcf">
+<table id="T_e8741">
 <thead>
 <tr>
 <th class="blank level0"> </th>
-<th class="col_heading level0 col0" id="T_61bcf_level0_col0">Số giỏ cần cho mỗi nhóm</th>
-<th class="col_heading level0 col1" id="T_61bcf_level0_col1">Số ngày nếu đưa mọi giỏ 18-24 vào test</th>
+<th class="col_heading level0 col0" id="T_e8741_level0_col0">Số giỏ cần cho mỗi nhóm</th>
+<th class="col_heading level0 col1" id="T_e8741_level0_col1">Số ngày nếu đưa mọi giỏ 18-24 vào test</th>
 </tr>
 <tr>
 <th class="index_name level0">Mức tăng tối thiểu cần phát hiện (điểm %)</th>
@@ -8474,29 +8602,29 @@ a.anchor-link {
 </thead>
 <tbody>
 <tr>
-<th class="row_heading level0 row0" id="T_61bcf_level0_row0">1,0</th>
-<td class="data row0 col0" id="T_61bcf_row0_col0">37,880</td>
-<td class="data row0 col1" id="T_61bcf_row0_col1">8,0</td>
+<th class="row_heading level0 row0" id="T_e8741_level0_row0">1,0</th>
+<td class="data row0 col0" id="T_e8741_row0_col0">37,880</td>
+<td class="data row0 col1" id="T_e8741_row0_col1">8,0</td>
 </tr>
 <tr>
-<th class="row_heading level0 row1" id="T_61bcf_level0_row1">1,5</th>
-<td class="data row1 col0" id="T_61bcf_row1_col0">16,867</td>
-<td class="data row1 col1" id="T_61bcf_row1_col1">3,5</td>
+<th class="row_heading level0 row1" id="T_e8741_level0_row1">1,5</th>
+<td class="data row1 col0" id="T_e8741_row1_col0">16,867</td>
+<td class="data row1 col1" id="T_e8741_row1_col1">3,5</td>
 </tr>
 <tr>
-<th class="row_heading level0 row2" id="T_61bcf_level0_row2">2,0</th>
-<td class="data row2 col0" id="T_61bcf_row2_col0">9,504</td>
-<td class="data row2 col1" id="T_61bcf_row2_col1">2,0</td>
+<th class="row_heading level0 row2" id="T_e8741_level0_row2">2,0</th>
+<td class="data row2 col0" id="T_e8741_row2_col0">9,504</td>
+<td class="data row2 col1" id="T_e8741_row2_col1">2,0</td>
 </tr>
 <tr>
-<th class="row_heading level0 row3" id="T_61bcf_level0_row3">3,0</th>
-<td class="data row3 col0" id="T_61bcf_row3_col0">4,238</td>
-<td class="data row3 col1" id="T_61bcf_row3_col1">0,9</td>
+<th class="row_heading level0 row3" id="T_e8741_level0_row3">3,0</th>
+<td class="data row3 col0" id="T_e8741_row3_col0">4,238</td>
+<td class="data row3 col1" id="T_e8741_row3_col1">0,9</td>
 </tr>
 <tr>
-<th class="row_heading level0 row4" id="T_61bcf_level0_row4">4,3</th>
-<td class="data row4 col0" id="T_61bcf_row4_col0">2,062</td>
-<td class="data row4 col1" id="T_61bcf_row4_col1">0,4</td>
+<th class="row_heading level0 row4" id="T_e8741_level0_row4">4,3</th>
+<td class="data row4 col0" id="T_e8741_row4_col0">2,062</td>
+<td class="data row4 col1" id="T_e8741_row4_col1">0,4</td>
 </tr>
 </tbody>
 </table>
@@ -8511,25 +8639,26 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0713911d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87a131d1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Chọn <strong>MDE 2 điểm phần trăm</strong> (từ 40,2% lên 42,2%), nhỏ hơn mức mục tiêu để không bỏ sót một giải pháp có hiệu quả vừa phải. Mức này cần khoảng 9.500 giỏ mỗi nhóm, tức khoảng 19.000 giỏ. Nhóm 18-24 có khoảng 285.000 lượt thêm giỏ mỗi tháng (khoảng 9.500 mỗi ngày), nên nếu đưa toàn bộ vào test thì chỉ cần khoảng 2 ngày, và chỉ cần dùng khoảng 15% lưu lượng là đủ mẫu trong 2 tuần. Vì vậy <strong>thời gian chạy do chu kỳ hành vi quyết định, không phải do cỡ mẫu</strong>:</p>
+<p>Chọn <mark style="background:#FDE0D2;padding:0 2px">MDE 2 điểm phần trăm</mark> (từ 40,2% lên 42,2%). Mức này cần khoảng 9.500 giỏ mỗi nhóm; nhóm 18-24 có khoảng 9.500 lượt thêm giỏ mỗi ngày, nên cỡ mẫu không phải là ràng buộc. Thời gian chạy do cơ chế của giải pháp quyết định:</p>
 <ol>
-<li>Chạy tối thiểu <strong>2 tuần trọn vẹn</strong> để bao phủ cả ngày thường lẫn cuối tuần, và kiểm tra hiệu ứng mới lạ (người dùng tò mò bấm vào tính năng mới trong vài ngày đầu).</li>
-<li><strong>Tránh các đợt sale lớn</strong> như 12.12 hay Tết, vì hành vi và ngưỡng freeship khi đó khác ngày thường.</li>
-<li>Một người có thể tạo nhiều giỏ, nên khi tính sai số cần gom theo người dùng (cluster theo user_id) thay vì coi mỗi giỏ là độc lập.</li>
-<li>Sau khi launch toàn bộ, giữ lại <strong>5% người dùng làm nhóm holdout trong 4 tuần</strong> để đo tác động dài hạn và theo dõi tỷ lệ trả hàng, vốn cần thời gian mới có dữ liệu.</li>
+<li>Chạy tối thiểu <mark style="background:#FDE0D2;padding:0 2px">3 tuần</mark>: 2 tuần trọn vẹn để mở gói và đặt đơn, cộng thêm 1 tuần để các gói mở trong những ngày cuối kịp đóng, giao và nhận đánh giá CSAT. Chỉ đánh giá các gói đã đóng.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Tránh các đợt sale lớn</mark> như 12.12 hay Tết, vì ngưỡng freeship và hành vi mua khi đó khác ngày thường.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Thử trước ở một hoặc hai thành phố</mark> để kiểm tra năng lực giao vào Chủ nhật của bên vận chuyển trước khi mở rộng.</li>
+<li>Một người có nhiều giỏ, nên khi tính sai số cần gom theo người dùng (cluster theo user_id).</li>
+<li>Sau khi launch toàn bộ, giữ lại <mark style="background:#FDE0D2;padding:0 2px">5% người dùng làm nhóm holdout trong 4 tuần</mark> để đo tác động dài hạn, nhất là tỷ lệ trả hàng và việc người dùng có tiếp tục chọn gom đơn sau lần đầu hay không.</li>
 </ol>
 <h3 id="3.4-Quy-t%E1%BA%AFc-ra-quy%E1%BA%BFt-%C4%91%E1%BB%8Bnh">3.4 Quy tắc ra quyết định<a class="anchor-link" href="#3.4-Quy-t%E1%BA%AFc-ra-quy%E1%BA%BFt-%C4%91%E1%BB%8Bnh">¶</a></h3><ol>
-<li><strong>Launch:</strong> chỉ số chính tăng có ý nghĩa thống kê (p nhỏ hơn 0,05) với mức tăng ít nhất 2 điểm phần trăm, chỉ số phụ thay đổi đúng hướng (giỏ phải trả ship giảm), và không guardrail nào vượt ngưỡng ở phần 2.</li>
-<li><strong>Lặp lại:</strong> chỉ số chính tăng nhưng chưa đủ ý nghĩa, hoặc chỉ tăng ở một vài phân khúc. Khi đó chỉnh thiết kế theo phân khúc có hiệu quả và test lại.</li>
-<li><strong>Dừng:</strong> bất kỳ guardrail nào vượt ngưỡng, nhất là tỷ lệ hủy đơn tăng hoặc đơn gom có nhiều món mới ngoài wishlist (dấu hiệu mua bốc đồng), kể cả khi chỉ số chính tăng.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Launch:</mark> chỉ số chính tăng có ý nghĩa thống kê (p nhỏ hơn 0,05) với mức tăng ít nhất 2 điểm phần trăm, tỷ lệ chọn gom đơn và phí ship mỗi đơn thay đổi đúng hướng, và không guardrail nào vượt ngưỡng ở phần 2.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Lặp lại:</mark> chỉ số chính tăng chưa đủ ý nghĩa, hoặc opt-in thấp. Khi đó xem lại cách trình bày lựa chọn trong giỏ hàng (vị trí, cách ghi số tiền ship tiết kiệm được), ngày giao mặc định hoặc độ dài thời gian giữ hàng, rồi test lại.</li>
+<li><mark style="background:#FDE0D2;padding:0 2px">Dừng:</mark> hủy đơn trong thời gian giữ, giao trễ hoặc CSAT vượt ngưỡng, hoặc giá trị đơn trung bình tăng bất thường (dấu hiệu mua thêm để đủ ngưỡng), kể cả khi chỉ số chính tăng.</li>
 </ol>
-<p>Sau launch, theo dõi hằng tuần bằng một dashboard gồm chỉ số chính, chỉ số phụ và guardrail, cắt theo các phân khúc ở 3.2.</p>
+<p>Sau launch, theo dõi hằng tuần bằng một dashboard gồm chỉ số chính, chuỗi chỉ số phụ (opt-in, % gói đạt 200k, phí ship mỗi đơn) và các guardrail, cắt theo các phân khúc ở 3.2.</p>
 </div>
 </div>
 </div>
