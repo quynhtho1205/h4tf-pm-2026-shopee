@@ -62,6 +62,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .kv dd.pos{color:var(--teal-strong)}
 .rule{font-size:12px;color:var(--ink-2);background:#fff;border:1px solid #E1E5EA;border-radius:10px;padding:10px 12px;line-height:1.5}
 .rule code{font-family:var(--mono);font-size:11.5px;color:var(--navy)}
+.evts{margin-top:16px}
+.evts summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--navy);list-style:none;display:flex;align-items:center;gap:6px}
+.evts summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.evts[open] summary::before{transform:rotate(45deg)}
+.evts summary::-webkit-details-marker{display:none}
+.evts .log{margin-top:10px}
 .log{list-style:none;font-family:var(--mono);font-size:11px;display:grid;gap:6px}
 .log li{background:#fff;border:1px solid #E1E5EA;border-radius:8px;padding:7px 9px;color:var(--ink-2);word-break:break-word}
 .log li b{color:var(--navy);font-weight:600}
@@ -1356,14 +1362,15 @@ function renderPanels(){
    <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
    <div class="row-ctl" style="margin-top:16px"><button class="btn-s ghost" data-act="reset">${ic('reset')}${t('reset')}</button></div>`;
   const b = state.bundle; const st = b ? bStats(b) : null;
+  const shipTxt = !st || !st.os.length ? '' : (b.phase==='open' ? (st.free ? t('hShipFree') : t('hShipOpen',{fee:vnd(WAIT_FEE)})) : b.phase==='decide' ? t('hShipWait') : (st.paid ? t('hShipPaid',{fee:vnd(st.paid)}) : t('hShipFree')));
   document.getElementById('hood').innerHTML = `
    <h1 style="font-size:16px">${t('hoodH')}</h1>
-   <h2>${t('liveH')}</h2>
-   <dl class="kv"><dt>${t('demoTime')}</dt><dd>${fcut(state.now)}</dd><dt>${t('spay')}</dt><dd>${vnd(state.spay)}</dd>
-    ${st && st.os.length ? `<dt>${t('bValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('bPhase')}</dt><dd>${t('ph_'+b.phase)}</dd><dt>${t('bPaid')}</dt><dd>${vnd(st.paid)}</dd><dt>${t('bDue')}</dt><dd class="pos">${b.phase==='open'||b.phase==='decide' ? (st.free?t('shipFreeLbl'):t('shipUnderLbl',{fee:vnd(WAIT_FEE)})) : (st.paid?vnd(st.paid):t('shipFreeLbl'))}</dd>` : `<dt>${t('bValue')}</dt><dd style="font-weight:400;color:#737B86">${t('bNone')}</dd>`}</dl>
-   <h2>${t('rulesH')}</h2><div class="rule">${t('rules')}</div>
-   <h2>${t('eventsH')}</h2>
-   ${state.events.length ? `<ul class="log">${state.events.map(e=>`<li><span class="t">${ftm(e.at)}</span><b>${e.name}</b>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('')}</ul>` : `<p class="log-empty">${t('eventsEmpty')}</p>`}`;
+   <p style="font-size:12px;margin-top:4px">${t('hoodSub')}</p>
+   <dl class="kv" style="margin-top:14px"><dt>${t('demoTime')}</dt><dd>${fcut(state.now)}</dd><dt>${t('spay')}</dt><dd>${vnd(state.spay)}</dd>
+    ${st && st.os.length ? `<dt>${t('pValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('shipFee')}</dt><dd class="pos">${shipTxt}</dd>` : `<dt>${t('pValue')}</dt><dd style="font-weight:400;color:#737B86">${t('bNone')}</dd>`}</dl>
+   <p class="rule" style="margin-top:14px">${t('rulesShort')}</p>
+   <details class="evts" ${state.evOpen?'open':''}><summary data-act="evToggle">${t('eventsSum',{n:state.events.length})}</summary>
+   ${state.events.length ? `<ul class="log">${state.events.map(e=>`<li><span class="t">${ftm(e.at)}</span><b>${e.name}</b>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('')}</ul>` : `<p class="log-empty">${t('eventsEmpty')}</p>`}</details>`;
   document.getElementById('disc').textContent = t('disclaimer');
 }
 
@@ -1564,6 +1571,15 @@ A.demoPlay = async (d) => {
   endDemo();
 };
 A.demoStop = () => endDemo();
+A.evToggle = () => { state.evOpen = !state.evOpen; renderPanels(); };
+Object.assign(T.en, {hoodH:'Money check', hoodSub:'Live numbers so you can verify every total in the phone.',
+  hShipFree:'Free (parcel ≥ ₫200,000)', hShipOpen:'₫0 now · {fee} or cancel at cut-off', hShipWait:'Waiting for her choice', hShipPaid:'{fee} paid',
+  rulesShort:'Parcel ≥ ₫200,000 → free shipping. Under ₫200,000 at cut-off → ship for ₫15,000 or cancel. Standard shipping is ₫23,000 per order.',
+  eventsSum:'Analytics events ({n})'});
+Object.assign(T.vi, {hoodH:'Kiểm tra tiền', hoodSub:'Số liệu trực tiếp để đối chiếu mọi con số trên điện thoại.',
+  hShipFree:'Miễn phí (kiện ≥ ₫200.000)', hShipOpen:'₫0 lúc này · {fee} hoặc hủy khi chốt', hShipWait:'Chờ Linh chọn', hShipPaid:'Đã trả {fee}',
+  rulesShort:'Kiện ≥ ₫200.000 → miễn phí ship. Dưới ₫200.000 khi chốt → giao với ₫15.000 hoặc hủy. Giao tiêu chuẩn ₫23.000 mỗi đơn.',
+  eventsSum:'Sự kiện analytics ({n})'});
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if(!el) return;
