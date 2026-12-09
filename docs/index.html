@@ -475,7 +475,7 @@ body.paused #finger{animation-play-state:paused}
         </div>
       </div>
     </div>
-    <div class="demo-ctl"><button class="btn-s ghost-d" data-act="demoPrev" title="←">‹ Back</button><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Pause · Space</button><button class="btn-s" id="stopFloat" data-act="demoStop">Stop demo · Esc</button><button class="btn-s ghost-d" data-act="demoNext" title="→">Next ›</button></div>
+    <div class="demo-ctl"><button class="btn-s ghost-d" data-act="demoPrev" title="←">‹ Back</button><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Pause · Space</button><button class="btn-s ghost-d" data-act="demoNext" title="→">Next ›</button></div>
   </main>
   <aside class="panel hood" id="hood" aria-label="Under the hood"></aside>
 </div>
@@ -1396,13 +1396,13 @@ function renderPanels(){
    <div class="row-ctl"><span class="seg" role="group" aria-label="${t('lang')}"><button data-act="lang" data-l="en" aria-pressed="${state.lang==='en'}">EN</button><button data-act="lang" data-l="vi" aria-pressed="${state.lang==='vi'}">VI</button></span>
     <button class="switch" data-act="annot" aria-pressed="${state.annotate}"><span class="track"></span>${t('annot')}</button></div>
    <div class="play-row">${demo.on
-     ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><button class="btn-s" data-act="demoStop">${ic('x')}${t('demoStop')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>`
+     ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>`
      : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
    <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol><p style="margin-top:6px;color:#737B86">${t('scExpTip')}</p></div>
    <h2>${t('stepsH')}</h2>
    <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><button class="dot" data-act="demoJump" data-s="1" data-n="${STEP_TO_DEMO[i]}" title="${t('dotJump')}" aria-label="${t('dotJump')} ${i+1}">${s.done?ic('check'):i+1}</button><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${btnOk(s.btn[0])?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
    <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
-   <div class="row-ctl" style="margin-top:16px"><button class="btn-s ghost" data-act="reset">${ic('reset')}${t('reset')}</button></div>`;
+   <div class="row-ctl" style="margin-top:16px"><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div>`;
   markJump();
   const b = state.bundle; const st = b ? bStats(b) : null;
   const shipTxt = !st || !st.os.length ? '' : (b.phase==='open' ? (st.free ? t('hShipFree') : t('hShipOpen',{fee:vnd(WAIT_FEE)})) : b.phase==='decide' ? t('hShipWait') : (st.paid ? t('hShipPaid',{fee:vnd(st.paid)}) : t('hShipFree')));
@@ -1644,6 +1644,7 @@ A.demoPlay = async (d) => {
   if(demo.run===myRun){ demo.fast = false; demo.target = null; document.body.classList.remove('ff'); endDemo(); }
 };
 A.demoStop = () => endDemo();
+A.resetAll = () => { if(demo.on){ demo.run = (demo.run||0) + 1; endDemo(); } A.reset(); };
 A.demoJump = (d) => {
   demo.target = {s:+d.s, n:+d.n};
   demo.on = false; demo.paused = false; document.body.classList.remove('paused');
@@ -1695,7 +1696,7 @@ Object.assign(T.vi, {
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if(!el) return;
-  if(demo.on && e.isTrusted && el.dataset.act!=='demoStop' && el.dataset.act!=='demoPause' && el.dataset.act!=='demoJump' && el.dataset.act!=='demoPrev' && el.dataset.act!=='demoNext') return;
+  if(demo.on && e.isTrusted && el.dataset.act!=='demoStop' && el.dataset.act!=='resetAll' && el.dataset.act!=='demoPause' && el.dataset.act!=='demoJump' && el.dataset.act!=='demoPrev' && el.dataset.act!=='demoNext') return;
   if(el.disabled || el.getAttribute('aria-disabled')==='true' && el.dataset.act!=='toCheckout') return;
   const fn = A[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset); }
 });
@@ -1704,7 +1705,7 @@ document.addEventListener('keydown', e => {
   if(e.key===' ' && demo.on){ e.preventDefault(); A.demoPause(); return; }
   if(e.key==='ArrowLeft' && demo.on){ e.preventDefault(); A.demoPrev(); return; }
   if(e.key==='ArrowRight' && demo.on){ e.preventDefault(); A.demoNext(); return; }
-  if(e.key==='Escape' && demo.on){ endDemo(); return; }
+  if(e.key==='Escape' && demo.on){ A.demoPause(); return; }
   if(e.key==='Escape' && state.sheet) closeSheet();
 });
 
