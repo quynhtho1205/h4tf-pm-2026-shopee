@@ -60,6 +60,17 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .kv dt{color:var(--ink-2)}
 .kv dd{font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
 .kv dd.pos{color:var(--teal-strong)}
+.cmp{margin-top:14px;background:#fff;border:1px solid #E1E5EA;border-radius:10px;padding:10px 12px}
+.cmp h3{font-size:12.5px;font-weight:700;margin:0 0 6px}
+.cmp table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.cmp th{font-weight:600;color:var(--ink-2);text-align:right;padding:3px 0 5px;font-size:11.5px}
+.cmp td{text-align:right;padding:3px 0;color:var(--ink-2)}
+.cmp td:first-child{text-align:left}
+.cmp .hl{color:var(--orange);font-weight:650}
+.cmp tr.tot td{border-top:1px solid #E1E5EA;padding-top:6px;font-weight:700;color:var(--ink,#222)}
+.cmp tr.tot td.hl{color:var(--orange)}
+.cmp-save{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--orange)}
+.cmp-note,.cmp-empty{margin-top:4px;font-size:11.5px;color:#737B86;line-height:1.45}
 .rule{font-size:12px;color:var(--ink-2);background:#fff;border:1px solid #E1E5EA;border-radius:10px;padding:10px 12px;line-height:1.5}
 .rule code{font-family:var(--mono);font-size:11.5px;color:var(--navy)}
 .evts{margin-top:16px}
@@ -452,7 +463,6 @@ body.paused #finger{animation-play-state:paused}
       </div>
     </div>
     <div class="demo-ctl"><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Pause · Space</button><button class="btn-s" id="stopFloat" data-act="demoStop">Stop demo · Esc</button></div>
-    <p class="disclaimer" id="disc"></p>
   </main>
   <aside class="panel hood" id="hood" aria-label="Under the hood"></aside>
 </div>
@@ -1351,6 +1361,20 @@ function progress(){
 }
 function btnOk(act){ const b = state.bundle; if(act==='cutoff') return !!(b && b.phase==='open'); if(act==='deliver') return !!(b && (b.phase==='settled'||b.phase==='decide')) || state.orders.some(o=>!o.cx&&!o.bundle&&o.status!=='delivered'); return true; }
 function currentStep(){ const p = progress(); const i = p.findIndex(s=>!s.done); return i; }
+function cmpBlock(b, st){
+  if(!st || !st.os.length) return `<div class="cmp"><h3>${t('cmpH')}</h3><p class="cmp-empty">${t('cmpEmpty')}</p></div>`;
+  const tog = b.phase==='open' ? (st.free ? 0 : WAIT_FEE) : b.phase==='decide' ? WAIT_FEE : st.paid;
+  const save = st.stdFees - tog;
+  const note = b.phase==='open' && !st.free ? t('cmpNoteOpen') : b.phase==='decide' ? t('cmpNoteDecide') : '';
+  const n = st.os.length;
+  return `<div class="cmp"><h3>${t('cmpH')}</h3>
+   <table><thead><tr><th></th><th>${t('cmpStd',{n, s:n>1?'s':''})}</th><th class="hl">${t('cmpTog')}</th></tr></thead><tbody>
+   <tr><td>${t('cmpItems')}</td><td>${vnd(st.value)}</td><td class="hl">${vnd(st.value)}</td></tr>
+   <tr><td>${t('cmpShip')}</td><td>${vnd(st.stdFees)}</td><td class="hl">${vnd(tog)}</td></tr>
+   <tr class="tot"><td>${t('cmpTotal')}</td><td>${vnd(st.value+st.stdFees)}</td><td class="hl">${vnd(st.value+tog)}</td></tr>
+   </tbody></table>
+   <p class="cmp-save">${t('cmpSave',{v:vnd(save)})}</p>${note?`<p class="cmp-note">${note}</p>`:''}</div>`;
+}
 function renderPanels(){
   const P = progress(); const cur = currentStep();
   document.getElementById('guide').innerHTML = `
@@ -1361,6 +1385,7 @@ function renderPanels(){
    <div class="play-row">${demo.on
      ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><button class="btn-s" data-act="demoStop">${ic('x')}${t('demoStop')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>`
      : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
+   <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol></div>
    <h2>${t('stepsH')}</h2>
    <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><span class="dot">${s.done?ic('check'):i+1}</span><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${btnOk(s.btn[0])?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
    <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
@@ -1372,10 +1397,10 @@ function renderPanels(){
    <p style="font-size:12px;margin-top:4px">${t('hoodSub')}</p>
    <dl class="kv" style="margin-top:14px"><dt>${t('demoTime')}</dt><dd>${fcut(state.now)}</dd><dt>${t('spay')}</dt><dd>${vnd(state.spay)}</dd>
     ${st && st.os.length ? `<dt>${t('pValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('shipFee')}</dt><dd class="pos">${shipTxt}</dd>` : `<dt>${t('pValue')}</dt><dd style="font-weight:400;color:#737B86">${t('bNone')}</dd>`}</dl>
+   ${cmpBlock(b, st)}
    <p class="rule" style="margin-top:14px">${t('rulesShort')}</p>
    <details class="evts" ${state.evOpen?'open':''}><summary data-act="evToggle">${t('eventsSum',{n:state.events.length})}</summary>
    ${state.events.length ? `<ul class="log">${state.events.map(e=>`<li><span class="t">${ftm(e.at)}</span><b>${e.name}</b>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('')}</ul>` : `<p class="log-empty">${t('eventsEmpty')}</p>`}</details>`;
-  document.getElementById('disc').textContent = t('disclaimer');
 }
 
 function applyCoach(){
@@ -1599,6 +1624,28 @@ Object.assign(T.vi, {hoodH:'Kiểm tra tiền', hoodSub:'Số liệu trực ti�
   hShipFree:'Miễn phí (kiện ≥ ₫200.000)', hShipOpen:'₫0 lúc này · {fee} hoặc hủy khi chốt', hShipWait:'Chờ Linh chọn', hShipPaid:'Đã trả {fee}',
   rulesShort:'Kiện ≥ ₫200.000 → miễn phí ship. Dưới ₫200.000 khi chốt → giao với ₫15.000 hoặc hủy. Giao tiêu chuẩn ₫23.000 mỗi đơn.',
   eventsSum:'Sự kiện analytics ({n})'});
+
+Object.assign(T.en, {
+  guideLead:'Linh is a 20-year-old student in Thu Duc. She wants a ₫59,000 bottle of shampoo, but shipping adds ₫23,000, 39% of the order, so she would probably leave it in the cart. Follow her week with Shipping Together.',
+  stepsH:'Step by step', hoodH:'Cost check', hoodSub:'Updates live as you tap through the phone.',
+  scExpH:'The demo plays two cases:',
+  scExp1:'Linh later orders a face wash she needs, the parcel passes ₫200,000 and ships free.',
+  scExp2:'Linh orders nothing else, the parcel stays under ₫200,000 and she ships it for ₫15,000 instead of ₫23,000 (or cancels).',
+  cmpH:'Standard vs Shipping Together', cmpEmpty:'Place an order with Shipping Together to see the before and after cost.',
+  cmpStd:'Standard ({n} order{s})', cmpTog:'Shipping Together', cmpItems:'Items', cmpShip:'Shipping', cmpTotal:'Total',
+  cmpSave:'Linh saves {v} on shipping', cmpNoteOpen:'If the parcel reaches ₫200,000 before the cut-off, shipping drops to ₫0.', cmpNoteDecide:'Or she cancels for a full refund.'
+});
+Object.assign(T.vi, {
+  guideLead:'Linh 20 tuổi, là sinh viên ở Thủ Đức. Linh muốn mua một chai dầu gội giá ₫59.000, nhưng phí ship tới ₫23.000, bằng 39% tiền hàng, nên nhiều khả năng Linh sẽ bỏ lại trong giỏ. Cùng theo dõi một tuần mua sắm của Linh khi có Gom đơn ship cùng.',
+  stepsH:'Tự bấm từng bước', hoodH:'So sánh chi phí', hoodSub:'Tự cập nhật theo từng thao tác trên điện thoại.',
+  scExpH:'Demo chạy lần lượt 2 trường hợp:',
+  scExp1:'Vài ngày sau Linh mua thêm sữa rửa mặt đang cần, kiện vượt ₫200.000 nên được miễn phí ship.',
+  scExp2:'Linh không mua thêm gì, kiện dưới ₫200.000 nên Linh trả ₫15.000 thay vì ₫23.000 (hoặc hủy đơn).',
+  cmpH:'Giao thường và Gom đơn ship cùng', cmpEmpty:'Đặt một đơn bằng Gom đơn ship cùng để xem chi phí trước và sau.',
+  cmpStd:'Giao thường ({n} đơn)', cmpTog:'Gom đơn', cmpItems:'Tiền hàng', cmpShip:'Phí ship', cmpTotal:'Tổng',
+  demoPlay:'Chạy demo tự động · 2 trường hợp', sc1T:'Trường hợp 1/2', sc2T:'Trường hợp 2/2', capS1:'Trường hợp 1 · kiện đạt ₫200k', capS2:'Trường hợp 2 · kiện dưới ₫200k', try2:'Trường hợp 2 của demo tự động chạy trọn nhánh này.',
+  cmpSave:'Linh tiết kiệm {v} phí ship', cmpNoteOpen:'Nếu kiện đạt ₫200.000 trước giờ chốt, phí ship còn ₫0.', cmpNoteDecide:'Hoặc Linh hủy đơn và được hoàn tiền toàn bộ.'
+});
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if(!el) return;
