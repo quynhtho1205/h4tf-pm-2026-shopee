@@ -373,6 +373,16 @@ button.ship{width:100%;text-align:left}
 body.playing #shield{display:block}
 #cap{position:absolute;left:12px;right:12px;bottom:96px;z-index:80;background:rgba(13,33,70,.94);color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1);pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
 #cap.on{opacity:1;transform:none}
+#cap{font-size:14px}
+#cap .cap-s{grid-column:1/-1;font-size:12px;font-weight:800;letter-spacing:.02em;color:#FFB59F;text-transform:uppercase;margin-bottom:-2px}
+#scene{position:absolute;inset:0;z-index:95;background:rgba(13,33,70,.94);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:36px 30px;opacity:0;pointer-events:none;transition:opacity .35s}
+#scene.on{opacity:1}
+#scene .sc-t{display:inline-block;align-self:flex-start;background:var(--orange);font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:14px}
+#scene h2{font-size:30px;line-height:1.15;font-weight:800;margin:16px 0 12px;letter-spacing:-.01em}
+#scene p{font-size:16px;line-height:1.5;color:#D7DEEA}
+#scene ul{list-style:none;margin-top:18px;display:grid;gap:14px}
+#scene li{font-size:15px;line-height:1.45;color:#D7DEEA;padding:12px 14px;background:rgba(255,255,255,.07);border-radius:10px}
+#scene li b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
 #cap.top{bottom:auto;top:104px}
 #cap .cap-n{font-size:11px;font-weight:700;background:var(--orange);border-radius:10px;padding:1px 7px;margin-top:2px;font-variant-numeric:tabular-nums}
 #finger{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(13,33,70,.32);border:2.5px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.4);z-index:200;pointer-events:none;opacity:0;transition:transform .65s cubic-bezier(.45,.05,.25,1),opacity .2s}
@@ -426,7 +436,8 @@ body.playing #stopFloat{display:inline-flex}
           <div id="sheet" aria-hidden="true"></div>
           <div id="toast" role="status" aria-live="polite"></div>
           <div id="shield" aria-hidden="true"></div>
-          <div id="cap" role="status" aria-live="polite"><span class="cap-n"></span><span class="cap-t"></span></div>
+          <div id="cap" role="status" aria-live="polite"><span class="cap-s"></span><span class="cap-n"></span><span class="cap-t"></span></div>
+          <div id="scene" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -707,7 +718,7 @@ Object.assign(T.en, {
   s7:'<b>Open My purchases.</b> The parcel passed ₫200,000, so shipping is free.',
   s8:'<b>Saturday 23:59 cut-off.</b> The parcel ships free. Under ₫200,000 she would choose: ship for ₫15,000 or cancel.',
   try1:'Cancel the face-wash order, then pass the cut-off: the parcel is under ₫200,000, so she chooses to ship for ₫15,000 or cancel.',
-  try2:'Demo 2 plays that path end to end.',
+  try2:'Scenario 2 of the auto demo plays that path end to end.',
   rules:'<code>parcel value = item prices of all orders in it</code><br><code>at checkout: shipping = 0</code><br><code>at cut-off: value ≥ 200,000 → free</code><br><code>otherwise → ship for 15,000 or cancel</code><br>Waiting up to 5 days earns a lower fee than the standard ₫23,000. Vouchers never lower the parcel value.',
   bPhase:'Parcel status', ph_open:'Collecting', ph_decide:'Needs decision', ph_settled:'Shipped', ph_delivered:'Delivered', ph_void:'Cancelled',
   bPaid:'Shipping paid', bDue:'Shipping at cut-off',
@@ -748,7 +759,7 @@ Object.assign(T.vi, {
   s7:'<b>Mở Đơn mua.</b> Kiện đã vượt ₫200.000 nên được freeship.',
   s8:'<b>Chốt đơn 23:59 thứ Bảy.</b> Kiện giao miễn phí. Nếu dưới ₫200.000, Linh chọn: giao với ₫15.000 hoặc hủy.',
   try1:'Hủy đơn sữa rửa mặt rồi qua giờ chốt: kiện dưới ₫200.000, Linh chọn giao với ₫15.000 hoặc hủy.',
-  try2:'Demo 2 chạy trọn nhánh này.',
+  try2:'Kịch bản 2 của demo tự động chạy trọn nhánh này.',
   rules:'<code>giá trị kiện = tổng giá sản phẩm các đơn trong kiện</code><br><code>khi thanh toán: phí ship = 0</code><br><code>khi chốt: giá trị ≥ 200.000 → miễn phí</code><br><code>nếu không → giao với 15.000 hoặc hủy</code><br>Chờ tối đa 5 ngày được phí thấp hơn mức tiêu chuẩn ₫23.000. Voucher không làm giảm giá trị kiện.',
   bPhase:'Trạng thái kiện', ph_open:'Đang gom', ph_decide:'Chờ quyết định', ph_settled:'Đang giao', ph_delivered:'Đã giao', ph_void:'Đã hủy',
   bPaid:'Phí ship đã trả', bDue:'Phí ship khi chốt',
@@ -1339,7 +1350,7 @@ function renderPanels(){
     <button class="switch" data-act="annot" aria-pressed="${state.annotate}"><span class="track"></span>${t('annot')}</button></div>
    <div class="play-row">${demo.on
      ? `<button class="btn-s" data-act="demoStop">${ic('x')}${t('demoStop')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t('demoRunning')}</span>`
-     : `<button class="btn-s btn-play" data-act="demoPlay" data-s="1">${ic('play')}${t('demoPlay')}</button><button class="btn-s ghost" data-act="demoPlay" data-s="2">${ic('play')}${t('demoPlay2')}</button>`}</div>
+     : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
    <h2>${t('stepsH')}</h2>
    <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><span class="dot">${s.done?ic('check'):i+1}</span><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${btnOk(s.btn[0])?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
    <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
@@ -1422,6 +1433,26 @@ Object.assign(T.vi, {
   d14:'Chủ nhật: nhận một kiện duy nhất.',
   d15:'Hai nhu cầu thật, một kiện, tiết kiệm ₫46.000 phí ship so với đặt riêng từng đơn.'
 });
+Object.assign(T.en, {
+  demoPlay:'Play auto demo · 2 scenarios',
+  sc1T:'Scenario 1 of 2', sc1H:'The parcel reaches ₫200,000', sc1P:'Linh orders shampoo now and a face wash 3 days later. Both ship in one parcel, free.',
+  sc2T:'Scenario 2 of 2', sc2H:'The parcel stays under ₫200,000', sc2P:'Linh orders only the shampoo. At the cut-off she chooses: ship it for ₫15,000 instead of ₫23,000, or cancel.',
+  capS1:'Scenario 1 · parcel reaches ₫200k', capS2:'Scenario 2 · parcel stays under ₫200k',
+  endT:'Demo complete', endH:'Real needs only, no pressure to buy more',
+  end1:'<b>Scenario 1: ₫204,000 parcel</b>Free shipping. Saved ₫46,000 vs two separate orders.',
+  end2:'<b>Scenario 2: ₫59,000 parcel</b>Shipped for ₫15,000 instead of ₫23,000, or cancel for a full refund.',
+  e1:'Linh orders only the shampoo and picks Sunday delivery.'
+});
+Object.assign(T.vi, {
+  demoPlay:'Chạy demo tự động · 2 kịch bản',
+  sc1T:'Kịch bản 1/2', sc1H:'Kiện đạt ₫200.000', sc1P:'Linh đặt dầu gội, 3 ngày sau đặt thêm sữa rửa mặt. Cả hai đi chung một kiện, miễn phí ship.',
+  sc2T:'Kịch bản 2/2', sc2H:'Kiện chưa đạt ₫200.000', sc2P:'Linh chỉ đặt dầu gội. Tới giờ chốt, Linh chọn: giao với ₫15.000 thay vì ₫23.000, hoặc hủy.',
+  capS1:'Kịch bản 1 · kiện đạt ₫200k', capS2:'Kịch bản 2 · kiện dưới ₫200k',
+  endT:'Hết demo', endH:'Chỉ nhu cầu thật, không ép mua thêm',
+  end1:'<b>Kịch bản 1: kiện ₫204.000</b>Miễn phí ship. Tiết kiệm ₫46.000 so với đặt riêng hai đơn.',
+  end2:'<b>Kịch bản 2: kiện ₫59.000</b>Giao với ₫15.000 thay vì ₫23.000, hoặc hủy và được hoàn đủ.',
+  e1:'Linh chỉ đặt dầu gội và chọn nhận Chủ nhật.'
+});
 const SCRIPT2 = [
   {c:'e1', tap:'#app [data-coach="add"]'}, {tap:'#sheet [data-act="confirmAdd"]'}, {tap:'#app [data-act="openCart"]'}, {tap:'#app [data-act="toCheckout"]'},
   {tap:'#app [data-act="sheetShip"]'}, {tap:'#sheet [data-dow="0"]'}, {tap:'#sheet [data-act="confirmShip"]'},
@@ -1486,6 +1517,7 @@ async function pointAt(sel){
 }
 function showCaption(n, total, key){
   const cap = document.getElementById('cap');
+  cap.querySelector('.cap-s').textContent = demo.scen ? t(demo.scen) : '';
   cap.querySelector('.cap-n').textContent = n ? `${n}/${total}` : '';
   cap.querySelector('.cap-n').style.display = n ? '' : 'none';
   cap.querySelector('.cap-t').textContent = t(key);
@@ -1499,11 +1531,17 @@ async function runDemo(script){
     if(s.p){ await pointAt(s.p); await dwait(1300); }
     if(s.tap){ const el = await pointAt(s.tap); fingerEl.classList.remove('tap'); void fingerEl.offsetWidth; fingerEl.classList.add('tap'); await dwait(220); el.click(); await dwait(800); }
   }
-  showCaption(0, total, 'demoDone'); await dwait(3500);
 }
+async function showScene(tag, h, body){
+  const el = document.getElementById('scene');
+  document.getElementById('cap').classList.remove('on'); fingerEl.classList.remove('on');
+  el.innerHTML = `<span class="sc-t">${t(tag)}</span><h2>${t(h)}</h2>${body}`;
+  el.classList.add('on');
+}
+function hideScene(){ document.getElementById('scene').classList.remove('on'); }
 function endDemo(){
   demo.on = false; document.body.classList.remove('playing');
-  fingerEl.classList.remove('on','tap'); document.getElementById('cap').classList.remove('on');
+  fingerEl.classList.remove('on','tap'); document.getElementById('cap').classList.remove('on'); hideScene(); demo.scen = null;
   renderPanels(); applyCoach();
 }
 A.demoPlay = async (d) => {
@@ -1514,7 +1552,15 @@ A.demoPlay = async (d) => {
   void fingerEl.offsetWidth; fingerEl.style.transition = '';
   renderPanels();
   document.querySelectorAll('.body, .panel').forEach(b=>b.scrollTop=0);
-  try{ await runDemo(d && d.s==='2' ? SCRIPT2 : SCRIPT); } catch(err){ if(err!=='stop') console.error(err); }
+  try{
+    showScene('sc1T','sc1H',`<p>${t('sc1P')}</p>`); await dwait(3200); hideScene(); await dwait(350);
+    demo.scen = 'capS1'; await runDemo(SCRIPT); await dwait(1200);
+    showScene('sc2T','sc2H',`<p>${t('sc2P')}</p>`); await dwait(1200);
+    A.reset(); document.querySelectorAll('.body').forEach(b=>b.scrollTop=0); await dwait(2000); hideScene(); await dwait(350);
+    demo.scen = 'capS2'; await runDemo(SCRIPT2); await dwait(1500);
+    demo.scen = null;
+    showScene('endT','endH',`<ul><li>${t('end1')}</li><li>${t('end2')}</li></ul>`); await dwait(6500);
+  } catch(err){ if(err!=='stop') console.error(err); }
   endDemo();
 };
 A.demoStop = () => endDemo();
