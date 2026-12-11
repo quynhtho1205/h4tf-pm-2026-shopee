@@ -766,8 +766,7 @@ const T = {
   hoodH:'Shipping fee comparison', hoodSub:'Updates live as you tap.', demoTime:'Demo time', spayBal:'ShopeePay',
   cmpH:'This checkout', cmpStd:'Standard shipping', cmpNew:'With the prototype', cmpSave:'Linh saves {v} on shipping',
   cmpEmpty:'Open a checkout to compare shipping with and without Shipping Together.',
-  ruleH:'Rules in this prototype', rule1:'Same-hub items, 2 or more: one fee for the trip. <code>&lt;100k −35%</code> <code>100–149k −50%</code> <code>150–199k −75%</code> <code>≥200k free</code>',
-  rule2:'Exit popup: shipping ≥ 15% of order, max once per 24h. Voucher caps shipping at 15% of the order (min ₫5,000).', rule3:'Tier % and the 15% cap are A/B parameters, not fixed numbers.',
+  ruleH:'How shipping is charged', rule1:'With 2 or more items from the same hub in your cart, they ship together in one trip and you pay shipping only once.', rule2:'<p style="margin-top:6px">The fee drops with the total of the same-hub items:</p><ul class="try"><li>Under ₫100k: 35% off shipping</li><li>₫100k to ₫149k: 50% off shipping</li><li>₫150k to ₫199k: 75% off shipping</li><li>₫200k and up: free shipping</li></ul>', rule3:'When you try to leave checkout and shipping is 15% of the order or more, Shopee shows a popup with a shipping voucher that brings shipping down to at most 15% of the order (min ₫5,000). Example: a ₫59,000 order with ₫23,000 shipping drops to ₫9,000. The popup shows at most once every 24 hours.',
   metH:'Metrics the prototype logs (B9)', m1:'Group section views', m2:'Items ticked in group', m3:'Trips reaching ₫200,000', m4:'Orders from the group', m5:'Exit popups shown', m6:'Popup accepted',
   eventsSum:'Analytics events ({n})', eventsEmpty:'Tap around the phone to see events.',
   demoPlay:'Play auto demo · 2 cases', demoRunning:'Auto demo running…', demoPauseB:'Pause', demoResume:'Resume', demoPausedTxt:'Demo paused', demoFreeB:'Explore freely', demoRestartB:'Restart from the beginning',
@@ -838,8 +837,7 @@ const T = {
   hoodH:'So sánh phí ship', hoodSub:'Tự cập nhật theo từng thao tác.', demoTime:'Thời gian demo', spayBal:'ShopeePay',
   cmpH:'Đơn đang thanh toán', cmpStd:'Giao thường', cmpNew:'Với prototype', cmpSave:'Linh tiết kiệm {v} phí ship',
   cmpEmpty:'Mở trang thanh toán để so phí ship có và không có Gom đơn ship cùng.',
-  ruleH:'Quy tắc trong prototype', rule1:'Từ 2 món cùng kho: một phí cho cả chuyến. <code>&lt;100k −35%</code> <code>100–149k −50%</code> <code>150–199k −75%</code> <code>≥200k miễn phí</code>',
-  rule2:'Popup khi thoát: phí ship ≥ 15% đơn, tối đa 1 lần/24h. Voucher giới hạn phí ship ở 15% giá trị đơn (tối thiểu ₫5.000).', rule3:'% các bậc và mức 15% là tham số để A/B, không phải số cố định.',
+  ruleH:'Cách tính phí ship', rule1:'Có từ 2 món cùng kho trong giỏ thì giao chung một chuyến, chỉ trả một lần phí ship.', rule2:'<p style="margin-top:6px">Phí ship giảm theo tổng tiền các món cùng kho:</p><ul class="try"><li>Đơn dưới 100k: giảm 35% phí ship</li><li>Đơn từ 100k đến 149k: giảm 50% phí ship</li><li>Đơn từ 150k đến 199k: giảm 75% phí ship</li><li>Đơn từ 200k trở lên: miễn phí ship</li></ul>', rule3:'Khi bạn bấm thoát khỏi trang thanh toán mà phí ship chiếm từ 15% giá trị đơn trở lên, Shopee sẽ hiện popup tặng voucher giảm phí ship, để phí ship chỉ còn tối đa 15% giá trị đơn (thấp nhất ₫5.000). Ví dụ đơn ₫59.000 phí ship ₫23.000 thì voucher kéo phí ship xuống còn ₫9.000. Popup này hiện tối đa 1 lần mỗi 24 giờ.',
   metH:'Chỉ số prototype ghi lại (B9)', m1:'Lượt xem nhóm gom', m2:'Món được tick trong nhóm', m3:'Chuyến đạt ₫200.000', m4:'Đơn đặt từ nhóm', m5:'Lượt hiện popup', m6:'Popup được chấp nhận',
   eventsSum:'Sự kiện analytics ({n})', eventsEmpty:'Bấm thử trên điện thoại để thấy sự kiện.',
   demoPlay:'Chạy demo tự động · 2 trường hợp', demoRunning:'Đang chạy demo…', demoPauseB:'Tạm dừng', demoResume:'Tiếp tục', demoPausedTxt:'Đang tạm dừng', demoFreeB:'Tự thao tác', demoRestartB:'Làm lại từ đầu',
@@ -1367,7 +1365,7 @@ function renderPanels(){
    ${cmpBlock()}
    <div class="cmp try-box"><h3>${t('tryH')}</h3><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
    <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
-   <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p><p style="margin-top:4px">${t('rule2')}</p></div>`;
+   <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p>${t('rule2')}<p style="margin-top:6px">${t('rule3')}</p></div>`;
 }
 const COACH = [['banner'],['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['openTrip'],['buy'],['coBack']];
 function applyCoach(){
