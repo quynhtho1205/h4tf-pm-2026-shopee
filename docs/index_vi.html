@@ -554,6 +554,96 @@ body.paused #finger{animation-play-state:paused}
 .mtable{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
 .mtable td{padding:4px 0;border-bottom:1px solid #EEF0F3;color:var(--ink-2)}
 .mtable td:last-child{text-align:right;font-weight:650;color:var(--navy);font-variant-numeric:tabular-nums}
+
+/* ---------- v3: Shopee-native home ---------- */
+.home-top .sbox .cam{margin-left:auto;width:20px;height:20px;color:#999}
+.home-body{background:#F5F5F5}
+.hcar{position:relative;height:150px;background:#fff;overflow:hidden}
+.hslide{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 16px 22px;text-align:left;color:#fff;opacity:0;transition:opacity .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hslide.on{opacity:1;pointer-events:auto}
+.hslide.st{background:linear-gradient(115deg,#F53D2D 0%,#FF6533 58%,#FF8A3D 100%)}
+.hslide.mall{background:linear-gradient(115deg,#B5000F,#D0011B 60%,#E8303B)}
+.hslide.vch{background:linear-gradient(115deg,#0D2146,#1B3A6B)}
+.st-tx{display:flex;flex-direction:column;gap:4px;max-width:62%}
+.st-tx b{font-size:21px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.st-tx span{font-size:12.5px;line-height:1.35;color:#FFEDE6}
+.hslide.vch .st-tx span{color:#D7DEEA}
+.st-tx i{font-style:normal;align-self:flex-start;margin-top:6px;background:#fff;color:var(--orange);font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px}
+.st-art{width:118px;height:88px;flex:none;filter:drop-shadow(0 6px 10px rgba(120,20,0,.28))}
+.bigtag{font-size:34px;font-weight:800;border:3px solid #fff;border-radius:6px;padding:2px 12px;transform:rotate(-6deg)}
+.bigic{width:64px!important;height:64px!important;stroke-width:1.3;opacity:.95}
+.hdots{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:5px;justify-content:center}
+.hdots button{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.55);padding:0;transition:width .3s}
+.hdots button.on{width:14px;background:#fff}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#fff;padding:12px 6px 10px}
+.qk{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;line-height:1.2;color:var(--ink);text-align:center}
+.qi{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.qi svg.i{width:22px;height:22px}
+.qi em{position:absolute;top:-6px;right:-10px;font-style:normal;font-size:9px;font-weight:800;background:#FFD400;color:#7A2A17;padding:1px 4px;border-radius:6px;border:1.5px solid #fff}
+.wallet{display:grid;grid-template-columns:1fr 1fr 1.25fr;margin:8px 0 0;background:#fff;border-top:1px solid var(--line-2)}
+.wc{display:flex;flex-direction:column;gap:2px;padding:9px 10px;text-align:left;border-right:1px solid var(--line-2)}
+.wc:last-child{border-right:0}
+.wc .wl{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-2)}
+.wc .wl svg.i{width:14px;height:14px;color:var(--orange)}
+.wc b{font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.wc.gm .wl svg.i{color:var(--teal)}
+.wc.gm b{color:var(--teal-strong)}
+.hsec{margin-top:8px;display:flex;justify-content:center;padding:0;border-bottom:0}
+.hsec span{display:block;padding:11px 0 9px;border-bottom:3px solid var(--orange);font-size:13.5px}
+.tile .ti{position:relative}
+.tdisc{position:absolute;top:0;right:0;background:#FFE97A;color:var(--orange-600);font-size:11px;font-weight:700;padding:2px 4px}
+.tloc{display:flex;align-items:center;gap:2px;padding:0 8px 8px;font-size:11px;color:var(--muted)}
+.tloc svg.i{width:12px;height:12px}
+
+/* ---------- v3: program page ---------- */
+.pg-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 16px;background:linear-gradient(115deg,#F53D2D,#FF6533 60%,#FF8A3D);color:#fff}
+.pg-hero .st-tx{max-width:64%}
+.pg-sec{background:#fff;margin-top:8px;padding:14px 14px 16px}
+.pg-sec h2{font-size:15px;font-weight:650;margin-bottom:10px}
+.pg-grp{border:1px solid var(--line);border-radius:6px;padding:10px 0 4px;margin-bottom:8px}
+.pg-grp.off{background:#FAFAFA}
+.pg-gh{display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13px}
+.pg-gh svg.i{width:16px;height:16px;color:var(--teal)}
+.pg-gh span{margin-left:auto;color:var(--muted);font-size:12px}
+.pg-th{display:flex;gap:6px;padding:8px 12px 0}
+.pg-th .thumb{width:44px;height:44px}
+.pg-note{font-size:12px;color:var(--ink-2);padding:0 12px 8px}
+.pg-sec > .pg-note{padding:6px 0 0}
+.pg-steps{list-style:none;display:grid;gap:0;position:relative}
+.pg-steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:0 0 14px;position:relative}
+.pg-steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:34px;bottom:2px;width:2px;background:var(--teal-50)}
+.pg-steps li > svg.i{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--teal-50);color:var(--teal-strong)}
+.pg-steps b{display:block;font-size:13.5px;font-weight:650}
+.pg-steps span{font-size:12.5px;color:var(--ink-2)}
+.pg-prom{list-style:none;display:grid;gap:10px}
+.pg-prom li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:13px;color:var(--ink)}
+.pg-prom svg.i{width:18px;height:18px;color:var(--teal)}
+
+/* ---------- v3: cart strip (Shopee "spend more" strip pattern) ---------- */
+.gom-strip{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#FFF4F1;border-bottom:1px solid #FBE3DC;font-size:12.5px}
+.gchip{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;border:1px solid var(--orange);color:var(--orange);background:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:2px}
+.gchip svg.i{width:13px;height:13px}
+.gs-t{color:var(--ink);flex:1}
+.gs-l{display:inline-flex;align-items:center;color:var(--orange);font-size:12px;white-space:nowrap}
+.gs-l svg.i{width:14px;height:14px}
+.gom{border-top:0}
+
+/* ---------- v3: success, trip detail, csat ---------- */
+.ok-save{display:inline-block;margin-top:10px!important;background:#fff;color:var(--teal-strong);font-weight:700;font-size:13.5px!important;padding:5px 12px;border-radius:14px;opacity:1!important}
+.tl{list-style:none;padding:14px 14px 6px 14px;display:grid;gap:0}
+.tl li{position:relative;display:grid;gap:1px;padding:0 0 14px 24px;font-size:12.5px;color:var(--muted)}
+.tl li::before{content:"";position:absolute;left:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #CFCFCF}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:8px;top:16px;bottom:0;width:2px;background:#EDEDED}
+.tl li.d::before{background:var(--teal);border-color:var(--teal)}
+.tl li.n::before{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-50)}
+.tl li b{color:var(--ink);font-weight:600;font-size:13px}
+.tl li.n b{color:var(--orange)}
+.csat{padding:14px;font-size:13.5px}
+.cs-b{display:flex;gap:8px;margin-top:10px}
+.cs-b button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border:1px solid #D5D5D5;border-radius:2px;font-size:13px}
+.cs-b button:first-child{border-color:var(--teal);color:var(--teal-strong)}
+.cs-b svg.i{width:18px;height:18px}
+.cs-ok{display:flex;align-items:center;gap:8px;color:var(--teal-strong);font-weight:600}
 </style>
 </head>
 <body>
@@ -811,14 +901,129 @@ function art(pid){
   return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(p.name[state.lang])}"><rect width="100" height="100" fill="#EFE8DF"/><rect x="28" y="16" width="46" height="66" rx="4" fill="${p.art}"/><rect x="28" y="16" width="7" height="66" fill="rgba(0,0,0,.18)"/><rect x="44" y="30" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.55)"/><circle cx="70" cy="50" r="3" fill="#D9C2A3"/></svg>`;
 }
 
+Object.assign(I, {
+ cam:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>',
+ globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/>',
+ coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9 0 2.6 5.2 1.4 5.2 4 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.5-2.7-1.4M12 6.5v1.8M12 15.9v1.6"/>',
+ up:'<path d="M7 11v9H4v-9zM7 11l4-7c1.4 0 2.3 1 2 2.4L12.4 10H18a2 2 0 0 1 2 2.3l-1.1 6A2 2 0 0 1 17 20H7"/>',
+ down:'<path d="M17 13V4h3v9zM17 13l-4 7c-1.4 0-2.3-1-2-2.4l.6-3.6H6a2 2 0 0 1-2-2.3l1.1-6A2 2 0 0 1 7 4h10"/>',
+ refund:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/><path d="M12 8.5v7M14 10h-3a1.3 1.3 0 0 0 0 2.6h2a1.3 1.3 0 0 1 0 2.6h-3"/>'
+});
+Object.assign(T.en, {
+ bnH:'Shipping Together', bnP:'Items in your cart from one hub ship in one trip. Free from ₫200,000.', bnCta:'See your cart groups', bn2H:'Shopee Mall', bn2P:'Authentic brands, 15-day free returns', bn3H:'Daily vouchers', bn3P:'Save codes to your voucher wallet',
+ qGom:'Ship Together', qVch:'Vouchers', qMall:'Shopee Mall', qFree:'Free Ship', qIntl:'Global', newB:'New', savedW:'Saved {v}', outScope:'Outside this prototype',
+ pgHeroP:'Shops in the same hub share one pickup trip, so your cart items pay one fee, or none from ₫200,000.',
+ pgCartH:'Your cart, grouped by hub', pgItems:'In cart: {n}', pgInHub:'All cart items from this hub', pgAllNote:'All items in this hub are counted here. You choose which ones to buy in the cart.', pgOneNote:'Only one item ships from this hub, so it ships on its own.', pgGoCart:'Pick items in my cart',
+ pgHowH:'How it works', pgS1:'Keep using your cart', pgS1t:'Add things you need, as you do today.', pgS2:'Tick items from one hub', pgS2t:'The bar shows the trip value and your shipping tier.', pgS3:'One trip, one fee', pgS3t:'Orders within 24 hours join the same pickup. Better tiers are refunded.',
+ pgTierH:'Shipping by trip value', pgPromH:'What stays the same', pgP1:'Only items already in your cart are grouped. We never suggest extras to reach ₫200,000.', pgP2:'No countdowns. The 24-hour window follows Shopee\'s pickup cycle.', pgP3:'Cancel and return exactly as you do today.', pgP4:'Prefer separate delivery? Untick the items and they ship as usual.',
+ tripDet:'Trip details', okSave:'You saved {v} on shipping',
+ tdT:'Trip details', tdStat:'Waiting for one pickup', tdStatP:'The shipper collects all orders before {t}', tdOrd:'Order placed · {shop}', tdPick:'Shipper picks up {n} orders in one trip', tdPickT:'Before {t} · {hub}', tdShip:'In transit', tdDel:'Delivered to you',
+ tdSaveH:'Shipping on this trip', tdVal:'Trip value', tdStd:'Standard shipping ({n} orders)', tdPaid:'You paid', tdSaved:'You saved',
+ csQ:'Did Shipping Together make this order easier?', csYes:'Yes, helpful', csNo:'Not really', csThanks:'Thanks. Your answer helps us decide what to keep.',
+ s0:'<b>Tap the Shipping Together banner</b> on Home to see your cart grouped by hub.', s8:'<b>Open the trip details</b> after ordering: one pickup, savings, one-tap feedback.',
+ d0:'Home: a new Shipping Together banner and shortcut lead to the program.', dP:'The program page groups what is already in her cart by hub. No new items suggested.',
+ d9:'After ordering: one pickup trip for both orders, with a clear timeline.', d10:'She sees what she saved and answers one question. That answer is the satisfaction guardrail.',
+ m7:'Program page views', m8:'Helpful answers (CSAT)'
+});
+Object.assign(T.vi, {
+ bnH:'Gom đơn ship cùng', bnP:'Món trong giỏ cùng một kho được giao chung một chuyến. Từ ₫200.000 miễn phí ship.', bnCta:'Xem nhóm trong giỏ của bạn', bn2H:'Shopee Mall', bn2P:'Hàng chính hãng, trả hàng miễn phí 15 ngày', bn3H:'Mã giảm giá mỗi ngày', bn3P:'Lưu mã vào Ví voucher',
+ qGom:'Gom ship', qVch:'Mã giảm giá', qMall:'Shopee Mall', qFree:'Freeship', qIntl:'Hàng quốc tế', newB:'Mới', savedW:'Đã tiết kiệm {v}', outScope:'Ngoài phạm vi prototype',
+ pgHeroP:'Các shop cùng kho dùng chung một chuyến lấy hàng, nên các món trong giỏ chỉ trả một phí ship, hoặc miễn phí từ ₫200.000.',
+ pgCartH:'Giỏ của bạn, chia theo kho', pgItems:'{n} món trong giỏ', pgInHub:'Tất cả món trong giỏ của kho này', pgAllNote:'Tính tất cả món trong kho này. Bạn tự chọn món muốn mua ở giỏ hàng.', pgOneNote:'Chỉ có một món gửi từ kho này nên sẽ giao riêng.', pgGoCart:'Chọn món trong giỏ hàng',
+ pgHowH:'Cách hoạt động', pgS1:'Vẫn dùng giỏ như bình thường', pgS1t:'Thêm món bạn cần như hiện tại.', pgS2:'Tick các món cùng kho', pgS2t:'Thanh tiến độ cho biết giá trị chuyến và bậc phí ship.', pgS3:'Một chuyến, một phí', pgS3t:'Đơn đặt trong 24 giờ vào chung chuyến. Lên bậc tốt hơn thì được hoàn phần chênh.',
+ pgTierH:'Phí ship theo giá trị chuyến', pgPromH:'Những điều không thay đổi', pgP1:'Chỉ gom món đã có trong giỏ. Shopee không gợi ý mua thêm cho đủ ₫200.000.', pgP2:'Không đếm ngược. Khung 24 giờ theo chu kỳ lấy hàng của Shopee.', pgP3:'Hủy đơn và trả hàng như hiện tại.', pgP4:'Muốn giao riêng? Bỏ tick là món đó giao như bình thường.',
+ tripDet:'Xem chi tiết chuyến', okSave:'Bạn tiết kiệm {v} phí ship',
+ tdT:'Chi tiết chuyến gom', tdStat:'Chờ lấy hàng một chuyến', tdStatP:'Shipper lấy tất cả đơn trước {t}', tdOrd:'Đặt hàng · {shop}', tdPick:'Shipper lấy {n} đơn trong một chuyến', tdPickT:'Trước {t} · {hub}', tdShip:'Đang vận chuyển', tdDel:'Giao hàng thành công',
+ tdSaveH:'Phí ship của chuyến', tdVal:'Giá trị chuyến', tdStd:'Giao thường ({n} đơn)', tdPaid:'Bạn đã trả', tdSaved:'Bạn tiết kiệm',
+ csQ:'Gom đơn ship cùng có giúp bạn đặt đơn này dễ hơn không?', csYes:'Có, hữu ích', csNo:'Chưa hữu ích', csThanks:'Cảm ơn bạn. Câu trả lời giúp Shopee quyết định giữ tính năng nào.',
+ s0:'<b>Bấm banner Gom đơn ship cùng</b> ở Trang chủ để xem giỏ của bạn chia theo kho.', s8:'<b>Mở chi tiết chuyến</b> sau khi đặt: một chuyến lấy hàng, số tiền tiết kiệm, phản hồi 1 chạm.',
+ d0:'Trang chủ: banner và lối tắt Gom ship mới dẫn vào chương trình.', dP:'Trang chương trình chia các món đã có trong giỏ theo kho. Không gợi ý món mới.',
+ d9:'Sau khi đặt: hai đơn đi chung một chuyến lấy hàng, có dòng thời gian rõ ràng.', d10:'Linh thấy số tiền tiết kiệm và trả lời một câu hỏi. Câu trả lời đó là guardrail về mức hài lòng.',
+ m7:'Lượt xem trang chương trình', m8:'Phản hồi hữu ích (CSAT)'
+});
+
+const CITY = {td:{en:'Ho Chi Minh City', vi:'TP. Hồ Chí Minh'}, hn:{en:'Ha Noi', vi:'Hà Nội'}};
+const SLIDES = ['st','mall','voucher'];
+function truckArt(){
+  return `<svg class="st-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="34" width="62" height="34" rx="5" fill="#fff"/><path d="M70 42h20l14 14v12H70z" fill="#fff"/><path d="M76 46h12l9 9H76z" fill="#B9E9E1"/>
+   <rect x="14" y="16" width="20" height="20" rx="3" fill="#FFD7CC"/><rect x="36" y="10" width="26" height="26" rx="3" fill="#FFE9A8"/><path d="M49 10v26M36 23h26" stroke="#E0A800" stroke-width="2"/><path d="M24 16v20M14 26h20" stroke="#EE4D2D" stroke-width="2"/>
+   <circle cx="26" cy="70" r="8" fill="#0D2146"/><circle cx="26" cy="70" r="3" fill="#fff"/><circle cx="88" cy="70" r="8" fill="#0D2146"/><circle cx="88" cy="70" r="3" fill="#fff"/><path d="M18 52h40" stroke="#00A58E" stroke-width="4" stroke-linecap="round"/></svg>`;
+}
+function slideHtml(k, i){
+  const on = i===(state.slide||0) ? ' on' : '';
+  if(k==='st') return `<button class="hslide st${on}" data-act="openProgram" data-coach="banner" data-new="${t('gomTag')}"><span class="st-tx"><b>${t('bnH')}</b><span>${t('bnP')}</span><i>${t('bnCta')}</i></span>${truckArt()}</button>`;
+  if(k==='mall') return `<button class="hslide mall${on}" data-act="outScope"><span class="st-tx"><b>${t('bn2H')}</b><span>${t('bn2P')}</span></span><span class="bigtag">Mall</span></button>`;
+  return `<button class="hslide vch${on}" data-act="outScope"><span class="st-tx"><b>${t('bn3H')}</b><span>${t('bn3P')}</span></span>${ic('ticket','bigic')}</button>`;
+}
+function carouselHtml(){
+  return `${SLIDES.map(slideHtml).join('')}<span class="hdots">${SLIDES.map((_,i)=>`<button data-act="slide" data-i="${i}" class="${i===(state.slide||0)?'on':''}" aria-label="${i+1}/${SLIDES.length}"></button>`).join('')}</span>`;
+}
+function vHome(){
+  const tiles = ['p1','p2','p4','p3'].map(pid => { const p = PRODUCTS[pid]; const off = Math.round((1-p.price/p.orig)*100);
+    return `<button class="tile" data-act="openPdp" data-pid="${pid}" data-coach="tile-${pid}"><div class="ti">${art(pid)}<span class="tdisc">-${off}%</span></div><div class="tn">${SHOPS[p.shop].badge==='mall'?'<span class="mall">Mall</span>':''}${esc(p.name[state.lang])}</div><div class="tp">${priceH(p.price)}<small>${t('sold')} ${p.sold}</small></div><div class="tloc">${ic('loc')}${CITY[SHOPS[p.shop].hub][state.lang]}</div></button>`; }).join('');
+  const quick = [['qGom','trip','openProgram','#00A58E',true],['qVch','ticket','outScope','#EE4D2D'],['qMall','mallI','outScope','#D0011B'],['qFree','truck','outScope','#26AA99'],['qIntl','globe','outScope','#2673DD']];
+  return `<div class="view">
+   <div class="home-top"><div class="sbox">${ic('search')}<span>${t('search')}</span>${ic('cam','cam')}</div><button class="ib" data-act="openCart" aria-label="${t('cartT')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button><button class="ib" aria-label="${t('chat')}">${ic('chat')}</button></div>
+   <div class="body home-body">
+    <div class="hcar" id="hcar">${carouselHtml()}</div>
+    <div class="quick">${quick.map(q=>`<button class="qk" data-act="${q[2]}" ${q[4]?'data-new="'+t('gomTag')+'"':''}><span class="qi" style="background:${q[3]}">${ic(q[1])}${q[4]?`<em>${t('newB')}</em>`:''}</span><span>${t(q[0])}</span></button>`).join('')}</div>
+    <div class="wallet"><button class="wc"><span class="wl">${ic('wallet')}ShopeePay</span><b>${vnd(state.spay)}</b></button><button class="wc"><span class="wl">${ic('coin')}Shopee Xu</span><b>1.250 Xu</b></button><button class="wc gm" data-act="openProgram"><span class="wl">${ic('trip')}${t('qGom')}</span><b>${t('savedW',{v:vnd(state.saved||0)})}</b></button></div>
+    <div class="hsec"><span>${t('forYou').toUpperCase()}</span></div>
+    <div class="hgrid">${tiles}</div>
+   </div>
+   <nav class="tabbar"><button class="on">${ic('homeI')}${t('home')}</button><button data-act="outScope">${ic('mallI')}${t('mall')}</button><button data-act="outScope">${ic('live')}${t('live')}</button><button data-act="outScope">${ic('bell')}${t('notif')}</button><button data-act="toOrders">${ic('user')}${t('me')}</button></nav>
+  </div>`;
+}
+function vProgram(){
+  const byHub = {}; state.cart.forEach(c => (byHub[hubOf(c.pid)] = byHub[hubOf(c.pid)] || []).push(c));
+  const groups = Object.entries(byHub).map(([h, cs]) => {
+    const tr = openTrip(h); const ok = cs.length >= 2 || !!tr;
+    const val = cs.reduce((a,c)=>a+PRODUCTS[c.pid].price*c.qty,0);
+    return `<div class="pg-grp ${ok?'':'off'}"><div class="pg-gh">${ic('loc')}<b>${hubName(h)}</b><span>${t('pgItems',{n:cs.length})}</span></div>
+      <div class="pg-th">${cs.map(c=>`<span class="thumb">${art(c.pid)}</span>`).join('')}</div>
+      ${ok ? gomBar(val, cs.length, tr?tripValue(tr):0, t('pgInHub')) + `<p class="pg-note">${t('pgAllNote')}</p>` : `<p class="pg-note">${t('pgOneNote')}</p>`}</div>`; }).join('');
+  const rows = TIERS.map((x,i) => { const hi = TIERS[i+1]; const fee = round1k(FEE*(1-x.off));
+    return `<li><span>${hi ? t('tierRow',{a:vnd(x.min), b:vnd(hi.min-1000)}) : t('tierTop')}</span><span>${x.off===1?t('freeTxt'):t('offTxt',{p:Math.round(x.off*100), fee:vnd(fee)})}</span></li>`; }).join('');
+  return `<div class="view">
+   <div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('gomTag')}</div><button class="ib" data-act="openCart" aria-label="${t('cartT')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button></div>
+   <div class="body">
+    <div class="pg-hero"><div class="st-tx"><b>${t('bnH')}</b><span>${t('pgHeroP')}</span></div>${truckArt()}</div>
+    <section class="pg-sec pg-cart" data-new="${t('gomTag')}"><h2>${t('pgCartH')}</h2>${groups}<button class="btn-full" data-act="openCart" style="margin-top:10px">${t('pgGoCart')}</button></section>
+    <section class="pg-sec"><h2>${t('pgHowH')}</h2><ol class="pg-steps"><li>${ic('cart')}<div><b>${t('pgS1')}</b><span>${t('pgS1t')}</span></div></li><li>${ic('check')}<div><b>${t('pgS2')}</b><span>${t('pgS2t')}</span></div></li><li>${ic('trip')}<div><b>${t('pgS3')}</b><span>${t('pgS3t')}</span></div></li></ol></section>
+    <section class="pg-sec"><h2>${t('pgTierH')}</h2><ul class="tierlist">${rows}</ul><p class="pg-note">${t('info3')}</p></section>
+    <section class="pg-sec"><h2>${t('pgPromH')}</h2><ul class="pg-prom">${['pgP1','pgP2','pgP3','pgP4'].map(k=>`<li>${ic('shield')}<span>${t(k)}</span></li>`).join('')}</ul></section>
+    <div style="height:16px"></div>
+   </div></div>`;
+}
+function tripStd(os){ return os.reduce((a,o)=>a+(o.std||0),0); }
+function vTrip(id){
+  const tr = Object.values(state.trips).find(x=>x.id===id) || state.oldTrips.find(x=>x.id===id); const os = state.orders.filter(o=>o.trip===id && !o.cx);
+  const val = os.reduce((s,o)=>s+o.merch,0); const std = tripStd(os); const save = Math.max(0, std - tr.paid);
+  const c = state.csat[id];
+  return `<div class="view"><div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('tdT')}</div></div>
+   <div class="body">
+    <div class="obanner"><div><h3>${t('tdStat')}</h3><p>${t('tdStatP',{t:fdt(tr.until)})}</p></div>${ic('trip')}</div>
+    <div class="card"><ol class="tl">
+      ${os.map(o=>`<li class="d"><b>${t('tdOrd',{shop:esc(SHOPS[PRODUCTS[o.items[0].pid].shop].name)})}</b><span>${fdt(o.at)} · ${vnd(o.merch)}</span></li>`).join('')}
+      <li class="n"><b>${t('tdPick',{n:os.length})}</b><span>${t('tdPickT',{t:fdt(tr.until), hub:hubName(tr.hub)})}</span></li>
+      <li><b>${t('tdShip')}</b><span>${t('stdEta')}</span></li>
+      <li><b>${t('tdDel')}</b><span>${t('addrL')}</span></li></ol></div>
+    <div class="gap"></div>
+    <div class="card pd"><h3>${ic('refund')}${t('tdSaveH')}</h3><dl class="kv2"><dt>${t('tdVal')}</dt><dd>${vnd(val)}</dd><dt>${t('tdStd',{n:os.length})}</dt><dd>${vnd(std)}</dd><dt>${t('tdPaid')}</dt><dd>${tr.paid?vnd(tr.paid):t('freeTxt')}</dd><dt class="grand">${t('tdSaved')}</dt><dd class="grand" style="color:var(--teal-strong)">${vnd(save)}</dd></dl></div>
+    <div class="gap"></div>
+    <div class="card csat" data-new="CSAT">${c ? `<p class="cs-ok">${ic('check')}${t('csThanks')}</p>` : `<p>${t('csQ')}</p><div class="cs-b"><button data-act="csat" data-id="${id}" data-v="1">${ic('up')}${t('csYes')}</button><button data-act="csat" data-id="${id}" data-v="0">${ic('down')}${t('csNo')}</button></div>`}</div>
+    <div style="height:16px"></div>
+   </div></div>`;
+}
+
 /* ============ state ============ */
 let state;
 const DEFAULT_LANG = document.documentElement.lang==='vi' ? 'vi' : 'en';
 function freshState(lang=DEFAULT_LANG, annotate=false){
   return {lang, annotate, now:START(), stack:[{v:'home'}],
     cart:[{pid:'p2', qty:1, on:false, ago:'ago2'}, {pid:'p3', qty:1, on:false, ago:'ago5'}, {pid:'p4', qty:1, on:false, ago:'ago5'}],
-    co:null, orders:[], trips:{}, oldTrips:[], events:[], spay:300000, sheet:null, popAt:null, seq:0,
-    flags:{added:false, cart:false, bingo:false, placed1:false, buyAlone:false, popped:false}, m:{view:0, tick:0, free:0, fromGroup:0, popShow:0, popOk:0}};
+    co:null, orders:[], trips:{}, oldTrips:[], events:[], slide:0, saved:0, lastSave:0, csat:{}, spay:300000, sheet:null, popAt:null, seq:0,
+    flags:{prog:false, trip:false, added:false, cart:false, bingo:false, placed1:false, buyAlone:false, popped:false}, m:{prog:0, cs:0, view:0, tick:0, free:0, fromGroup:0, popShow:0, popOk:0}};
 }
 state = freshState();
 function log(name, props={}){ state.events.unshift({at:new Date(state.now), name, props}); if(state.events.length>40) state.events.pop(); }
@@ -871,20 +1076,6 @@ function statusBar(light){
 }
 const cartCount = () => state.cart.reduce((s,c)=>s+c.qty,0);
 
-function vHome(){
-  const tiles = ['p1','p2','p4','p3'].map(pid => { const p = PRODUCTS[pid];
-    return `<button class="tile" data-act="openPdp" data-pid="${pid}" data-coach="tile-${pid}"><div class="ti">${art(pid)}</div><div class="tn">${SHOPS[p.shop].badge==='mall'?'<span class="mall">Mall</span>':''}${esc(p.name[state.lang])}</div><div class="tp">${priceH(p.price)}<small>${t('sold')} ${p.sold}</small></div></button>`; }).join('');
-  return `<div class="view">
-   <div class="home-top"><div class="sbox">${ic('search')}<span>${t('search')}</span></div><button class="ib" data-act="openCart" aria-label="${t('cartT')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button><button class="ib" aria-label="${t('chat')}">${ic('chat')}</button></div>
-   <div class="body">
-    <button class="hbanner" data-act="info" data-new="${t('gomTag')}" style="width:calc(100% - 20px);text-align:left"><div><b>${t('bannerH')}</b><p>${t('bannerP')}</p></div><span class="ico">${ic('trip')}</span></button>
-    <div class="hsec">${t('forYou').toUpperCase()}</div>
-    <div class="hgrid">${tiles}</div>
-   </div>
-   <nav class="tabbar"><button class="on">${ic('homeI')}${t('home')}</button><button>${ic('mallI')}${t('mall')}</button><button>${ic('live')}${t('live')}</button><button>${ic('bell')}${t('notif')}</button><button data-act="toOrders">${ic('user')}${t('me')}</button></nav>
-  </div>`;
-}
-
 function vPDP(pid){
   const p = PRODUCTS[pid], sh = SHOPS[p.shop], hub = sh.hub; const off = Math.round((1-p.price/p.orig)*100);
   const stars = Array(5).fill(STAR).join('');
@@ -911,7 +1102,7 @@ function vPDP(pid){
 }
 
 /* group progress block for a set of picked lines in one hub */
-function gomBar(value, n, prior=0){
+function gomBar(value, n, prior=0, label){
   const v = value + prior; const tr = tierOf(v); const nx = nextTier(v);
   const pct = Math.min(100, v/FREE*100);
   const marks = TIERS.filter(x=>x.min>0).map(x => `<span class="mk ${v>=x.min?'hit':''}" style="left:calc(${x.min/FREE*100}% - 1px)"></span>`).join('');
@@ -921,7 +1112,7 @@ function gomBar(value, n, prior=0){
   if(n < 2) msg = `<div class="gom-msg">${t('gomOne')}</div>`;
   else if(v >= FREE) msg = `<div class="bingo">${ic('check')}${t('bingo')}</div>`;
   else msg = `<div class="gom-msg">${nx.off===1 ? t('gomNeed',{v:vnd(nx.min - v)}) : t('gomNeedTier',{v:vnd(nx.min - v), p:Math.round(nx.off*100)})}</div>`;
-  return `<div class="gom-bar"><div class="gl"><span>${t('gomPick')}</span><b>${vnd(v)}</b></div><div class="gtrack"><i style="width:${pct}%"></i>${marks}</div><div class="gticks">${ticks}</div>${msg}</div>`;
+  return `<div class="gom-bar"><div class="gl"><span>${label||t('gomPick')}</span><b>${vnd(v)}</b></div><div class="gtrack"><i style="width:${pct}%"></i>${marks}</div><div class="gticks">${ticks}</div>${msg}</div>`;
 }
 
 function itemRow(c, i){
@@ -942,7 +1133,7 @@ function vCart(){
     if(canGom){
       const picked = rows.filter(r=>r.c.on); const val = picked.reduce((s,r)=>s+PRODUCTS[r.c.pid].price*r.c.qty,0);
       const n = picked.reduce((s,r)=>s+r.c.qty,0) + (tr ? tripOrders(tr).length : 0);
-      html += `<section class="gom" data-new="${t('gomTag')}"><div class="gom-h"><span class="tg">${ic('trip')}${t('gomTag')}</span><span class="hb">${t('gomHub',{hub:hubName(h)})}</span><button class="inf" data-act="info">${t('how')}</button></div>
+      html += `<section class="gom" data-new="${t('gomTag')}"><div class="gom-strip"><span class="gchip">${ic('trip')}${t('qGom')}</span><span class="gs-t">${t('gomHub',{hub:hubName(h)})}</span><button class="gs-l" data-act="info">${t('how')}${ic('chev')}</button></div>
         ${gomBar(val, n, tr ? tripValue(tr) : 0)}
         ${rows.map(r=>itemRow(r.c, r.i)).join('')}
         <div class="gom-win">${ic('clock')}<span>${tr ? t('gomWinOpen',{t:fdt(tr.until)}) : t('gomWin',{t:fdt(addH(state.now, WIN_H))})}</span></div></section>`;
@@ -1000,7 +1191,7 @@ function vCheckout(){
 }
 
 function vSuccess(){
-  return `<div class="view"><div class="ok-hero"><div class="ck">${ic('check')}</div><h2>${t('okH')}</h2><p>${t('okP')}</p>
+  return `<div class="view"><div class="ok-hero"><div class="ck">${ic('check')}</div><h2>${t('okH')}</h2><p>${t('okP')}</p>${state.lastSave>0?`<p class="ok-save">${t('okSave',{v:vnd(state.lastSave)})}</p>`:''}
     <div class="btns"><button data-act="goHome">${t('okHome')}</button><button class="fill" data-act="toOrders">${t('okOrders')}</button></div></div>
     <div class="body">${tripsHtml()}</div></div>`;
 }
@@ -1012,7 +1203,7 @@ function tripsHtml(){
     const val = os.reduce((s,o)=>s+o.merch,0); const fee = tr.paid;
     return `<div class="trip"><div class="th"><span class="ico">${ic('trip')}</span><div><h3>${t('tripH',{hub:hubName(tr.hub)})}</h3><p>${t('tripP',{n:os.length, v:vnd(val)})}</p></div><span class="stat ${fee?'o':''}">${fee?t('tripFee',{fee:vnd(fee)}):t('tripFree')}</span></div>
       ${os.map(o => `<div class="ord"><div class="oh"><span>${esc(SHOPS[PRODUCTS[o.items[0].pid].shop].name)}</span><b>${t('toShip')}</b></div>${o.items.map(it=>`<div class="oi"><div class="thumb">${art(it.pid)}</div><div><div class="n">${esc(PRODUCTS[it.pid].name[state.lang])}</div><small>x${it.qty}</small></div>${priceH(PRODUCTS[it.pid].price*it.qty)}</div>`).join('')}<div class="of"><span>${fdt(o.at)}</span><span>${t('ordShip')} ${o.ship?vnd(o.ship):t('freeTxt')}</span></div></div>`).join('')}
-      <div class="gom-win">${ic('clock')}<span>${state.now < tr.until ? t('tripUntil',{t:fdt(tr.until)}) : ''}</span></div></div>`;
+      <div class="gom-win">${ic('clock')}<span>${state.now < tr.until ? t('tripUntil',{t:fdt(tr.until)}) : ''}</span><button class="btn-o" data-act="openTrip" data-id="${id}" style="margin-left:auto">${t('tripDet')}</button></div></div>`;
   }).join('');
 }
 function vOrders(){
@@ -1101,6 +1292,11 @@ const A = {
   popStay: () => { log('exit_popup_dismiss', {choice:'stay'}); closeSheet(); },
   popLeave: () => { log('exit_popup_dismiss', {choice:'leave'}); closeSheet(true); back(); },
   place: () => placeOrder(),
+  openProgram: () => { state.flags.prog = true; state.m.prog++; log('gom_program_view', {from:top_().v}); go('program'); },
+  outScope: () => toast(t('outScope')),
+  slide: d => { state.slide = +d.i; const el = document.getElementById('hcar'); if(el) el.innerHTML = carouselHtml(); },
+  openTrip: d => { state.flags.trip = true; log('trip_detail_view', {trip:d.id}); go('trip', {id:d.id}); },
+  csat: d => { state.csat[d.id] = +d.v; if(+d.v) state.m.cs++; log('gom_csat', {helpful:!!+d.v}); render(); },
   toOrders: () => go('orders'),
   lang: d => { state.lang = d.l; render(); renderSheet(); },
   annot: () => { state.annotate = !state.annotate; render(); },
@@ -1119,10 +1315,11 @@ function placeOrder(){
     if(part.back){ let r = part.back; state.spay += r; for(const o of tripOrders(tr)){ const x = Math.min(o.ship, r); o.ship -= x; r -= x; } toast(t('toastRefund',{v:vnd(part.back)})); log('trip_refund', {v:part.back}); }
     const byShop = {}; byHub[h].forEach(l => (byShop[l.p.shop] = byShop[l.p.shop] || []).push(l));
     Object.keys(byShop).forEach((sid, k) => { const items = byShop[sid].map(l=>({pid:l.pid, qty:l.qty})); const merch = byShop[sid].reduce((a,l)=>a+l.sub,0);
-      state.orders.push({id:'O'+(++state.seq), trip:tr.id, hub:h, items, merch, ship: k===0 ? pay : 0, at:new Date(state.now), cx:false}); });
+      state.orders.push({id:'O'+(++state.seq), trip:tr.id, hub:h, items, merch, std: merch>=FREE?0:FEE, ship: k===0 ? pay : 0, at:new Date(state.now), cx:false}); });
     tr.paid = part.gom ? part.fee - v : tr.paid + pay;
   }
   state.spay -= (s.merch + s.net);
+  state.lastSave = Math.max(0, s.std - s.net + s.refund); state.saved += state.lastSave;
   if(co.from==='cart'){ state.m.fromGroup += s.parts.some(p=>p.gom) ? 1 : 0; state.cart = state.cart.filter(c => !co.items.some(i=>i.pid===c.pid)); }
   state.flags.placed1 = state.flags.placed1 || co.from==='cart';
   log('order_placed', {merch:s.merch, ship:s.net, refund:s.refund, gom:s.parts.some(p=>p.gom), voucher:co.voucher||'none'});
@@ -1131,19 +1328,14 @@ function placeOrder(){
 
 /* ============ guide + hood ============ */
 function progress(){
-  const f = state.flags; const v = top_().v;
+  const f = state.flags;
   return [
-    {k:'s1', done: v!=='home' || f.added},
-    {k:'s2', done: f.added},
-    {k:'s3', done: f.cart},
-    {k:'s4', done: f.bingo},
-    {k:'s5', done: f.placed1},
-    {k:'s6', done: f.buyAlone},
-    {k:'s7', done: f.popped}
+    {k:'s0', done: f.prog}, {k:'s1', done: f.added}, {k:'s2', done: f.added}, {k:'s3', done: f.cart}, {k:'s4', done: f.bingo},
+    {k:'s5', done: f.placed1}, {k:'s8', done: f.trip}, {k:'s6', done: f.buyAlone}, {k:'s7', done: f.popped}
   ];
 }
 function currentStep(){ return progress().findIndex(s=>!s.done); }
-const STEP_TO_DEMO = [[1,1],[1,3],[1,4],[1,5],[1,7],[2,2],[2,4]];
+const STEP_TO_DEMO = [[1,1],[1,3],[1,5],[1,6],[1,7],[1,9],[1,11],[2,2],[2,4]];
 function cmpBlock(){
   const v = top_().v;
   if(v!=='checkout' || !state.co) return `<div class="cmp"><h3>${t('cmpH')}</h3><p class="cmp-empty">${t('cmpEmpty')}</p></div>`;
@@ -1175,19 +1367,19 @@ function renderPanels(){
    <dl class="kv" style="margin-top:14px"><dt>${t('demoTime')}</dt><dd>${fdt(state.now)}</dd><dt>${t('spayBal')}</dt><dd>${vnd(state.spay)}</dd></dl>
    ${cmpBlock()}
    <div class="cmp"><h3>${t('metH')}</h3><table class="mtable">
-    <tr><td>${t('m1')}</td><td>${m.view}</td></tr><tr><td>${t('m2')}</td><td>${m.tick}</td></tr><tr><td>${t('m3')}</td><td>${m.free}</td></tr>
-    <tr><td>${t('m4')}</td><td>${m.fromGroup}</td></tr><tr><td>${t('m5')}</td><td>${m.popShow}</td></tr><tr><td>${t('m6')}</td><td>${m.popOk}</td></tr></table></div>
+    <tr><td>${t('m7')}</td><td>${m.prog}</td></tr><tr><td>${t('m1')}</td><td>${m.view}</td></tr><tr><td>${t('m2')}</td><td>${m.tick}</td></tr><tr><td>${t('m3')}</td><td>${m.free}</td></tr>
+    <tr><td>${t('m4')}</td><td>${m.fromGroup}</td></tr><tr><td>${t('m5')}</td><td>${m.popShow}</td></tr><tr><td>${t('m6')}</td><td>${m.popOk}</td></tr><tr><td>${t('m8')}</td><td>${m.cs}</td></tr></table></div>
    <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p><p style="margin-top:4px">${t('rule2')}</p><p style="margin-top:4px;color:#737B86">${t('rule3')}</p></div>
    <details class="evts" ${state.evOpen?'open':''}><summary data-act="evToggle">${t('eventsSum',{n:state.events.length})}</summary>
    ${state.events.length ? `<ul class="log">${state.events.map(e=>`<li><span class="t">${ftm(e.at)}</span><b>${e.name}</b>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('')}</ul>` : `<p class="log-empty">${t('eventsEmpty')}</p>`}</details>`;
 }
-const COACH = [['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['buy'],['coBack']];
+const COACH = [['banner'],['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['openTrip'],['buy'],['coBack']];
 function applyCoach(){
   document.querySelectorAll('.coach').forEach(e=>e.classList.remove('coach'));
   if(demo.on) return;
   const i = currentStep(); if(i<0) return;
   const k = COACH[i][0]; const root = state.sheet ? '#sheet' : '#app';
-  const sel = k==='cb-p2' ? `${root} [data-cb="p2"]` : k==='toCheckout' ? `${root} [data-act="toCheckout"]` : k==='openCartBtn' ? `${root} [data-act="openCart"]` : k==='coBack' ? `${root} [data-act="coBack"]` : `${root} [data-coach="${k}"]`;
+  const sel = k==='cb-p2' ? `${root} [data-cb="p2"]` : k==='toCheckout' ? `${root} [data-act="toCheckout"]` : k==='openCartBtn' ? `${root} [data-act="openCart"]` : k==='coBack' ? `${root} [data-act="coBack"]` : k==='openTrip' ? `${root} [data-act="openTrip"]` : `${root} [data-coach="${k}"]`;
   const el = document.querySelector(sel); if(el) el.classList.add('coach');
 }
 
@@ -1200,6 +1392,8 @@ function render(){
   else if(v.v==='checkout') html = vCheckout();
   else if(v.v==='success'){ html = vSuccess(); light = true; }
   else if(v.v==='orders') html = vOrders();
+  else if(v.v==='program') html = vProgram();
+  else if(v.v==='trip') html = vTrip(v.id);
   document.getElementById('app').innerHTML = html;
   document.getElementById('screen').classList.toggle('annot', state.annotate);
   statusBar(light || v.v==='home');
@@ -1209,6 +1403,10 @@ function render(){
 
 /* ============ auto demo ============ */
 const SCRIPT = [
+  {c:'d0', p:'#app .hslide.st'},
+  {tap:'#app .hslide.st'},
+  {c:'dP', p:'#app .pg-cart .pg-grp'},
+  {tap:'#app .hdr [data-act="back"]'},
   {c:'d1', tap:'#app [data-coach="tile-p1"]'},
   {c:'d2', p:'#app .ship'},
   {tap:'#app [data-coach="add"]'}, {tap:'#sheet [data-act="confirmAdd"]'},
@@ -1218,8 +1416,10 @@ const SCRIPT = [
   {c:'d6', p:'#app .bingo'},
   {tap:'#app [data-act="toCheckout"]'},
   {c:'d7', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'},
-  {tap:'#app [data-act="toOrders"]'},
-  {c:'d8', p:'#app .trip'}
+  {tap:'#app .ok-hero [data-act="toOrders"]'},
+  {c:'d8', p:'#app .trip .th'},
+  {c:'d9', tap:'#app [data-act="openTrip"]'}, {p:'#app .tl'},
+  {c:'d10', p:'#app .csat'}, {tap:'#app .csat [data-v="1"]'}
 ];
 const SCRIPT2 = [
   {c:'e1', tap:'#app [data-coach="tile-p1"]'}, {tap:'#app [data-coach="buy"]'}, {tap:'#sheet [data-act="confirmAdd"]'},
@@ -1348,6 +1548,7 @@ function fit(){
   w.style.transform = `scale(${s})`; w.style.height = (868*s)+'px'; w.style.width = '414px';
 }
 addEventListener('resize', fit); fit();
+setInterval(() => { if(demo.on || state.sheet || top_().v!=='home') return; A.slide({i:((state.slide||0)+1)%SLIDES.length}); }, 4500);
 render();
 </script>
 </body>
