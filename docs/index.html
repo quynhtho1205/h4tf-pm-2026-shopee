@@ -1211,7 +1211,7 @@ function vPDP(pid){
 function gomBar(value, n, prior=0, label){
   const v = value + prior; const tr = tierOf(v); const nx = nextTier(v);
   const pct = Math.min(100, v/FREE*100);
-  const marks = TIERS.filter(x=>x.min>0).map(x => `<span class="mk ${v>=x.min?'hit':''}" style="left:calc(${x.min/FREE*100}% - 1px)"></span>`).join('');
+  const marks = TIERS.map(x => `<span class="mk ${n>=2&&v>=x.min?'hit':''}" style="left:${x.min===0?'0px':x.min===FREE?'calc(100% - 2px)':`calc(${x.min/FREE*100}% - 1px)`}"></span>`).join('');
   const cur = n>=2 ? tierOf(v) : null;
   const ticks = TIERS.map((x,i) => `<span class="${x===cur?'hit':''}${i===0?' first':''}" style="left:${x.min/FREE*100}%"><b>${x.off===1?t('freeTxt'):'−'+Math.round(x.off*100)+'%'}</b>${t('tierLeft',{v:vnd(round1k(FEE*(1-x.off)))})}</span>`).join('');
   let msg;
