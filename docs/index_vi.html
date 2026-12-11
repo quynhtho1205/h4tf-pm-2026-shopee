@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gom đơn ship cùng · Prototype Order Conversion · H4TF PMA 2026</title>
-<meta name="description" content="Prototype tương tác của Gom đơn ship cùng: các món cùng kho đã có trong giỏ được giao chung một chuyến, phí ship giảm theo bậc và popup khi thoát. Dự án sinh viên, không liên kết với Shopee.">
+<title>Shipping Together · Prototype Order Conversion · H4TF PMA 2026</title>
+<meta name="description" content="Prototype tương tác của Shipping Together: các món cùng kho đã có trong giỏ được giao chung một chuyến, phí ship giảm theo bậc và popup khi thoát. Dự án sinh viên, không liên kết với Shopee.">
 <style>
 :root{
   --orange:#EE4D2D; --orange-600:#D73211; --orange-50:#FFF1EE; --orange-100:#FCD0C7;
@@ -730,7 +730,7 @@ const PRODUCTS = {
 /* ============ i18n ============ */
 const T = {
  en:{
-  guideTitle:'Shipping Together · clickable prototype', guideSub:'Order Conversion · Cart → Checkout · H1 2027',
+  guideTitle:'Try Shipping Together', guideSub:'Order Conversion · Cart → Checkout · H1 2027',
   guideLead:'Linh, 20, a student in Thu Duc, opens Shopee at 20:30. She needs a ₫59,000 shampoo, but shipping alone is ₫23,000 (39% of the order). Her cart already holds a face wash she saved two days ago from a shop in the same hub.',
   lang:'Language', annot:'Show what is new', reset:'Reset', stepsH:'Step by step', tryH:'Try the edge cases',
   s1:'<b>Open the app</b> and tap the shampoo.', s2:'<b>Add to cart.</b> A panel shows which items already in her cart ship from the same hub.',
@@ -810,11 +810,11 @@ const T = {
   e6:'Shipping is now ₫9,000, 15% of the order.', e7:'Order placed instead of an abandoned cart.'
  },
  vi:{
-  guideTitle:'Gom đơn ship cùng · prototype tương tác', guideSub:'Order Conversion · Giỏ hàng → Thanh toán · H1 2027',
+  guideTitle:'Trải nghiệm Shipping Together', guideSub:'Order Conversion · Giỏ hàng → Thanh toán · H1 2027',
   guideLead:'Linh 20 tuổi, sinh viên ở Thủ Đức, mở Shopee lúc 20:30. Linh cần chai dầu gội ₫59.000, nhưng riêng phí ship đã ₫23.000 (39% đơn). Trong giỏ của Linh có sẵn một chai sữa rửa mặt Linh lưu từ 2 ngày trước, của một shop cùng kho.',
   lang:'Ngôn ngữ', annot:'Đánh dấu phần mới', reset:'Làm lại', stepsH:'Tự bấm từng bước', tryH:'Thử thêm các tình huống khác',
   s1:'<b>Mở app</b> và bấm vào dầu gội.', s2:'<b>Thêm vào giỏ.</b> Bảng nhỏ hiện các món đã có trong giỏ cùng kho.',
-  s3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Gom đơn ship cùng, có thanh tiến độ.',
+  s3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Shipping Together, có thanh tiến độ.',
   s4:'<b>Tick sữa rửa mặt.</b> Thanh chạm ₫200.000: miễn phí ship.', s5:'<b>Thanh toán.</b> Một chuyến, phí ship ₫0 thay vì ₫46.000.',
   s6:'<b>Trường hợp 2: chỉ mua dầu gội.</b> Phí ship ₫23.000, bằng 39% đơn.', s7:'<b>Bấm quay lại ở trang thanh toán.</b> Popup gợi ý voucher ship hoặc gom với món đã có trong giỏ.',
   try1:'Sau khi đặt một đơn, bấm nút "Sáng hôm sau" bên dưới rồi mua sữa rửa mặt: trong 24h đơn vào chung chuyến và phí ship đơn trước được hoàn.',
@@ -823,21 +823,21 @@ const T = {
   try4:'Hủy đơn và trả hàng vẫn như Shopee hiện tại. Chính sách trả hàng không thay đổi.',
   ffMorning:'Sáng hôm sau, 09:00', ffBtn:'Sáng hôm sau',
   search:'Tìm trên Shopee', home:'Trang chủ', mall:'Mall', live:'Live', notif:'Thông báo', me:'Tôi',
-  bannerH:'Gom đơn ship cùng', bannerP:'Các món trong giỏ cùng kho được giao chung một chuyến. Từ ₫200.000 chuyến đó miễn phí ship.',
+  bannerH:'Shipping Together', bannerP:'Các món trong giỏ cùng kho được giao chung một chuyến. Từ ₫200.000 chuyến đó miễn phí ship.',
   forYou:'Gợi ý hôm nay', sold:'Đã bán', ratings:'đánh giá', shipping:'Vận chuyển', shipFrom:'Gửi từ {hub}',
   shipLine:'Phí ship {fee} · miễn phí khi các món cùng kho đạt ₫200.000', guarantee:'Shopee đảm bảo', guaranteeSub:'Trả hàng miễn phí 15 ngày',
   shopView:'Xem shop', descH:'Chi tiết sản phẩm', addCart:'Thêm vào giỏ', buyNow:'Mua ngay', chat:'Chat ngay',
   qty:'Số lượng', stock:'Còn hàng', confirm:'Xác nhận', addedOk:'Đã thêm vào giỏ hàng',
   addedGomH:'Giao chung với các món đã có trong giỏ', addedGomNone:'Chưa có món nào khác trong giỏ gửi từ {hub}.',
   inCart:'Trong giỏ', justAdded:'Mới', seeGroup:'Xem nhóm trong giỏ', keepShopping:'Tiếp tục mua sắm',
-  cartT:'Giỏ hàng', edit:'Sửa', gomTag:'Gom đơn ship cùng', gomHub:'{hub} · một chuyến lấy hàng', how:'Cách hoạt động',
+  cartT:'Giỏ hàng', edit:'Sửa', gomTag:'Shipping Together', gomHub:'{hub} · một chuyến lấy hàng', how:'Cách hoạt động',
   gomPick:'Đã chọn trong kho này', gomNeed:'Thêm <b>{v}</b> từ nhóm này để được miễn phí ship.', gomNeedTier:'Thêm <b>{v}</b> để được <b>giảm {p}%</b> phí ship.',
   gomOne:'Chọn từ 2 món trở lên trong nhóm để giao chung một chuyến.',
   bingo:'Miễn phí ship cho các món này', gomWin:'Lấy hàng chung nếu đặt trước <b>{t}</b> (24h)', gomWinOpen:'Chuyến của bạn mở đến <b>{t}</b>: đơn cùng kho sẽ vào chung',
   otherHub:'Gửi từ {hub} · không vào chung chuyến Thủ Đức', ago2:'thêm 2 ngày trước', ago5:'thêm 5 ngày trước', agoNow:'vừa thêm',
   selAll:'Tất cả', total:'Tổng', shipEst:'Phí ship', checkout:'Mua hàng', selected:'({n})',
   coT:'Thanh toán', addr:'Nguyễn Linh', phone:'(+84) 912 345 678', addrL:'KTX Khu B, Đông Hòa, Dĩ An, Bình Dương',
-  shipBox:'Phương thức vận chuyển', std:'Nhanh', stdEta:'Nhận trong 2–3 ngày', gomBox:'Gom đơn ship cùng · {n} món, 1 chuyến',
+  shipBox:'Phương thức vận chuyển', std:'Nhanh', stdEta:'Nhận trong 2–3 ngày', gomBox:'Shipping Together · {n} món, 1 chuyến',
   gomFree:'Giá trị chuyến {v} ≥ ₫200.000', gomTier:'Giá trị chuyến {v} · giảm {p}%', gomJoin:'Vào chung chuyến hôm qua (đã đặt {v})',
   refundLine:'Hoàn {v} phí ship của đơn trước', popVApplied:'Đã áp voucher ship',
   voucher:'Shopee Voucher', noV:'Chọn hoặc nhập mã', pay:'Phương thức thanh toán', spay:'ShopeePay', bal:'Số dư {v}',
@@ -857,7 +857,7 @@ const T = {
   okH:'Đặt hàng thành công', okP:'Shopee sẽ cập nhật khi đơn hàng được giao.', okHome:'Trang chủ', okOrders:'Đơn mua',
   ordT:'Đơn mua', toShip:'Chờ lấy hàng', tripH:'Một chuyến lấy hàng · {hub}', tripP:'{n} đơn · giá trị chuyến {v}', tripFree:'Miễn phí ship', tripFee:'Phí ship {fee}',
   tripUntil:'Mở đến {t} · đơn cùng kho sẽ vào chung', ordShip:'Phí ship', noOrders:'Chưa có đơn nào.',
-  infoH:'Gom đơn ship cùng hoạt động thế nào',
+  infoH:'Shipping Together hoạt động thế nào',
   info1:'Các món từ những shop <b>cùng kho</b> được lấy hàng trong một chuyến, nên chỉ tính một lần phí ship.',
   info2:'Tổng tiền các món cùng kho càng cao, phí ship càng được giảm nhiều:', info3:'<span style="color:#737B86">Phí ship dự kiến là phí Shopee tính khi bạn đặt từng món riêng lẻ.</span></p><p>Đơn đặt trong vòng <b>24 giờ</b> từ cùng một kho sẽ vào chung chuyến. Nếu đơn mới làm tổng tiền cả chuyến lên mức giảm cao hơn, Shopee tính lại phí ship cho cả chuyến và trả lại số tiền ship bạn đã trả dư vào ShopeePay. Hủy đơn và trả hàng vẫn như bình thường.',
   info4:'',
@@ -865,7 +865,7 @@ const T = {
   vRemoved:'Đã gỡ voucher', toastV:'Đã áp voucher ship: {fee}', toastRefund:'Đã hoàn {v} phí ship về ShopeePay',
   hoodH:'So sánh phí ship', hoodSub:'Tự cập nhật theo từng thao tác.', demoTime:'Thời gian demo', spayBal:'ShopeePay',
   cmpH:'Đơn đang thanh toán', cmpStd:'Giao thường', cmpNew:'Với prototype', cmpSave:'Linh tiết kiệm {v} phí ship',
-  cmpEmpty:'Mở trang thanh toán để so phí ship có và không có Gom đơn ship cùng.',
+  cmpEmpty:'Mở trang thanh toán để so phí ship có và không có Shipping Together.',
   ruleH:'Cách tính phí ship', rule1:'Có từ 2 món cùng kho trong giỏ thì giao chung một chuyến, chỉ trả một lần phí ship.', rule2:'<p style="margin-top:6px">Phí ship giảm theo tổng tiền các món cùng kho:</p><ul class="try"><li>Đơn dưới 100k: giảm 35% phí ship</li><li>Đơn từ 100k đến 149k: giảm 50% phí ship</li><li>Đơn từ 150k đến 199k: giảm 75% phí ship</li><li>Đơn từ 200k trở lên: miễn phí ship</li></ul>', rule3:'Khi bạn bấm thoát khỏi trang thanh toán mà phí ship chiếm từ 15% giá trị đơn trở lên, Shopee sẽ hiện popup tặng voucher giảm phí ship, để phí ship chỉ còn tối đa 15% giá trị đơn (thấp nhất ₫5.000). Ví dụ đơn ₫59.000 phí ship ₫23.000 thì voucher kéo phí ship xuống còn ₫9.000. Popup này hiện tối đa 1 lần mỗi 24 giờ.',
   metH:'Chỉ số prototype ghi lại (B9)', m1:'Lượt xem nhóm gom', m2:'Món được tick trong nhóm', m3:'Chuyến đạt ₫200.000', m4:'Đơn đặt từ nhóm', m5:'Lượt hiện popup', m6:'Popup được chấp nhận',
   eventsSum:'Sự kiện analytics ({n})', eventsEmpty:'Bấm thử trên điện thoại để thấy sự kiện.',
@@ -880,7 +880,7 @@ const T = {
   end2:'<b>Trường hợp 2: đơn ₫59.000</b>Voucher từ popup: phí ship ₫9.000 thay vì ₫23.000. Linh đặt hàng thay vì bỏ đi.',
   d1:'20:30, Linh mở Shopee và bấm vào dầu gội đang cần.', d2:'Phí ship ₫23.000. Trang sản phẩm cho biết hàng gửi từ kho nào và món cùng kho có thể giao chung miễn phí.',
   d3:'Sau khi thêm, bảng nhỏ chỉ hiện các món đã có trong giỏ cùng kho. Không gợi ý món mới.',
-  d4:'Trong giỏ, các món cùng kho thành một nhóm Gom đơn ship cùng, có thanh tiến độ tới ₫200.000.',
+  d4:'Trong giỏ, các món cùng kho thành một nhóm Shipping Together, có thanh tiến độ tới ₫200.000.',
   d5:'Linh tick chai sữa rửa mặt đã lưu từ 2 ngày trước.', d6:'₫204.000: thanh chạm mốc miễn phí.',
   d7:'Thanh toán: một chuyến, phí ship ₫0 thay vì ₫23.000 × 2.', d8:'Đơn mua: hai đơn nằm chung một chuyến lấy hàng.',
   e1:'Lần này Linh chỉ mua dầu gội.', e2:'Phí ship ₫23.000, bằng 39% đơn ₫59.000.', e3:'Linh bấm quay lại để rời trang thanh toán.',
@@ -956,8 +956,8 @@ Object.assign(T.en, {
  m7:'Program page views', m8:'Helpful answers (CSAT)'
 });
 Object.assign(T.vi, {
- bnH:'Gom đơn ship cùng', bnP:'Món trong giỏ cùng một kho được giao chung một chuyến. Từ ₫200.000 miễn phí ship.', bnCta:'Xem nhóm trong giỏ của bạn', bn2H:'Shopee Mall', bn2P:'Hàng chính hãng, trả hàng miễn phí 15 ngày', bn3H:'Mã giảm giá mỗi ngày', bn3P:'Lưu mã vào Ví voucher',
- qGom:'Gom ship', qVch:'Mã giảm giá', qMall:'Shopee Mall', qFree:'Freeship', qIntl:'Hàng quốc tế', newB:'Mới', savedW:'Đã tiết kiệm {v}', outScope:'Ngoài phạm vi prototype',
+ bnH:'Shipping Together', bnP:'Món trong giỏ cùng một kho được giao chung một chuyến. Từ ₫200.000 miễn phí ship.', bnCta:'Xem nhóm trong giỏ của bạn', bn2H:'Shopee Mall', bn2P:'Hàng chính hãng, trả hàng miễn phí 15 ngày', bn3H:'Mã giảm giá mỗi ngày', bn3P:'Lưu mã vào Ví voucher',
+ qGom:'Ship Together', qVch:'Mã giảm giá', qMall:'Shopee Mall', qFree:'Freeship', qIntl:'Hàng quốc tế', newB:'Mới', savedW:'Đã tiết kiệm {v}', outScope:'Ngoài phạm vi prototype',
  pgHeroP:'Các shop cùng kho dùng chung một chuyến lấy hàng, nên các món trong giỏ chỉ trả một phí ship, hoặc miễn phí từ ₫200.000.',
  pgCartH:'Giỏ của bạn, chia theo kho', pgItems:'{n} món trong giỏ', pgInHub:'Tất cả món trong giỏ của kho này', pgAllNote:'Tính tất cả món trong kho này. Bạn tự chọn món muốn mua ở giỏ hàng.', pgOneNote:'Chỉ có một món gửi từ kho này nên sẽ giao riêng.', pgGoCart:'Chọn món trong giỏ hàng',
  pgHowH:'Cách hoạt động', pgS1:'Vẫn dùng giỏ như bình thường', pgS1t:'Thêm món bạn cần như hiện tại.', pgS2:'Tick các món cùng kho', pgS2t:'Thanh tiến độ cho biết giá trị chuyến và bậc phí ship.', pgS3:'Một chuyến, một phí', pgS3t:'Đơn đặt trong 24 giờ vào chung chuyến. Lên bậc tốt hơn thì được hoàn phần chênh.',
@@ -965,9 +965,9 @@ Object.assign(T.vi, {
  tripDet:'Xem chi tiết chuyến', okSave:'Bạn tiết kiệm {v} phí ship',
  tdT:'Chi tiết chuyến gom', tdStat:'Chờ lấy hàng một chuyến', tdStatP:'Shipper lấy tất cả đơn trước {t}', tdOrd:'Đặt hàng · {shop}', tdPick:'Shipper lấy {n} đơn trong một chuyến', tdPickT:'Trước {t} · {hub}', tdShip:'Đang vận chuyển', tdDel:'Giao hàng thành công',
  tdSaveH:'Phí ship của chuyến', tdVal:'Giá trị chuyến', tdStd:'Giao thường ({n} đơn)', tdPaid:'Bạn đã trả', tdSaved:'Bạn tiết kiệm',
- csQ:'Gom đơn ship cùng có giúp bạn đặt đơn này dễ hơn không?', csYes:'Có, hữu ích', csNo:'Chưa hữu ích', csThanks:'Cảm ơn bạn. Câu trả lời giúp Shopee quyết định giữ tính năng nào.',
- s0:'<b>Bấm banner Gom đơn ship cùng</b> ở Trang chủ để xem giỏ của bạn chia theo kho.', s8:'<b>Mở chi tiết chuyến</b> sau khi đặt: một chuyến lấy hàng, số tiền tiết kiệm, phản hồi 1 chạm.',
- d0:'Trang chủ: banner và lối tắt Gom ship mới dẫn vào chương trình.', dP:'Trang chương trình chia các món đã có trong giỏ theo kho. Không gợi ý món mới.',
+ csQ:'Shipping Together có giúp bạn đặt đơn này dễ hơn không?', csYes:'Có, hữu ích', csNo:'Chưa hữu ích', csThanks:'Cảm ơn bạn. Câu trả lời giúp Shopee quyết định giữ tính năng nào.',
+ s0:'<b>Bấm banner Shipping Together</b> ở Trang chủ để xem giỏ của bạn chia theo kho.', s8:'<b>Mở chi tiết chuyến</b> sau khi đặt: một chuyến lấy hàng, số tiền tiết kiệm, phản hồi 1 chạm.',
+ d0:'Trang chủ: banner và lối tắt Ship Together mới dẫn vào chương trình.', dP:'Trang chương trình chia các món đã có trong giỏ theo kho. Không gợi ý món mới.',
  d9:'Sau khi đặt: hai đơn đi chung một chuyến lấy hàng, có dòng thời gian rõ ràng.', d10:'Linh thấy số tiền tiết kiệm và trả lời một câu hỏi. Câu trả lời đó là guardrail về mức hài lòng.',
  m7:'Lượt xem trang chương trình', m8:'Phản hồi hữu ích (CSAT)'
 });
@@ -1437,7 +1437,7 @@ function renderPanels(){
    <h1 style="font-size:16px">${t('hoodH')}</h1>
    ${cmpBlock()}
    <div class="cmp try-box"><h3>${t('tryH')}</h3><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
-   <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
+   <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s btn-play" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
    <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p>${t('rule2')}<p style="margin-top:6px">${t('rule3')}</p></div>`;
 }
 const COACH = [['banner'],['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['openTrip'],['buy'],['coBack']];
