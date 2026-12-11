@@ -1366,9 +1366,6 @@ function renderPanels(){
    <div class="cmp try-box"><h3>${t('tryH')}</h3><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
    <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
    ${cmpBlock()}
-   <div class="cmp"><h3>${t('metH')}</h3><table class="mtable">
-    <tr><td>${t('m7')}</td><td>${m.prog}</td></tr><tr><td>${t('m1')}</td><td>${m.view}</td></tr><tr><td>${t('m2')}</td><td>${m.tick}</td></tr><tr><td>${t('m3')}</td><td>${m.free}</td></tr>
-    <tr><td>${t('m4')}</td><td>${m.fromGroup}</td></tr><tr><td>${t('m5')}</td><td>${m.popShow}</td></tr><tr><td>${t('m6')}</td><td>${m.popOk}</td></tr><tr><td>${t('m8')}</td><td>${m.cs}</td></tr></table></div>
    <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p><p style="margin-top:4px">${t('rule2')}</p><p style="margin-top:4px;color:#737B86">${t('rule3')}</p></div>
    <details class="evts" ${state.evOpen?'open':''}><summary data-act="evToggle">${t('eventsSum',{n:state.events.length})}</summary>
    ${state.events.length ? `<ul class="log">${state.events.map(e=>`<li><span class="t">${ftm(e.at)}</span><b>${e.name}</b>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('')}</ul>` : `<p class="log-empty">${t('eventsEmpty')}</p>`}</details>`;
