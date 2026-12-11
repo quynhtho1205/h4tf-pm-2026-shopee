@@ -573,6 +573,16 @@ body.paused #finger{animation-play-state:paused}
 .nf-row{display:grid;grid-template-columns:40px 1fr;gap:10px;width:100%;text-align:left;padding:10px 0;border-top:1px solid #F0F0F0}
 .nf-ic{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;color:#fff}.nf-ic svg{width:22px;height:22px}
 .nf-row b{display:block;font-size:13px}.nf-row p{font-size:12px;color:#888;margin-top:2px}.nf-row small{font-size:11px;color:#999}
+.near{padding:12px 0 12px 12px}
+.near-h .tg{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--ink)}.near-h .tg svg{width:16px;height:16px;color:#00A58E}
+.near-p{font-size:12px;color:var(--ink-2);margin:4px 12px 10px 0;line-height:1.4}
+.near-row{display:flex;gap:8px;overflow-x:auto;padding-right:12px;scrollbar-width:none}
+.near-c{flex:none;width:118px;text-align:left;border:1px solid #EEE;border-radius:4px;overflow:hidden;background:#fff;padding-bottom:6px}
+.near-c .ti{position:relative;aspect-ratio:1/1;background:#F2F0EC}.near-c .ti svg,.near-c .ti img{display:block;width:100%;height:100%;object-fit:cover}
+.near-in{position:absolute;left:0;bottom:0;background:rgba(0,165,142,.92);color:#fff;font-size:10px;padding:2px 6px}
+.near-c .tn{padding:5px 6px 2px;font-size:11.5px;line-height:1.3;height:32px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.near-c .price,.near-c>span{padding:0 6px}
+.near-c small{display:flex;align-items:center;gap:2px;padding:2px 6px 0;font-size:10px;color:var(--muted)}.near-c small svg{width:10px;height:10px}
 /* ---------- v3: Shopee-native home ---------- */
 .home-top .sbox .cam{margin-left:auto;width:20px;height:20px;color:#999}
 .home-body{background:#F5F5F5}
@@ -705,26 +715,43 @@ const HUBS = { td:{en:'Thu Duc hub', vi:'Kho Thủ Đức'}, hn:{en:'Ha Noi hub'
 const SHOPS = {
   s1:{name:'Ela De Pure Official', badge:'mall', hub:'td'},
   s2:{name:'Skin Lab Store', badge:'fav', hub:'td'},
-  s3:{name:'Papery Hà Nội', badge:'fav', hub:'hn'}
+  s3:{name:'Papery Hà Nội', badge:'fav', hub:'hn'},
+  s4:{name:'Green Leaf Home', badge:'fav', hub:'td'}
 };
 const PRODUCTS = {
-  p1:{shop:'s1', price:59000, orig:79000, sold:'12,4k', rating:'4.9', reviews:'3,2k',
+  p1:{cat:'care', shop:'s1', price:59000, orig:79000, sold:'12,4k', rating:'4.9', reviews:'3,2k',
       img:'https://images.unsplash.com/photo-1747858989102-cca0f4dc4a11?w=800&h=800&fit=crop&q=80',
       name:{en:'Ela De Pure Moisturizing Shampoo 400ml, sulfate-free for dry hair', vi:'Dầu gội dưỡng ẩm Ela De Pure 400ml, không sulfate cho tóc khô'},
       variant:{en:'400ml', vi:'400ml'},
       desc:{en:'Sulfate-free formula for daily washing. Suits dry and damaged hair. One 400ml bottle lasts about 6 weeks.', vi:'Công thức không sulfate, gội hằng ngày được. Phù hợp tóc khô và hư tổn. Chai 400ml dùng khoảng 6 tuần.'}},
-  p2:{shop:'s2', price:145000, orig:179000, sold:'5,8k', rating:'4.8', reviews:'1,1k',
+  p2:{cat:'care', shop:'s2', price:145000, orig:179000, sold:'5,8k', rating:'4.8', reviews:'1,1k',
       img:'https://images.unsplash.com/photo-1745133035248-044f76c40507?w=800&h=800&fit=crop&q=80',
       name:{en:'Gel Facial Cleanser 150ml, low pH for sensitive skin', vi:'Gel rửa mặt 150ml, pH thấp cho da nhạy cảm'},
       variant:{en:'150ml', vi:'150ml'},
       desc:{en:'pH 5.5 gel cleanser. Fragrance-free, dermatologist tested.', vi:'Gel rửa mặt pH 5.5. Không hương liệu, đã kiểm nghiệm da liễu.'}},
-  p3:{shop:'s1', price:35000, orig:42000, sold:'20k+', rating:'4.9', reviews:'6,4k',
+  p3:{cat:'care', shop:'s1', price:35000, orig:42000, sold:'20k+', rating:'4.9', reviews:'6,4k',
       img:'https://images.unsplash.com/photo-1588774583125-bac783343696?w=800&h=800&fit=crop&crop=focalpoint&fp-x=0.62&fp-y=0.62&fp-z=1.5&q=80',
       name:{en:'Herbal Mint Toothpaste 120g', vi:'Kem đánh răng thảo mộc bạc hà 120g'},
       variant:{en:'120g', vi:'120g'}, desc:{en:'', vi:''}},
-  p4:{shop:'s3', price:69000, orig:85000, sold:'2,1k', rating:'4.7', reviews:'540', art:'#8C6B4A',
+  p4:{cat:'stat', shop:'s3', price:69000, orig:85000, sold:'2,1k', rating:'4.7', reviews:'540', art:'#8C6B4A',
       name:{en:'A5 Leather Notebook, 160 dotted pages', vi:'Sổ tay A5 bìa da, 160 trang chấm'},
-      variant:{en:'Brown', vi:'Nâu'}, desc:{en:'', vi:''}}
+      variant:{en:'Brown', vi:'Nâu'}, desc:{en:'', vi:''}},
+  p5:{shop:'s1', cat:'care', price:65000, orig:85000, sold:'8,7k', rating:'4.9', reviews:'2,1k',
+      svg:'<rect width="100" height="100" fill="#EFE6DA"/><ellipse cx="50" cy="90" rx="22" ry="3" fill="rgba(0,0,0,.08)"/><rect x="46" y="10" width="8" height="10" fill="#3A3A3A"/><path d="M54 12h12v4H54z" fill="#3A3A3A"/><rect x="40" y="20" width="20" height="8" rx="2" fill="#3A3A3A"/><rect x="33" y="28" width="34" height="61" rx="6" fill="#F7F3EC"/><rect x="33" y="28" width="6" height="61" rx="3" fill="rgba(0,0,0,.06)"/><rect x="40" y="48" width="20" height="20" rx="2" fill="#fff" stroke="#D8CFC2"/><text x="50" y="57" font-size="5" text-anchor="middle" fill="#6B5B45" font-family="Georgia">Ela De Pure</text><text x="50" y="63" font-size="3.6" text-anchor="middle" fill="#9A8A74" font-family="Arial">CONDITIONER</text>',
+      name:{en:'Ela De Pure Moisturizing Conditioner 400ml', vi:'Dầu xả dưỡng ẩm Ela De Pure 400ml'},
+      variant:{en:'400ml', vi:'400ml'}, desc:{en:'Pairs with the Ela De Pure shampoo. Softens dry hair.', vi:'Dùng cùng dầu gội Ela De Pure. Giúp tóc khô mềm mượt.'}},
+  p6:{shop:'s4', cat:'care', price:89000, orig:110000, sold:'3,4k', rating:'4.8', reviews:'870',
+      svg:'<rect width="100" height="100" fill="#E6EFE4"/><circle cx="78" cy="22" r="9" fill="#F4D35E"/><path d="M78 13c2 2 2 4 0 6" stroke="#7BA05B" stroke-width="2" fill="none"/><ellipse cx="46" cy="90" rx="20" ry="3" fill="rgba(0,0,0,.08)"/><rect x="40" y="10" width="12" height="9" rx="2" fill="#5E8C4A"/><path d="M33 22q13-6 26 0v62q0 6-6 6H39q-6 0-6-6z" fill="#9CC48A"/><path d="M33 22q13-6 26 0v62q0 6-6 6H39q-6 0-6-6z" fill="url(#g6)"/><defs><linearGradient id="g6" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="37" y="46" width="18" height="22" rx="2" fill="#fff"/><text x="46" y="55" font-size="4.6" text-anchor="middle" fill="#3F6B30" font-family="Arial" font-weight="bold">BƯỞI</text><text x="46" y="62" font-size="3.4" text-anchor="middle" fill="#6B8F5C" font-family="Arial">Body wash</text>',
+      name:{en:'Pomelo Body Wash 500ml, gentle and fresh', vi:'Sữa tắm hương bưởi 500ml, dịu nhẹ'},
+      variant:{en:'500ml', vi:'500ml'}, desc:{en:'Natural pomelo scent. Mild formula for daily use.', vi:'Hương bưởi tự nhiên. Công thức dịu nhẹ, dùng hằng ngày.'}},
+  p7:{shop:'s2', cat:'care', price:99000, orig:129000, sold:'6,2k', rating:'4.8', reviews:'1,5k',
+      svg:'<rect width="100" height="100" fill="#F6E6E8"/><ellipse cx="50" cy="90" rx="20" ry="3" fill="rgba(0,0,0,.08)"/><rect x="43" y="14" width="14" height="10" rx="2" fill="#E59AA8"/><rect x="34" y="24" width="32" height="65" rx="5" fill="#FCEFF1" stroke="#EBC3CA"/><rect x="36" y="50" width="28" height="37" rx="3" fill="#F7C6CF" opacity=".7"/><rect x="38" y="34" width="24" height="12" rx="2" fill="#fff"/><text x="50" y="41.5" font-size="4.2" text-anchor="middle" fill="#B5576A" font-family="Arial" font-weight="bold">MICELLAR</text><circle cx="44" cy="60" r="1.6" fill="#fff"/><circle cx="55" cy="70" r="1.2" fill="#fff"/><circle cx="48" cy="78" r="1" fill="#fff"/>',
+      name:{en:'Micellar Cleansing Water 300ml for sensitive skin', vi:'Nước tẩy trang Micellar 300ml cho da nhạy cảm'},
+      variant:{en:'300ml', vi:'300ml'}, desc:{en:'Removes makeup without rinsing. Fragrance-free.', vi:'Làm sạch lớp trang điểm, không cần rửa lại. Không hương liệu.'}},
+  p8:{shop:'s2', cat:'care', price:129000, orig:159000, sold:'4,9k', rating:'4.9', reviews:'1,2k',
+      svg:'<rect width="100" height="100" fill="#E7ECF3"/><ellipse cx="50" cy="80" rx="27" ry="4" fill="rgba(0,0,0,.08)"/><rect x="25" y="38" width="50" height="14" rx="4" fill="#2F4A6D"/><path d="M27 52h46v20q0 7-7 7H34q-7 0-7-7z" fill="#F4F7FB" stroke="#CBD6E4"/><rect x="36" y="58" width="28" height="12" rx="2" fill="#fff" stroke="#DCE4EE"/><text x="50" y="65.5" font-size="4.2" text-anchor="middle" fill="#2F4A6D" font-family="Arial" font-weight="bold">HYDRA 50ml</text><path d="M62 30q4-8 10-6" stroke="#9FB3CC" stroke-width="2" fill="none" stroke-linecap="round"/>',
+      name:{en:'Hydra Moisturizing Cream 50ml', vi:'Kem dưỡng ẩm Hydra 50ml'},
+      variant:{en:'50ml', vi:'50ml'}, desc:{en:'Light gel cream, 24h hydration.', vi:'Kem dạng gel mỏng nhẹ, cấp ẩm 24h.'}}
 };
 
 /* ============ i18n ============ */
@@ -775,6 +802,7 @@ const T = {
   nfPlainH:'Order placed', nfPlainV:'Shipping voucher applied, shipping is now {fee}.', nfPlainP:'Waiting for the shop to confirm. Shipping {fee}.',
   nfDoneH:'Order completed', nfDoneP:'Order {id} is complete. Rate it before 07-01-2027 to earn Xu.',
   nfL1:'Your favourite shop is live now, come watch!', nfL1s:'Live deals up to 50% off', nfL2:'12.12 Birthday Sale starts tomorrow', nfL2s:'Save vouchers now',
+  nearH:'Same hub as this item · {hub}', nearP:'Add any of these and they ship in the same trip, so shipping drops with the trip total.',
   okH:'Order placed', okP:'Shopee will update you as your order moves.', okHome:'Home', okOrders:'My orders',
   ordT:'My purchases', toShip:'To ship', tripH:'One pickup trip · {hub}', tripP:'{n} orders · trip value {v}', tripFree:'Free shipping', tripFee:'Shipping {fee}',
   tripUntil:'Open until {t} · same-hub orders join', ordShip:'Shipping', noOrders:'No orders yet.',
@@ -854,6 +882,7 @@ const T = {
   nfPlainH:'Đặt hàng thành công', nfPlainV:'Đã áp voucher ship, phí ship còn {fee}.', nfPlainP:'Đơn hàng đang chờ shop xác nhận. Phí ship {fee}.',
   nfDoneH:'Đơn hàng đã hoàn tất', nfDoneP:'Đơn hàng {id} đã hoàn thành. Đánh giá sản phẩm trước 07-01-2027 để nhận Xu.',
   nfL1:'Shop bạn theo dõi đang live, xem ngay nào!', nfL1s:'Deal live giảm đến 50%', nfL2:'Sale sinh nhật 12.12 bắt đầu ngày mai', nfL2s:'Lưu voucher ngay',
+  nearH:'Cùng kho với sản phẩm này · {hub}', nearP:'Thêm món nào dưới đây cũng được giao chung một chuyến, tổng tiền càng cao phí ship càng giảm.',
   okH:'Đặt hàng thành công', okP:'Shopee sẽ cập nhật khi đơn hàng được giao.', okHome:'Trang chủ', okOrders:'Đơn mua',
   ordT:'Đơn mua', toShip:'Chờ lấy hàng', tripH:'Một chuyến lấy hàng · {hub}', tripP:'{n} đơn · giá trị chuyến {v}', tripFree:'Miễn phí ship', tripFee:'Phí ship {fee}',
   tripUntil:'Mở đến {t} · đơn cùng kho sẽ vào chung', ordShip:'Phí ship', noOrders:'Chưa có đơn nào.',
@@ -927,6 +956,7 @@ const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
 function art(pid){
   const p = PRODUCTS[pid];
+  if(p.svg) return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(p.name[state.lang])}">${p.svg}</svg>`;
   if(p.img) return `<img src="${p.img}" alt="${esc(p.name[state.lang])}" loading="lazy" decoding="async">`;
   return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(p.name[state.lang])}"><rect width="100" height="100" fill="#EFE8DF"/><rect x="28" y="16" width="46" height="66" rx="4" fill="${p.art}"/><rect x="28" y="16" width="7" height="66" fill="rgba(0,0,0,.18)"/><rect x="44" y="30" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.55)"/><circle cx="70" cy="50" r="3" fill="#D9C2A3"/></svg>`;
 }
@@ -1106,6 +1136,16 @@ function statusBar(light){
 }
 const cartCount = () => state.cart.reduce((s,c)=>s+c.qty,0);
 
+function nearbyHtml(pid){
+  const p = PRODUCTS[pid], hub = SHOPS[p.shop].hub;
+  const list = Object.keys(PRODUCTS).filter(k => k!==pid && PRODUCTS[k].cat===p.cat && SHOPS[PRODUCTS[k].shop].hub===hub);
+  const inC = k => state.cart.some(c=>c.pid===k) ? 1 : 0; list.sort((x,y)=>inC(x)-inC(y));
+  if(!list.length) return '';
+  return `<div class="card near" data-new="${t('gomTag')}"><div class="near-h"><span class="tg">${ic('trip')}${t('nearH',{hub:hubName(hub)})}</span></div><p class="near-p">${t('nearP')}</p>
+   <div class="near-row">${list.map(k => { const q = PRODUCTS[k]; const inCart = state.cart.some(c=>c.pid===k);
+     return `<button class="near-c" data-act="openPdp" data-pid="${k}"><div class="ti">${art(k)}${inCart?`<span class="near-in">${t('inCart')}</span>`:''}</div><div class="tn">${esc(q.name[state.lang])}</div>${priceH(q.price)}<small>${ic('loc')}${hubName(hub)}</small></button>`; }).join('')}</div></div>
+   <div class="gap"></div>`;
+}
 function vPDP(pid){
   const p = PRODUCTS[pid], sh = SHOPS[p.shop], hub = sh.hub; const off = Math.round((1-p.price/p.orig)*100);
   const stars = Array(5).fill(STAR).join('');
@@ -1124,6 +1164,7 @@ function vPDP(pid){
     <div class="gap"></div>
     <div class="card shoprow"><span class="avatar" style="background:#8A7560">${esc(sh.name.slice(0,2).toUpperCase())}</span><div><div class="nm">${esc(sh.name)}</div><div class="meta">${hubName(hub)}</div></div><button class="btn-o">${t('shopView')}</button></div>
     <div class="gap"></div>
+    ${nearbyHtml(pid)}
     <div class="card desc"><h3>${t('descH')}</h3>${esc(p.desc[state.lang]||p.name[state.lang])}</div>
     <div style="height:20px"></div>
    </div>
