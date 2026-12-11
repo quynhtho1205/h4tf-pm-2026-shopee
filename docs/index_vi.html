@@ -780,8 +780,8 @@ const T = {
   tripUntil:'Open until {t} · same-hub orders join', ordShip:'Shipping', noOrders:'No orders yet.',
   infoH:'How Shipping Together works',
   info1:'Items from shops in the <b>same hub</b> are picked up in one trip, so you pay shipping only once.',
-  info2:'The higher the total of your same-hub items, the bigger the shipping discount:', info3:'<span style="color:#737B86">The original shipping fee is what Shopee charges when you order each item on its own.</span></p><p>Orders placed within <b>24 hours</b> from the same hub join the same trip. If a new order lifts the whole trip to a bigger discount, Shopee recalculates shipping for the trip and returns what you overpaid to ShopeePay. Example: yesterday you bought a ₫59,000 shampoo and paid ₫15,000 shipping. Today you add a ₫145,000 face wash from the same hub, the trip reaches ₫204,000 and ships free, so yesterday’s ₫15,000 goes back to your ShopeePay.',
-  info4:'Cancellations and returns work as usual.',
+  info2:'The higher the total of your same-hub items, the bigger the shipping discount:', info3:'<span style="color:#737B86">The original shipping fee is what Shopee charges when you order each item on its own.</span></p><p>Orders placed within <b>24 hours</b> from the same hub join the same trip. If a new order lifts the whole trip to a bigger discount, Shopee recalculates shipping for the trip and returns what you overpaid to ShopeePay. Cancellations and returns work as usual.',
+  info4:'',
   tierRow:'{a} – {b}', tierTop:'From ₫200,000', tierLow:'Under {b}', infoOff:'{p}% off the original shipping fee', offTxt:'{p}% off · {fee}', freeTxt:'Free',
   vRemoved:'Voucher removed', toastV:'Shipping voucher applied: {fee}', toastRefund:'{v} shipping refunded to ShopeePay',
   // panels
@@ -859,8 +859,8 @@ const T = {
   tripUntil:'Mở đến {t} · đơn cùng kho sẽ vào chung', ordShip:'Phí ship', noOrders:'Chưa có đơn nào.',
   infoH:'Gom đơn ship cùng hoạt động thế nào',
   info1:'Các món từ những shop <b>cùng kho</b> được lấy hàng trong một chuyến, nên chỉ tính một lần phí ship.',
-  info2:'Tổng tiền các món cùng kho càng cao, phí ship càng được giảm nhiều:', info3:'<span style="color:#737B86">Phí ship dự kiến là phí Shopee tính khi bạn đặt từng món riêng lẻ.</span></p><p>Đơn đặt trong vòng <b>24 giờ</b> từ cùng một kho sẽ vào chung chuyến. Nếu đơn mới làm tổng tiền cả chuyến lên mức giảm cao hơn, Shopee tính lại phí ship cho cả chuyến và trả lại số tiền ship bạn đã trả dư vào ShopeePay. Ví dụ: hôm qua bạn mua dầu gội ₫59.000, trả ₫15.000 phí ship. Hôm nay mua thêm sữa rửa mặt ₫145.000 cùng kho, cả chuyến thành ₫204.000 nên được miễn phí ship, ₫15.000 hôm qua được hoàn lại vào ShopeePay.',
-  info4:'Hủy đơn và trả hàng vẫn như bình thường.',
+  info2:'Tổng tiền các món cùng kho càng cao, phí ship càng được giảm nhiều:', info3:'<span style="color:#737B86">Phí ship dự kiến là phí Shopee tính khi bạn đặt từng món riêng lẻ.</span></p><p>Đơn đặt trong vòng <b>24 giờ</b> từ cùng một kho sẽ vào chung chuyến. Nếu đơn mới làm tổng tiền cả chuyến lên mức giảm cao hơn, Shopee tính lại phí ship cho cả chuyến và trả lại số tiền ship bạn đã trả dư vào ShopeePay. Hủy đơn và trả hàng vẫn như bình thường.',
+  info4:'',
   tierRow:'{a} – {b}', tierTop:'Từ ₫200.000', tierLow:'Dưới {b}', infoOff:'giảm {p}% phí ship dự kiến', offTxt:'giảm {p}% · {fee}', freeTxt:'Miễn phí',
   vRemoved:'Đã gỡ voucher', toastV:'Đã áp voucher ship: {fee}', toastRefund:'Đã hoàn {v} phí ship về ShopeePay',
   hoodH:'So sánh phí ship', hoodSub:'Tự cập nhật theo từng thao tác.', demoTime:'Thời gian demo', spayBal:'ShopeePay',
@@ -1302,7 +1302,7 @@ function sheetHTML(){
     const rows = TIERS.map((x,i) => { const hi = TIERS[i+1]; const fee = round1k(FEE*(1-x.off));
       return `<li><span>${!hi ? t('tierTop') : i===0 ? t('tierLow',{b:vnd(hi.min)}) : t('tierRow',{a:vnd(x.min), b:vnd(hi.min-1000)})}</span><span>${x.off===1?t('freeTxt'):t('infoOff',{p:Math.round(x.off*100)})}</span></li>`; }).join('');
     return `<div class="scrim" data-act="closeSheet"></div><div class="sh" role="dialog" aria-modal="true"><div class="sh-h">${t('infoH')}<button class="ib x" data-act="closeSheet" aria-label="Close">${ic('x')}</button></div>
-      <div class="sh-b info-sh"><p>${t('info1')}</p><p>${t('info2')}</p><ul class="tierlist">${rows}</ul><p>${t('info3')}</p><p>${t('info4')}</p></div></div>`;
+      <div class="sh-b info-sh"><p>${t('info1')}</p><p>${t('info2')}</p><ul class="tierlist">${rows}</ul><p>${t('info3')}</p></div></div>`;
   }
   if(s.name==='pop'){
     const co = state.co; const cur = shipFor(co.items); const withV = shipFor(co.items, 'pop');
