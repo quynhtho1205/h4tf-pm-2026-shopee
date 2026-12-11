@@ -719,7 +719,7 @@ const T = {
   s3:'<b>Open the cart.</b> Same-hub items sit in one Shipping Together group with a progress bar.',
   s4:'<b>Tick the face wash.</b> The bar reaches ₫200,000: free shipping.', s5:'<b>Check out.</b> One trip, shipping ₫0 instead of ₫46,000.',
   s6:'<b>Case 2: buy the shampoo alone.</b> Shipping is ₫23,000, 39% of the order.', s7:'<b>Tap back at checkout.</b> The exit popup offers a shipping voucher or her same-hub cart items.',
-  try1:'After an order, press "Next morning" in the guide and buy the face wash: within 24h it joins the same trip and the earlier shipping fee is refunded.',
+  try1:'After an order, press "Next morning" below and buy the face wash: within 24h it joins the same trip and the earlier shipping fee is refunded.',
   try2:'Tick the notebook: it ships from the Ha Noi hub, so it cannot join the Thu Duc trip.',
   try3:'Trigger the popup twice: it shows at most once every 24 hours.',
   try4:'Cancel or return still work as on Shopee today. Nothing about the return policy changes.',
@@ -793,7 +793,7 @@ const T = {
   s3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Gom đơn ship cùng, có thanh tiến độ.',
   s4:'<b>Tick sữa rửa mặt.</b> Thanh chạm ₫200.000: miễn phí ship.', s5:'<b>Thanh toán.</b> Một chuyến, phí ship ₫0 thay vì ₫46.000.',
   s6:'<b>Trường hợp 2: chỉ mua dầu gội.</b> Phí ship ₫23.000, bằng 39% đơn.', s7:'<b>Bấm quay lại ở trang thanh toán.</b> Popup gợi ý voucher ship hoặc gom với món đã có trong giỏ.',
-  try1:'Sau khi đặt một đơn, bấm "Sáng hôm sau" ở bảng hướng dẫn rồi mua sữa rửa mặt: trong 24h đơn vào chung chuyến và phí ship đơn trước được hoàn.',
+  try1:'Sau khi đặt một đơn, bấm nút "Sáng hôm sau" bên dưới rồi mua sữa rửa mặt: trong 24h đơn vào chung chuyến và phí ship đơn trước được hoàn.',
   try2:'Tick cuốn sổ: hàng gửi từ Kho Hà Nội nên không vào chung chuyến Thủ Đức.',
   try3:'Thử kích hoạt popup hai lần: popup chỉ hiện tối đa 1 lần mỗi 24 giờ.',
   try4:'Hủy đơn và trả hàng vẫn như Shopee hiện tại. Chính sách trả hàng không thay đổi.',
@@ -1358,13 +1358,13 @@ function renderPanels(){
      : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
    <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol></div>
    <h2>${t('stepsH')}</h2>
-   <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><button class="dot" data-act="demoJump" data-s="${STEP_TO_DEMO[i][0]}" data-n="${STEP_TO_DEMO[i][1]}" title="${t('dotJump')}" aria-label="${t('dotJump')} ${i+1}">${s.done?ic('check'):i+1}</button><div>${t(s.k)}</div></li>`).join('')}</ol>
-   <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
-   <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div>`;
+   <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><button class="dot" data-act="demoJump" data-s="${STEP_TO_DEMO[i][0]}" data-n="${STEP_TO_DEMO[i][1]}" title="${t('dotJump')}" aria-label="${t('dotJump')} ${i+1}">${s.done?ic('check'):i+1}</button><div>${t(s.k)}</div></li>`).join('')}</ol>`;
   const m = state.m;
   document.getElementById('hood').innerHTML = `
    <h1 style="font-size:16px">${t('hoodH')}</h1><p style="font-size:12px;margin-top:4px">${t('hoodSub')}</p>
    <dl class="kv" style="margin-top:14px"><dt>${t('demoTime')}</dt><dd>${fdt(state.now)}</dd><dt>${t('spayBal')}</dt><dd>${vnd(state.spay)}</dd></dl>
+   <div class="cmp try-box"><h3>${t('tryH')}</h3><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
+   <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
    ${cmpBlock()}
    <div class="cmp"><h3>${t('metH')}</h3><table class="mtable">
     <tr><td>${t('m7')}</td><td>${m.prog}</td></tr><tr><td>${t('m1')}</td><td>${m.view}</td></tr><tr><td>${t('m2')}</td><td>${m.tick}</td></tr><tr><td>${t('m3')}</td><td>${m.free}</td></tr>
