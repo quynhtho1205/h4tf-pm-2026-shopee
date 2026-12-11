@@ -596,11 +596,12 @@ body.paused #finger{animation-play-state:paused}
 .pm-grp em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-2);background:#F2F2F2;border-radius:3px;padding:1px 6px;margin-left:4px}
 .pm-note{display:flex;gap:6px;margin:6px 12px 8px;padding:8px 10px;background:#F1FAF8;border-radius:6px;font-size:12px;line-height:1.4;color:var(--ink-2)}.pm-note svg{flex:none;width:14px;height:14px;margin-top:1px;color:#00A58E}
 .sc-run{font-size:12px;color:#737B86;margin:-2px 0 8px}
-.sc-card{display:grid;grid-template-columns:22px 1fr 26px;gap:8px;align-items:start;width:100%;text-align:left;padding:10px;margin-bottom:8px;border:1px solid #E1E5EA;border-radius:10px;background:#fff;transition:border-color .2s,background .2s}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sc-card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;width:100%;text-align:left;padding:10px 9px 10px;border:1px solid #E1E5EA;border-radius:10px;background:#fff;transition:border-color .2s,background .2s}
 .sc-card:hover{border-color:#F3B4A5}.sc-card.on{border-color:var(--orange);background:#FFF6F3}
-.sc-n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-top:1px}
-.sc-tx b{display:block;font-size:12.5px;color:var(--navy);line-height:1.35}.sc-tx span{display:block;font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.4}.sc-tx em{display:block;font-style:normal;font-size:11.5px;color:#0B7F6E;margin-top:3px;line-height:1.4}
-.sc-play{width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;align-self:center}.sc-play svg{width:12px;height:12px}
+.sc-n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-bottom:6px}
+.sc-tx b{display:block;font-size:12px;color:var(--navy);line-height:1.35}.sc-tx span{display:block;font-size:11px;color:var(--ink-2);margin-top:3px;line-height:1.4}.sc-tx em{display:block;font-style:normal;font-size:11px;color:#0B7F6E;margin-top:3px;line-height:1.4}
+.sc-play{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center}.sc-play svg{width:12px;height:12px}
 .sc-note{font-size:11.5px;color:#737B86;margin:2px 0 0}
 /* ---------- v3: Shopee-native home ---------- */
 .home-top .sbox .cam{margin-left:auto;width:20px;height:20px;color:#999}
@@ -1520,7 +1521,7 @@ function renderPanels(){
   document.getElementById('hood').innerHTML = `
    <h1 style="font-size:16px">${t('hoodH')}</h1>
    ${cmpBlock()}
-   <div class="cmp try-box"><h3>${t('tryH')}</h3><p class="sc-run">${t('scRun')}</p>${[1,2,3,4].map(k=>`<button class="sc-card ${demo.on&&demo.sc===k?'on':''}" data-act="demoSc" data-k="${k}"><span class="sc-n">${k}</span><span class="sc-tx"><b>${t('xs'+k+'H')}</b><span>${t('xs'+k+'D')}</span><em>→ ${t('xs'+k+'R')}</em></span><span class="sc-play">${ic('play')}</span></button>`).join('')}<p class="sc-note">${t('scNote')}</p>
+   <div class="cmp try-box"><h3>${t('tryH')}</h3><p class="sc-run">${t('scRun')}</p><div class="sc-grid">${[1,2,3,4].map(k=>`<button class="sc-card ${demo.on&&demo.sc===k?'on':''}" data-act="demoSc" data-k="${k}"><span class="sc-n">${k}</span><span class="sc-tx"><b>${t('xs'+k+'H')}</b><span>${t('xs'+k+'D')}</span><em>→ ${t('xs'+k+'R')}</em></span><span class="sc-play">${ic('play')}</span></button>`).join('')}</div><p class="sc-note">${t('scNote')}</p>
    <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s btn-play" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
    <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p>${t('rule2')}<p style="margin-top:6px">${t('rule3')}</p></div>`;
 }
