@@ -583,6 +583,18 @@ body.paused #finger{animation-play-state:paused}
 .near-c .tn{padding:5px 6px 2px;font-size:11.5px;line-height:1.3;height:32px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .near-c .price,.near-c>span{padding:0 6px}
 .near-c small{display:flex;align-items:center;gap:2px;padding:2px 6px 0;font-size:10px;color:var(--muted)}.near-c small svg{width:10px;height:10px}
+.pm{padding:2px 0 4px}
+.pm-h{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 6px}.pm-h b{font-size:14px}.pm-h span{display:flex;align-items:center;font-size:12px;color:var(--muted)}.pm-h .chev{width:14px;height:14px}
+.pm-row{display:grid;grid-template-columns:26px 1fr 22px;gap:8px;align-items:center;width:100%;text-align:left;padding:11px 12px;font-size:13px;border-top:1px solid var(--line-2)}
+.pm-row.sub{padding-left:28px}
+.pm-row small{color:var(--muted);font-size:12px}
+.pm-ic{width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:#fff}.pm-ic svg{width:16px;height:16px}
+.pm-ic.cod{background:#26AA99}.pm-ic.spay{background:#EE4D2D}.pm-ic.bank{background:#1B5E9E}
+.pm-r{width:20px;height:20px;border-radius:50%;border:1.5px solid #C8C8C8;display:grid;place-items:center}
+.pm-row.on .pm-r{background:var(--orange);border-color:var(--orange);color:#fff}.pm-r svg{width:13px;height:13px;stroke-width:3}
+.pm-grp{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;border-top:1px solid var(--line-2);font-size:13.5px;font-weight:600;color:var(--orange)}.pm-grp svg{width:18px;height:18px}
+.pm-grp em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-2);background:#F2F2F2;border-radius:3px;padding:1px 6px;margin-left:4px}
+.pm-note{display:flex;gap:6px;margin:6px 12px 8px;padding:8px 10px;background:#F1FAF8;border-radius:6px;font-size:12px;line-height:1.4;color:var(--ink-2)}.pm-note svg{flex:none;width:14px;height:14px;margin-top:1px;color:#00A58E}
 /* ---------- v3: Shopee-native home ---------- */
 .home-top .sbox .cam{margin-left:auto;width:20px;height:20px;color:#999}
 .home-body{background:#F5F5F5}
@@ -788,7 +800,7 @@ const T = {
   shipBox:'Shipping option', std:'Standard', stdEta:'Receive in 2–3 days', gomBox:'Shipping Together · {n} items, 1 trip',
   gomFree:'Trip value {v} ≥ ₫200,000', gomTier:'Trip value {v} · {p}% off', gomJoin:'Joins yesterday\'s trip ({v} already ordered)',
   refundLine:'Refund of {v} shipping from your earlier order', popVApplied:'Shipping voucher applied',
-  voucher:'Shopee voucher', noV:'Select or enter code', pay:'Payment method', spay:'ShopeePay', bal:'Balance {v}',
+  voucher:'Shopee voucher', noV:'Select or enter code', pay:'Payment method', spay:'ShopeePay', bal:'Balance {v}', pmAll:'See all', pmCod:'Cash on delivery', pmSpay:'ShopeePay wallet balance', pmBank:'Linked bank account', pmPre:'Prepaid', pmCodN:'Pay for items and shipping when the order arrives. Shipping is the trip\'s final fee, so there is nothing to refund.', pmPreN:'Charged when you place the order. If the trip reaches a bigger discount within 24 hours, the extra shipping goes back to your ShopeePay.', grandCod:'Pay on delivery', nfJoinCod0:'Your new order is grouped with your earlier order from {hub}. The earlier order now ships free, so you only pay for the items on delivery.', nfJoinCod:'Your new order is grouped with your earlier order from {hub}. Shipping on the earlier order drops to {fee}, paid on delivery.', nfPlainCod:'Pay {v} on delivery, including {fee} shipping.',
   payDet:'Payment details', merch:'Merchandise subtotal', shipSub:'Shipping subtotal', shipDisc:'Shipping discount', refund:'Shipping refund', grand:'Total payment',
   place:'Place order', saveLbl:'Saved {v}', terms:'By placing the order you agree to Shopee Terms.',
   popH:'Shipping is {p}% of this order', popWhy:'Shipping is <b>{fee}</b> on a <b>{v}</b> order. Two ways to make it fair:',
@@ -868,7 +880,7 @@ const T = {
   shipBox:'Phương thức vận chuyển', std:'Nhanh', stdEta:'Nhận trong 2–3 ngày', gomBox:'Shipping Together · {n} món, 1 chuyến',
   gomFree:'Giá trị chuyến {v} ≥ ₫200.000', gomTier:'Giá trị chuyến {v} · giảm {p}%', gomJoin:'Vào chung chuyến hôm qua (đã đặt {v})',
   refundLine:'Hoàn {v} phí ship của đơn trước', popVApplied:'Đã áp voucher ship',
-  voucher:'Shopee Voucher', noV:'Chọn hoặc nhập mã', pay:'Phương thức thanh toán', spay:'ShopeePay', bal:'Số dư {v}',
+  voucher:'Shopee Voucher', noV:'Chọn hoặc nhập mã', pay:'Phương thức thanh toán', spay:'ShopeePay', bal:'Số dư {v}', pmAll:'Xem tất cả', pmCod:'Thanh toán khi nhận hàng', pmSpay:'Số dư Ví ShopeePay', pmBank:'Tài khoản ngân hàng liên kết', pmPre:'Trả trước', pmCodN:'Trả tiền hàng và phí ship khi nhận hàng. Phí ship là mức cuối cùng của chuyến nên không cần hoàn.', pmPreN:'Trừ tiền ngay khi đặt hàng. Nếu trong 24 giờ chuyến lên mức giảm cao hơn, phí ship dư được hoàn vào ShopeePay.', grandCod:'Thanh toán khi nhận', nfJoinCod0:'Đơn mới được gom với đơn trước của bạn từ {hub}. Đơn trước giờ được miễn phí ship, khi nhận hàng bạn chỉ trả tiền hàng.', nfJoinCod:'Đơn mới được gom với đơn trước của bạn từ {hub}. Phí ship đơn trước giảm còn {fee}, trả khi nhận hàng.', nfPlainCod:'Thanh toán {v} khi nhận hàng, gồm {fee} phí ship.',
   payDet:'Chi tiết thanh toán', merch:'Tổng tiền hàng', shipSub:'Tổng tiền phí vận chuyển', shipDisc:'Giảm giá phí vận chuyển', refund:'Hoàn phí ship', grand:'Tổng thanh toán',
   place:'Đặt hàng', saveLbl:'Tiết kiệm {v}', terms:'Nhấn "Đặt hàng" đồng nghĩa với việc bạn đồng ý tuân theo Điều khoản Shopee.',
   popH:'Phí ship đang chiếm {p}% đơn của bạn', popWhy:'Phí ship <b>{fee}</b> cho đơn <b>{v}</b>. Có hai cách để hợp lý hơn:',
@@ -943,6 +955,7 @@ const I = {
  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', loc:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
  ticket:'<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.2M14.5 11.4v1.2M14.5 15.3v1.2"/>',
+ cod:'<rect x="3.5" y="7" width="17" height="10" rx="1.5"/><circle cx="12" cy="12" r="2.3"/><path d="M6.5 10v4M17.5 10v4"/>', bank:'<path d="M3.5 9.5L12 5l8.5 4.5z"/><path d="M5.5 10.5v6M9.5 10.5v6M14.5 10.5v6M18.5 10.5v6M3.5 19h17"/>',
  wallet:'<path d="M4 7.5h15.5a.5.5 0 0 1 .5.5v10.5a.5.5 0 0 1-.5.5H5a1 1 0 0 1-1-1V6.5A1.5 1.5 0 0 1 5.5 5H17"/><path d="M16 13.5h.01"/>',
  store:'<path d="M4 9.5L5.5 4h13L20 9.5M4 9.5h16V20H4zM9.5 20v-5h5v5"/>', shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
@@ -1238,6 +1251,16 @@ function shipBox(s){
     ${s.vDisc?`<div class="note" style="color:var(--teal-strong)">${t('popVApplied')}</div>`:''}<div class="eta">${ic('clock')}${t('stdEta')}</div></div>`;
 }
 
+function payCard(co){
+  const pm = co.pm || 'spay';
+  const row = (k, icon, label, right, sub) => `<button class="pm-row ${pm===k?'on':''} ${sub?'sub':''}" data-act="payM" data-m="${k}" role="radio" aria-checked="${pm===k}"><span class="pm-ic ${k}">${ic(icon)}</span><span class="pm-l">${label}${right?` <small>${right}</small>`:''}</span><span class="pm-r">${pm===k?ic('check'):''}</span></button>`;
+  return `<div class="card pm" role="radiogroup" aria-label="${t('pay')}"><div class="pm-h"><b>${t('pay')}</b><span>${t('pmAll')} ${ic('chev','chev')}</span></div>
+   ${row('cod','cod',t('pmCod'))}
+   <div class="pm-grp">${ic('wallet')}<span>ShopeePay</span><em>${t('pmPre')}</em></div>
+   ${row('spay','wallet',t('pmSpay'),'('+vnd(state.spay)+')',1)}
+   ${row('bank','bank',t('pmBank'),'***08',1)}
+   <p class="pm-note">${ic('info')}${t(pm==='cod'?'pmCodN':'pmPreN')}</p></div>`;
+}
 function vCheckout(){
   const co = state.co; const s = shipFor(co.items, co.voucher);
   const items = s.L.map(l => `<div class="co-item"><div class="thumb">${art(l.pid)}</div><div><div class="n">${esc(l.p.name[state.lang])}</div><span class="var">${esc(l.p.variant[state.lang])}</span><div class="ir"><span>${priceH(l.p.price)}</span><span>x${l.qty}</span></div></div></div>`).join('');
@@ -1250,11 +1273,13 @@ function vCheckout(){
     <div class="card">${items}${shipBox(s)}<div class="sum">${t('total')} (${s.L.reduce((a,l)=>a+l.qty,0)}): ${priceH(s.merch + s.net)}</div></div>
     <div class="gap"></div>
     <div class="card"><div class="lrow">${ic('ticket','lead')}<span class="l">${t('voucher')}</span><span class="r">${co.voucher?`<span class="ok">${t('popVApplied')}</span>`:t('noV')}${ic('chev','chev')}</span></div>
-     <div class="lrow">${ic('wallet','lead')}<span class="l">${t('pay')}</span><span class="r">${t('spay')} · ${t('bal',{v:vnd(state.spay)})}${ic('chev','chev')}</span></div></div>
+     </div>
+    <div class="gap"></div>
+    ${payCard(co)}
     <div class="gap"></div>
     <div class="card pd"><h3>${t('payDet')}</h3><dl class="kv2"><dt>${t('merch')}</dt><dd>${vnd(s.merch)}</dd><dt>${t('shipSub')}</dt><dd>${vnd(s.std)}</dd>
      ${s.std - s.ship > 0 ? `<dt>${t('shipDisc')}</dt><dd class="minus">−${vnd(s.std - s.ship)}</dd>`:''}${s.vDisc?`<dt>${t('popVApplied')}</dt><dd class="minus">−${vnd(s.vDisc)}</dd>`:''}${s.refund?`<dt>${t('refund')}</dt><dd class="minus">−${vnd(s.refund)}</dd>`:''}
-     <dt class="grand">${t('grand')}</dt><dd class="grand">${vnd(s.total)}</dd></dl></div>
+     <dt class="grand">${t(co.pm==='cod'?'grandCod':'grand')}</dt><dd class="grand">${vnd(s.total)}</dd></dl></div>
     <p class="terms">${t('terms')}</p>
    </div>
    <div class="bar"><div class="co-bar"><div class="tot">${t('grand')} ${priceH(s.total)}${saved>0?`<br><span class="sv">${t('saveLbl',{v:vnd(saved)})}</span>`:''}</div><button class="cta" data-act="place">${t('place')}</button></div></div>
@@ -1276,9 +1301,9 @@ function notifList(){
 function nfCard(n){
   let h, p;
   if(n.k==='gom'){ h = t('nfGomH'); p = t('nfGomP',{n:n.n, hub:hubName(n.hub), v:vnd(n.v)}); }
-  else if(n.k==='join'){ h = t('nfJoinH'); p = n.v ? t('nfJoinP',{hub:hubName(n.hub), v:vnd(n.v)}) : t('nfJoinP0',{hub:hubName(n.hub)}); }
+  else if(n.k==='join'){ h = t('nfJoinH'); p = n.v ? t('nfJoinP',{hub:hubName(n.hub), v:vnd(n.v)}) : n.cod ? t(n.codFee?'nfJoinCod':'nfJoinCod0',{hub:hubName(n.hub), fee:vnd(n.codFee)}) : t('nfJoinP0',{hub:hubName(n.hub)}); }
   else if(n.k==='close'){ h = t('nfCloseH'); p = t('nfCloseP',{n:n.n, hub:hubName(n.hub), d:`${pad(n.d.getDate())}/${pad(n.d.getMonth()+1)}`}); }
-  else if(n.k==='plain'){ h = t('nfPlainH'); p = n.vch ? t('nfPlainV',{fee:vnd(n.fee)}) : t('nfPlainP',{fee:vnd(n.fee)}); }
+  else if(n.k==='plain'){ h = t('nfPlainH'); p = n.cod ? t('nfPlainCod',{v:vnd(n.tot), fee:vnd(n.fee)}) : n.vch ? t('nfPlainV',{fee:vnd(n.fee)}) : t('nfPlainP',{fee:vnd(n.fee)}); }
   else { h = t('nfDoneH'); p = t('nfDoneP',{id:n.id}); }
   const act = n.trip ? `data-act="openTrip" data-id="${n.trip}"` : (n.k==='plain' ? 'data-act="toOrders"' : 'data-act="outScope"');
   const tm = n.k==='done' ? n.tm : `${ftm(n.at)} ${pad(n.at.getDate())}-${pad(n.at.getMonth()+1)}-${n.at.getFullYear()}`;
@@ -1406,6 +1431,7 @@ const A = {
   slide: d => { state.slide = +d.i; const el = document.getElementById('hcar'); if(el) el.innerHTML = carouselHtml(); },
   openTrip: d => { state.flags.trip = true; log('trip_detail_view', {trip:d.id}); go('trip', {id:d.id}); },
   csat: d => { state.csat[d.id] = +d.v; if(+d.v) state.m.cs++; log('gom_csat', {helpful:!!+d.v}); render(); },
+  payM: d => { if(!state.co) return; state.co.pm = d.m; log('pay_method_select', {m:d.m}); render(); },
   toOrders: () => go('orders'),
   toNotif: () => { log('notif_view', {unread:state.notifs.filter(n=>!n.read).length}); if(top_().v==='notif') return; resetTo('home'); go('notif'); },
   lang: d => { state.lang = d.l; render(); renderSheet(); },
@@ -1413,7 +1439,7 @@ const A = {
   morning: () => { const d = new Date(state.now); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); if(d > state.now) state.now = d; state.cart.forEach(c=>c.on=false); log('time_jump', {to:'09:00'}); resetTo('home'); toast(t('ffMorning')); },
   reset: () => { const l = state.lang, a = state.annotate; state = freshState(l, a); closeSheet(true); render(); }
 };
-function startCheckout(items, from){ state.co = {items, from, voucher:null}; const s = shipFor(items); log('checkout_view', {from, ship:s.ship, ratio:+(s.ship/s.merch).toFixed(2), gom:s.parts.some(p=>p.gom)}); go('checkout'); }
+function startCheckout(items, from){ state.co = {items, from, voucher:null, pm:'spay'}; const s = shipFor(items); log('checkout_view', {from, ship:s.ship, ratio:+(s.ship/s.merch).toFixed(2), gom:s.parts.some(p=>p.gom)}); go('checkout'); }
 function placeOrder(){
   const co = state.co; const s = shipFor(co.items, co.voucher);
   const byHub = {}; s.L.forEach(l => { const h = SHOPS[l.p.shop].hub; (byHub[h] = byHub[h] || []).push(l); });
@@ -1422,20 +1448,20 @@ function placeOrder(){
     const h = part.hub; let tr = openTrip(h);
     if(!tr){ if(state.trips[h]) state.oldTrips.push(state.trips[h]); tr = state.trips[h] = {id:'T'+(++state.seq), hub:h, until:addH(state.now, WIN_H), paid:0}; }
     const v = Math.min(vLeft, part.pay); vLeft -= v; const pay = part.pay - v;
-    if(part.back){ let r = part.back; state.spay += r; for(const o of tripOrders(tr)){ const x = Math.min(o.ship, r); o.ship -= x; r -= x; } toast(t('toastRefund',{v:vnd(part.back)})); log('trip_refund', {v:part.back}); }
+    if(part.back){ let r = part.back, toW = 0; for(const o of tripOrders(tr)){ const x = Math.min(o.ship, r); o.ship -= x; r -= x; if(o.pm!=='cod') toW += x; } state.spay += toW; part.toW = toW; if(toW) toast(t('toastRefund',{v:vnd(toW)})); log('trip_refund', {v:part.back, wallet:toW}); }
     const byShop = {}; byHub[h].forEach(l => (byShop[l.p.shop] = byShop[l.p.shop] || []).push(l));
     Object.keys(byShop).forEach((sid, k) => { const items = byShop[sid].map(l=>({pid:l.pid, qty:l.qty})); const merch = byShop[sid].reduce((a,l)=>a+l.sub,0);
-      state.orders.push({id:'O'+(++state.seq), trip:tr.id, hub:h, items, merch, std: merch>=FREE?0:FEE, ship: k===0 ? pay : 0, at:new Date(state.now), cx:false}); });
+      state.orders.push({id:'O'+(++state.seq), trip:tr.id, hub:h, items, merch, std: merch>=FREE?0:FEE, ship: k===0 ? pay : 0, at:new Date(state.now), cx:false, pm:co.pm||'spay'}); });
     tr.paid = part.gom ? part.fee - v : tr.paid + pay;
   }
-  state.spay -= (s.merch + s.net);
+  if((co.pm||'spay')==='spay') state.spay -= (s.merch + s.net);
   state.lastSave = Math.max(0, s.std - s.net + s.refund); state.saved += state.lastSave;
   if(co.from==='cart'){ state.m.fromGroup += s.parts.some(p=>p.gom) ? 1 : 0; state.cart = state.cart.filter(c => !co.items.some(i=>i.pid===c.pid)); }
   { const g = s.parts.find(p=>p.gom); const at = new Date(state.now); const pid = co.items[0].pid;
     const trip = g ? state.trips[g.hub].id : state.orders[state.orders.length-1].trip;
-    if(g && g.prior>0) state.notifs.unshift({k:'join', at, pid, trip, hub:g.hub, v:g.back, read:false});
+    if(g && g.prior>0){ const tr = state.trips[g.hub]; const codFee = tripOrders(tr).filter(o=>o.pm==='cod' && o.at < at).reduce((a,o)=>a+o.ship,0); state.notifs.unshift({k:'join', at, pid, trip, hub:g.hub, v:g.toW||0, cod:g.back>0 && !g.toW, codFee, read:false}); }
     else if(g) state.notifs.unshift({k:'gom', at, pid, trip, hub:g.hub, n:g.n, v:Math.max(0, s.std - s.net), read:false});
-    else state.notifs.unshift({k:'plain', at, pid, fee:s.net, vch:!!co.voucher, read:false}); }
+    else state.notifs.unshift({k:'plain', at, pid, fee:s.net, tot:s.total, vch:!!co.voucher, cod:co.pm==='cod', read:false}); }
   state.flags.placed1 = state.flags.placed1 || co.from==='cart';
   log('order_placed', {merch:s.merch, ship:s.net, refund:s.refund, gom:s.parts.some(p=>p.gom), voucher:co.voucher||'none'});
   state.co = null; state.stack = [{v:'home'}, {v:'success'}]; closeSheet(true); render();
