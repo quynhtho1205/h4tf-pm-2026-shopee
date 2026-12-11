@@ -558,6 +558,21 @@ body.paused #finger{animation-play-state:paused}
 .mtable td{padding:4px 0;border-bottom:1px solid #EEF0F3;color:var(--ink-2)}
 .mtable td:last-child{text-align:right;font-weight:650;color:var(--navy);font-variant-numeric:tabular-nums}
 
+.tabbar button{position:relative}
+.nf-badge{position:absolute;top:3px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--orange);color:#fff;font-size:10px;font-style:normal;font-weight:700;line-height:16px;text-align:center}
+.nf-badge.in{position:static;display:inline-block;margin-left:8px;vertical-align:2px}
+.nf-hdr{justify-content:center;position:relative}.nf-hdr .ttl{flex:1;text-align:center;font-size:17px;font-weight:600}.nf-hdr .ib{position:absolute;right:8px;bottom:6px;color:var(--orange)}
+.nf-body{background:#F5F5F5}
+.nf-sec{background:#fff;padding:12px 12px 6px;margin-bottom:8px}
+.nf-sh{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;margin-bottom:10px}.nf-sh small{font-size:12px;font-weight:400;color:#888}
+.nf-card{display:grid;grid-template-columns:1fr 64px;gap:10px;width:100%;text-align:left;border:1px solid #E8E8E8;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.nf-card.unread{background:#FFF6F3;border-color:#F8CFC4}
+.nf-card b{display:block;font-size:13.5px;margin-bottom:4px}.nf-card p{font-size:12px;color:var(--ink-2);line-height:1.4}.nf-card small{display:block;margin-top:6px;font-size:11px;color:#999}
+.nf-card .thumb{width:64px;height:64px;border-radius:6px;overflow:hidden;border:1px solid #EEE}
+.nf-card.gom b,.nf-card.join b{color:var(--orange-600)}
+.nf-row{display:grid;grid-template-columns:40px 1fr;gap:10px;width:100%;text-align:left;padding:10px 0;border-top:1px solid #F0F0F0}
+.nf-ic{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;color:#fff}.nf-ic svg{width:22px;height:22px}
+.nf-row b{display:block;font-size:13px}.nf-row p{font-size:12px;color:#888;margin-top:2px}.nf-row small{font-size:11px;color:#999}
 /* ---------- v3: Shopee-native home ---------- */
 .home-top .sbox .cam{margin-left:auto;width:20px;height:20px;color:#999}
 .home-body{background:#F5F5F5}
@@ -753,6 +768,13 @@ const T = {
   popV:'Shipping voucher for this order', popVSub:'Shipping drops to {fee} (no more than 15% of your order)',
   popB:'Ship with items already in your cart', popBSub:'{n} items from {hub}. Together: {v}',
   popGo:'Continue to checkout', popLeave:'Leave', popNote:'Shown once every 24 hours. No timer, no extra items suggested.',
+  nfT:'Notifications', nfOrd:'Order updates', nfMore:'See more', nfLatest:'Latest updates', nfReadAll:'Read all',
+  nfGomH:'Grouped order placed 🎉', nfGomP:'{n} items from {hub} ship together in one trip. You saved {v} on shipping.',
+  nfJoinH:'New order joined your trip', nfJoinP:'Your new order is grouped with your earlier order from {hub}. {v} shipping from the earlier order was refunded to ShopeePay.', nfJoinP0:'Your new order is grouped with your earlier order from {hub} and ships in the same trip.',
+  nfCloseH:'Trip closed, picking up now', nfCloseP:'{n} orders from {hub} ship together. Expected delivery {d}.',
+  nfPlainH:'Order placed', nfPlainV:'Shipping voucher applied, shipping is now {fee}.', nfPlainP:'Waiting for the shop to confirm. Shipping {fee}.',
+  nfDoneH:'Order completed', nfDoneP:'Order {id} is complete. Rate it before 07-01-2027 to earn Xu.',
+  nfL1:'Your favourite shop is live now, come watch!', nfL1s:'Live deals up to 50% off', nfL2:'12.12 Birthday Sale starts tomorrow', nfL2s:'Save vouchers now',
   okH:'Order placed', okP:'Shopee will update you as your order moves.', okHome:'Home', okOrders:'My orders',
   ordT:'My purchases', toShip:'To ship', tripH:'One pickup trip · {hub}', tripP:'{n} orders · trip value {v}', tripFree:'Free shipping', tripFee:'Shipping {fee}',
   tripUntil:'Open until {t} · same-hub orders join', ordShip:'Shipping', noOrders:'No orders yet.',
@@ -825,6 +847,13 @@ const T = {
   popV:'Voucher ship cho đơn này', popVSub:'Phí ship còn {fee} (không quá 15% giá trị đơn)',
   popB:'Giao chung với món đã có trong giỏ', popBSub:'{n} món từ {hub}. Gộp lại: {v}',
   popGo:'Tiếp tục thanh toán', popLeave:'Rời trang', popNote:'Hiện tối đa 1 lần mỗi 24 giờ. Không đếm ngược, không gợi ý mua thêm.',
+  nfT:'Thông báo', nfOrd:'Cập nhật đơn hàng', nfMore:'Xem thêm', nfLatest:'Cập nhật mới nhất', nfReadAll:'Đọc tất cả',
+  nfGomH:'Gom đơn thành công 🎉', nfGomP:'Đơn {n} món từ {hub} được giao chung một chuyến. Bạn đã tiết kiệm {v} phí ship.',
+  nfJoinH:'Đơn mới đã vào chung chuyến', nfJoinP:'Đơn mới được gom với đơn trước của bạn từ {hub}. Đã hoàn {v} phí ship của đơn trước vào ShopeePay.', nfJoinP0:'Đơn mới được gom với đơn trước của bạn từ {hub} và giao chung một chuyến.',
+  nfCloseH:'Chuyến gom đã đóng, đang lấy hàng', nfCloseP:'{n} đơn từ {hub} sẽ được giao chung, dự kiến nhận ngày {d}.',
+  nfPlainH:'Đặt hàng thành công', nfPlainV:'Đã áp voucher ship, phí ship còn {fee}.', nfPlainP:'Đơn hàng đang chờ shop xác nhận. Phí ship {fee}.',
+  nfDoneH:'Đơn hàng đã hoàn tất', nfDoneP:'Đơn hàng {id} đã hoàn thành. Đánh giá sản phẩm trước 07-01-2027 để nhận Xu.',
+  nfL1:'Shop bạn theo dõi đang live, xem ngay nào!', nfL1s:'Deal live giảm đến 50%', nfL2:'Sale sinh nhật 12.12 bắt đầu ngày mai', nfL2s:'Lưu voucher ngay',
   okH:'Đặt hàng thành công', okP:'Shopee sẽ cập nhật khi đơn hàng được giao.', okHome:'Trang chủ', okOrders:'Đơn mua',
   ordT:'Đơn mua', toShip:'Chờ lấy hàng', tripH:'Một chuyến lấy hàng · {hub}', tripP:'{n} đơn · giá trị chuyến {v}', tripFree:'Miễn phí ship', tripFee:'Phí ship {fee}',
   tripUntil:'Mở đến {t} · đơn cùng kho sẽ vào chung', ordShip:'Phí ship', noOrders:'Chưa có đơn nào.',
@@ -972,7 +1001,7 @@ function vHome(){
     <div class="hsec"><span>${t('forYou').toUpperCase()}</span></div>
     <div class="hgrid">${tiles}</div>
    </div>
-   <nav class="tabbar"><button class="on">${ic('homeI')}${t('home')}</button><button data-act="outScope">${ic('mallI')}${t('mall')}</button><button data-act="outScope">${ic('live')}${t('live')}</button><button data-act="outScope">${ic('bell')}${t('notif')}</button><button data-act="toOrders">${ic('user')}${t('me')}</button></nav>
+   ${tabbar('home')}
   </div>`;
 }
 function vProgram(){
@@ -1023,7 +1052,7 @@ const DEFAULT_LANG = document.documentElement.lang==='vi' ? 'vi' : 'en';
 function freshState(lang=DEFAULT_LANG, annotate=false){
   return {lang, annotate, now:START(), stack:[{v:'home'}],
     cart:[{pid:'p2', qty:1, on:false, ago:'ago2'}, {pid:'p3', qty:1, on:false, ago:'ago5'}, {pid:'p4', qty:1, on:false, ago:'ago5'}],
-    co:null, orders:[], trips:{}, oldTrips:[], events:[], slide:0, saved:0, lastSave:0, csat:{}, spay:300000, sheet:null, popAt:null, seq:0,
+    co:null, orders:[], notifs:[], trips:{}, oldTrips:[], events:[], slide:0, saved:0, lastSave:0, csat:{}, spay:300000, sheet:null, popAt:null, seq:0,
     flags:{prog:false, trip:false, added:false, cart:false, bingo:false, placed1:false, buyAlone:false, popped:false}, m:{prog:0, cs:0, view:0, tick:0, free:0, fromGroup:0, popShow:0, popOk:0}};
 }
 state = freshState();
@@ -1191,6 +1220,44 @@ function vCheckout(){
   </div>`;
 }
 
+function tabbar(on){
+  const unread = state.notifs.filter(n=>!n.read).length;
+  return `<nav class="tabbar"><button class="${on==='home'?'on':''}" data-act="goHome">${ic('homeI')}${t('home')}</button><button data-act="outScope">${ic('mallI')}${t('mall')}</button><button data-act="outScope">${ic('live')}${t('live')}</button><button class="${on==='notif'?'on':''} nf-tab" data-act="toNotif">${ic('bell')}${t('notif')}${unread?`<em class="nf-badge">${unread}</em>`:''}</button><button data-act="toOrders">${ic('user')}${t('me')}</button></nav>`;
+}
+function allTrips(){ return [...Object.values(state.trips), ...state.oldTrips]; }
+function notifList(){
+  const L = state.notifs.map(n => ({...n}));
+  allTrips().forEach(tr => { if(state.now < tr.until) return; const os = state.orders.filter(o=>o.trip===tr.id && !o.cx);
+    if(os.length && state.notifs.some(n=>n.trip===tr.id && n.k!=='plain')){ const d = new Date(tr.until); d.setDate(d.getDate()+2);
+      L.push({k:'close', at:new Date(tr.until), pid:os[0].items[0].pid, trip:tr.id, hub:tr.hub, n:os.length, d, read:true}); } });
+  return L.sort((x,y)=>y.at-x.at);
+}
+function nfCard(n){
+  let h, p;
+  if(n.k==='gom'){ h = t('nfGomH'); p = t('nfGomP',{n:n.n, hub:hubName(n.hub), v:vnd(n.v)}); }
+  else if(n.k==='join'){ h = t('nfJoinH'); p = n.v ? t('nfJoinP',{hub:hubName(n.hub), v:vnd(n.v)}) : t('nfJoinP0',{hub:hubName(n.hub)}); }
+  else if(n.k==='close'){ h = t('nfCloseH'); p = t('nfCloseP',{n:n.n, hub:hubName(n.hub), d:`${pad(n.d.getDate())}/${pad(n.d.getMonth()+1)}`}); }
+  else if(n.k==='plain'){ h = t('nfPlainH'); p = n.vch ? t('nfPlainV',{fee:vnd(n.fee)}) : t('nfPlainP',{fee:vnd(n.fee)}); }
+  else { h = t('nfDoneH'); p = t('nfDoneP',{id:n.id}); }
+  const act = n.trip ? `data-act="openTrip" data-id="${n.trip}"` : (n.k==='plain' ? 'data-act="toOrders"' : 'data-act="outScope"');
+  const tm = n.k==='done' ? n.tm : `${ftm(n.at)} ${pad(n.at.getDate())}-${pad(n.at.getMonth()+1)}-${n.at.getFullYear()}`;
+  return `<button class="nf-card ${n.read?'':'unread'} ${n.k}" ${act}><div class="nf-tx"><b>${h}</b><p>${p}</p><small>${tm}</small></div><div class="thumb">${art(n.pid)}</div></button>`;
+}
+function vNotif(){
+  const unread = state.notifs.filter(n=>!n.read).length;
+  const base = [{k:'done', id:'261204177911VC', pid:'p4', tm:'19:45 08-12-2026', read:true}, {k:'done', id:'26120416AW211E', pid:'p3', tm:'14:44 08-12-2026', read:true}];
+  const cards = [...notifList(), ...base].slice(0, 4).map(nfCard).join('');
+  const html = `<div class="view"><div class="hdr nf-hdr"><div class="ttl">${t('nfT')}</div><button class="ib" data-act="openCart" aria-label="Cart">${ic('cart')}</button></div>
+   <div class="body nf-body">
+    <div class="nf-sec"><div class="nf-sh"><span>${t('nfOrd')}${unread?`<em class="nf-badge in">${unread}</em>`:''}</span><small>${t('nfMore')} ›</small></div>${cards}</div>
+    <div class="nf-sec"><div class="nf-sh"><span>${t('nfLatest')}</span><small>${t('nfReadAll')}</small></div>
+     <button class="nf-row" data-act="outScope"><span class="nf-ic" style="background:#EE4D2D">${ic('live')}</span><div><b>${t('nfL1')}</b><p>${t('nfL1s')}</p><small>13:56</small></div></button>
+     <button class="nf-row" data-act="outScope"><span class="nf-ic" style="background:#0D2146">${ic('ticket')}</span><div><b>${t('nfL2')}</b><p>${t('nfL2s')}</p><small>12:34</small></div></button>
+    </div></div>
+   ${tabbar('notif')}</div>`;
+  state.notifs.forEach(n=>n.read=true);
+  return html;
+}
 function vSuccess(){
   return `<div class="view"><div class="ok-hero"><div class="ck">${ic('check')}</div><h2>${t('okH')}</h2><p>${t('okP')}</p>${state.lastSave>0?`<p class="ok-save">${t('okSave',{v:vnd(state.lastSave)})}</p>`:''}
     <div class="btns"><button data-act="goHome">${t('okHome')}</button><button class="fill" data-act="toOrders">${t('okOrders')}</button></div></div>
@@ -1299,6 +1366,7 @@ const A = {
   openTrip: d => { state.flags.trip = true; log('trip_detail_view', {trip:d.id}); go('trip', {id:d.id}); },
   csat: d => { state.csat[d.id] = +d.v; if(+d.v) state.m.cs++; log('gom_csat', {helpful:!!+d.v}); render(); },
   toOrders: () => go('orders'),
+  toNotif: () => { log('notif_view', {unread:state.notifs.filter(n=>!n.read).length}); if(top_().v==='notif') return; resetTo('home'); go('notif'); },
   lang: d => { state.lang = d.l; render(); renderSheet(); },
   annot: () => { state.annotate = !state.annotate; render(); },
   morning: () => { const d = new Date(state.now); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); if(d > state.now) state.now = d; state.cart.forEach(c=>c.on=false); log('time_jump', {to:'09:00'}); resetTo('home'); toast(t('ffMorning')); },
@@ -1322,6 +1390,11 @@ function placeOrder(){
   state.spay -= (s.merch + s.net);
   state.lastSave = Math.max(0, s.std - s.net + s.refund); state.saved += state.lastSave;
   if(co.from==='cart'){ state.m.fromGroup += s.parts.some(p=>p.gom) ? 1 : 0; state.cart = state.cart.filter(c => !co.items.some(i=>i.pid===c.pid)); }
+  { const g = s.parts.find(p=>p.gom); const at = new Date(state.now); const pid = co.items[0].pid;
+    const trip = g ? state.trips[g.hub].id : state.orders[state.orders.length-1].trip;
+    if(g && g.prior>0) state.notifs.unshift({k:'join', at, pid, trip, hub:g.hub, v:g.back, read:false});
+    else if(g) state.notifs.unshift({k:'gom', at, pid, trip, hub:g.hub, n:g.n, v:Math.max(0, s.std - s.net), read:false});
+    else state.notifs.unshift({k:'plain', at, pid, fee:s.net, vch:!!co.voucher, read:false}); }
   state.flags.placed1 = state.flags.placed1 || co.from==='cart';
   log('order_placed', {merch:s.merch, ship:s.net, refund:s.refund, gom:s.parts.some(p=>p.gom), voucher:co.voucher||'none'});
   state.co = null; state.stack = [{v:'home'}, {v:'success'}]; closeSheet(true); render();
@@ -1388,6 +1461,7 @@ function render(){
   else if(v.v==='orders') html = vOrders();
   else if(v.v==='program') html = vProgram();
   else if(v.v==='trip') html = vTrip(v.id);
+  else if(v.v==='notif') html = vNotif();
   document.getElementById('app').innerHTML = html;
   document.getElementById('screen').classList.toggle('annot', state.annotate);
   statusBar(light || v.v==='home');
