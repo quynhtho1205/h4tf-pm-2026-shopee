@@ -786,7 +786,7 @@ const T = {
   guideTitle:'Try Shipping Together', guideSub:'Order Conversion · Cart → Checkout · H1 2027',
   guideLead:'Linh, a 20-year-old student in Thu Duc, needs a ₫59,000 shampoo but shipping is ₫23,000, 39% of the order. Her cart already holds a face wash from a shop in the same hub, so Shopee suggests grouping them to cut the shipping fee.',
   lang:'Language', annot:'Show what is new', reset:'Reset', stepsH:'Step by step', tryH:'Try the edge cases',
-  n1:'<b>View product 1 (shampoo).</b> The product page shows "Ships from Thu Duc hub" and the expected shipping fee.', n2:'<b>Add to cart.</b> A panel shows the same-hub items already in the cart.', n3:'<b>Open the cart.</b> Same-hub items sit in one Shipping Together group with a progress bar.', n4:'<b>Tick product 2 (face wash).</b> The total reaches ₫204,000: free shipping.', n5:'<b>Check out.</b> Both items ship in one trip, shipping ₫0 instead of ₫46,000.', n6:'<b>Open Notifications.</b> See "Grouped order placed" and the amount saved.',
+  n1:'<b>View product 1 (shampoo).</b> The product page shows "Ships from Thu Duc hub" and the expected shipping fee.', n2:'<b>Add to cart.</b> A panel shows the same-hub items already in the cart.', n3:'<b>Open the cart.</b> Same-hub items sit in one Shipping Together group with a progress bar.', n4:'<b>Tick product 2 (face wash).</b> The total reaches ₫204,000: free shipping.', n5:'<b>Check out.</b> Both items ship in one trip, shipping ₫0 instead of ₫46,000.', n6:'<b>Open Notifications.</b> See "Shipping Together confirmed" and the amount saved.',
   s1:'<b>Open the app</b> and tap the shampoo.', s2:'<b>Add to cart.</b> A panel shows which items already in her cart ship from the same hub.',
   s3:'<b>Open the cart.</b> Same-hub items sit in one Shipping Together group with a progress bar.',
   s4:'<b>Tick the face wash.</b> The bar reaches ₫200,000: free shipping.', s5:'<b>Check out.</b> One trip, shipping ₫0 instead of ₫46,000.',
@@ -806,8 +806,8 @@ const T = {
   addedGomH:'Ship together with items already in your cart', addedGomNone:'No other cart items ship from {hub} yet.',
   inCart:'In cart', justAdded:'New', seeGroup:'See the group in cart', keepShopping:'Keep shopping',
   cartT:'Shopping cart', edit:'Edit', gomTag:'Shipping Together', gomHub:'{hub} · one pickup trip', how:'How it works',
-  gomPick:'Picked from this hub', gomNeed:'Add <b>{v}</b> more from this group for free shipping.', gomNeedTier:'Add <b>{v}</b> more to get <b>{p}% off</b> shipping.',
-  gomOne:'Tick 2 or more items in this group to ship them in one trip.',
+  gomPick:'Picked from this hub', gomAll:'If you tick all {n} items', gomNeed:'Add <b>{v}</b> more from this group for free shipping.', gomNeedTier:'Add <b>{v}</b> more to get <b>{p}% off</b> shipping.',
+  gomOne:'Tick 2 or more items in this group to ship them in one trip and get 35% off shipping right away.',
   bingo:'Free shipping for these items', gomWin:'Pickup together if you order before <b>{t}</b> (24h)', gomWinOpen:'Your trip is open until <b>{t}</b>: orders from this hub join it',
   otherHub:'Ships from {hub} · cannot join the Thu Duc trip', ago2:'added 2 days ago', ago5:'added 5 days ago', agoNow:'just added',
   selAll:'All', total:'Total', shipEst:'Shipping', checkout:'Check out', selected:'({n})',
@@ -823,7 +823,7 @@ const T = {
   popB:'Ship with items already in your cart', popBSub:'{n} items from {hub}. Together: {v}',
   popGo:'Continue to checkout', popLeave:'Leave', popNote:'Shown once every 24 hours. No timer, no extra items suggested.',
   nfT:'Notifications', nfOrd:'Order updates', nfMore:'See more', nfLatest:'Latest updates', nfReadAll:'Read all',
-  nfGomH:'Grouped order placed 🎉', nfGomP:'{n} items from {hub} ship together in one trip. You saved {v} on shipping.',
+  nfGomH:'Shipping Together confirmed 🎉', nfGomP:'{n} items from {hub} ship together in one trip. You saved {v} on shipping.',
   nfJoinH:'New order joined your trip', nfJoinP:'Your new order is grouped with your earlier order from {hub}. {v} shipping from the earlier order was refunded to ShopeePay.', nfJoinP0:'Your new order is grouped with your earlier order from {hub} and ships in the same trip.',
   nfCloseH:'Trip closed, picking up now', nfCloseP:'{n} orders from {hub} ship together. Expected delivery {d}.',
   nfPlainH:'Order placed', nfPlainV:'Shipping voucher applied, shipping is now {fee}.', nfPlainP:'Waiting for the shop to confirm. Shipping {fee}.',
@@ -859,7 +859,7 @@ const T = {
   end1:'<b>Case 1: ₫204,000 trip</b>Two items she already wanted, one trip, ₫0 shipping. Saved ₫46,000.',
   end2:'<b>Case 2: ₫59,000 order</b>Popup voucher: shipping ₫9,000 instead of ₫23,000. She checks out instead of leaving.',
   d1:'20:30, Linh opens Shopee and taps the shampoo she needs.', d2:'Shipping is ₫23,000. The page says which hub it ships from and that same-hub items can ship free together.',
-  d3:'After adding, a panel shows her same-hub cart items and how close the trip is to ₫200,000.', dS:'Scrolling down, the page suggests products in the same category from the same hub. Any of them ships in the same trip.', dN:'Notifications: "Grouped order placed" confirms the trip and how much she saved.',
+  d3:'After adding, a panel shows her same-hub cart items and how close the trip is to ₫200,000.', dS:'Scrolling down, the page suggests products in the same category from the same hub. Any of them ships in the same trip.', dN:'Notifications: "Shipping Together confirmed" confirms the trip and how much she saved.',
   d4:'In the cart, same-hub items form one Shipping Together group with a progress bar to ₫200,000.',
   d5:'She ticks the face wash she saved two days ago.', d6:'₫204,000: the bar reaches the free tier.',
   d7:'Checkout: one trip, shipping ₫0 instead of ₫23,000 × 2.', d8:'My purchases: both orders sit in one pickup trip.',
@@ -871,7 +871,7 @@ const T = {
   guideTitle:'Trải nghiệm Shipping Together', guideSub:'Order Conversion · Giỏ hàng → Thanh toán · H1 2027',
   guideLead:'Linh, sinh viên 20 tuổi ở Thủ Đức, cần mua dầu gội giá ₫59.000 nhưng phí ship tới ₫23.000, tức là 39% giá trị đơn. Trong giỏ hàng Linh đã có sẵn chai sữa rửa mặt của một shop cùng kho, nên Shopee gợi ý Linh gom chung để được giảm phí ship.',
   lang:'Ngôn ngữ', annot:'Đánh dấu phần mới', reset:'Làm lại', stepsH:'Tự bấm từng bước', tryH:'Thử thêm các tình huống khác',
-  n1:'<b>Xem sản phẩm 1 (dầu gội).</b> Trang sản phẩm ghi "Gửi từ Kho Thủ Đức" và phí ship dự kiến.', n2:'<b>Thêm vào giỏ.</b> Bảng nhỏ hiện các món cùng kho đã có sẵn trong giỏ.', n3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Shipping Together, có thanh tiến độ.', n4:'<b>Tick chọn sản phẩm 2 (sữa rửa mặt).</b> Tổng đạt ₫204.000, được freeship.', n5:'<b>Thanh toán.</b> Hai món đi một chuyến, phí ship ₫0 thay vì ₫46.000.', n6:'<b>Mở Thông báo.</b> Thấy "Gom đơn thành công" và số tiền tiết kiệm.',
+  n1:'<b>Xem sản phẩm 1 (dầu gội).</b> Trang sản phẩm ghi "Gửi từ Kho Thủ Đức" và phí ship dự kiến.', n2:'<b>Thêm vào giỏ.</b> Bảng nhỏ hiện các món cùng kho đã có sẵn trong giỏ.', n3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Shipping Together, có thanh tiến độ.', n4:'<b>Tick chọn sản phẩm 2 (sữa rửa mặt).</b> Tổng đạt ₫204.000, được freeship.', n5:'<b>Thanh toán.</b> Hai món đi một chuyến, phí ship ₫0 thay vì ₫46.000.', n6:'<b>Mở Thông báo.</b> Thấy "Shipping Together thành công" và số tiền tiết kiệm.',
   s1:'<b>Mở app</b> và bấm vào dầu gội.', s2:'<b>Thêm vào giỏ.</b> Bảng nhỏ hiện các món đã có trong giỏ cùng kho.',
   s3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Shipping Together, có thanh tiến độ.',
   s4:'<b>Tick sữa rửa mặt.</b> Thanh chạm ₫200.000: miễn phí ship.', s5:'<b>Thanh toán.</b> Một chuyến, phí ship ₫0 thay vì ₫46.000.',
@@ -890,8 +890,8 @@ const T = {
   addedGomH:'Giao chung với các món đã có trong giỏ', addedGomNone:'Chưa có món nào khác trong giỏ gửi từ {hub}.',
   inCart:'Trong giỏ', justAdded:'Mới', seeGroup:'Xem nhóm trong giỏ', keepShopping:'Tiếp tục mua sắm',
   cartT:'Giỏ hàng', edit:'Sửa', gomTag:'Shipping Together', gomHub:'{hub} · một chuyến lấy hàng', how:'Cách hoạt động',
-  gomPick:'Đã chọn trong kho này', gomNeed:'Thêm <b>{v}</b> từ nhóm này để được miễn phí ship.', gomNeedTier:'Thêm <b>{v}</b> để được <b>giảm {p}%</b> phí ship.',
-  gomOne:'Chọn từ 2 món trở lên trong nhóm để giao chung một chuyến.',
+  gomPick:'Đã chọn trong kho này', gomAll:'Nếu chọn cả {n} món', gomNeed:'Thêm <b>{v}</b> từ nhóm này để được miễn phí ship.', gomNeedTier:'Thêm <b>{v}</b> để được <b>giảm {p}%</b> phí ship.',
+  gomOne:'Chọn từ 2 món trở lên trong nhóm để giao chung một chuyến, giảm ngay 35% phí ship.',
   bingo:'Miễn phí ship cho các món này', gomWin:'Lấy hàng chung nếu đặt trước <b>{t}</b> (24h)', gomWinOpen:'Chuyến của bạn mở đến <b>{t}</b>: đơn cùng kho sẽ vào chung',
   otherHub:'Gửi từ {hub} · không vào chung chuyến Thủ Đức', ago2:'thêm 2 ngày trước', ago5:'thêm 5 ngày trước', agoNow:'vừa thêm',
   selAll:'Tất cả', total:'Tổng', shipEst:'Phí ship', checkout:'Mua hàng', selected:'({n})',
@@ -907,7 +907,7 @@ const T = {
   popB:'Giao chung với món đã có trong giỏ', popBSub:'{n} món từ {hub}. Gộp lại: {v}',
   popGo:'Tiếp tục thanh toán', popLeave:'Rời trang', popNote:'Hiện tối đa 1 lần mỗi 24 giờ. Không đếm ngược, không gợi ý mua thêm.',
   nfT:'Thông báo', nfOrd:'Cập nhật đơn hàng', nfMore:'Xem thêm', nfLatest:'Cập nhật mới nhất', nfReadAll:'Đọc tất cả',
-  nfGomH:'Gom đơn thành công 🎉', nfGomP:'Đơn {n} món từ {hub} được giao chung một chuyến. Bạn đã tiết kiệm {v} phí ship.',
+  nfGomH:'Shipping Together thành công 🎉', nfGomP:'Đơn {n} món từ {hub} được giao chung một chuyến. Bạn đã tiết kiệm {v} phí ship.',
   nfJoinH:'Đơn mới đã vào chung chuyến', nfJoinP:'Đơn mới được gom với đơn trước của bạn từ {hub}. Đã hoàn {v} phí ship của đơn trước vào ShopeePay.', nfJoinP0:'Đơn mới được gom với đơn trước của bạn từ {hub} và giao chung một chuyến.',
   nfCloseH:'Chuyến gom đã đóng, đang lấy hàng', nfCloseP:'{n} đơn từ {hub} sẽ được giao chung, dự kiến nhận ngày {d}.',
   nfPlainH:'Đặt hàng thành công', nfPlainV:'Đã áp voucher ship, phí ship còn {fee}.', nfPlainP:'Đơn hàng đang chờ shop xác nhận. Phí ship {fee}.',
@@ -942,7 +942,7 @@ const T = {
   end1:'<b>Trường hợp 1: chuyến ₫204.000</b>Hai món Linh vốn đã muốn mua, một chuyến, phí ship ₫0. Tiết kiệm ₫46.000.',
   end2:'<b>Trường hợp 2: đơn ₫59.000</b>Voucher từ popup: phí ship ₫9.000 thay vì ₫23.000. Linh đặt hàng thay vì bỏ đi.',
   d1:'20:30, Linh mở Shopee và bấm vào dầu gội đang cần.', d2:'Phí ship ₫23.000. Trang sản phẩm cho biết hàng gửi từ kho nào và món cùng kho có thể giao chung miễn phí.',
-  d3:'Sau khi thêm, bảng nhỏ hiện các món cùng kho đã có trong giỏ và chuyến còn cách ₫200.000 bao nhiêu.', dS:'Lướt xuống, trang gợi ý thêm sản phẩm cùng ngành hàng, cùng kho. Thêm món nào cũng đi chung chuyến.', dN:'Thông báo: "Gom đơn thành công" xác nhận chuyến gom và số tiền Linh tiết kiệm.',
+  d3:'Sau khi thêm, bảng nhỏ hiện các món cùng kho đã có trong giỏ và chuyến còn cách ₫200.000 bao nhiêu.', dS:'Lướt xuống, trang gợi ý thêm sản phẩm cùng ngành hàng, cùng kho. Thêm món nào cũng đi chung chuyến.', dN:'Thông báo: "Shipping Together thành công" xác nhận chuyến gom và số tiền Linh tiết kiệm.',
   d4:'Trong giỏ, các món cùng kho thành một nhóm Shipping Together, có thanh tiến độ tới ₫200.000.',
   d5:'Linh tick chai sữa rửa mặt đã lưu từ 2 ngày trước.', d6:'₫204.000: thanh chạm mốc miễn phí.',
   d7:'Thanh toán: một chuyến, phí ship ₫0 thay vì ₫23.000 × 2.', d8:'Đơn mua: hai đơn nằm chung một chuyến lấy hàng.',
@@ -1015,7 +1015,7 @@ Object.assign(T.en, {
  tdT:'Trip details', tdStat:'Waiting for one pickup', tdStatP:'The shipper collects all orders before {t}', tdOrd:'Order placed · {shop}', tdPick:'Shipper picks up {n} orders in one trip', tdPickT:'Before {t} · {hub}', tdShip:'In transit', tdDel:'Delivered to you',
  tdSaveH:'Shipping on this trip', tdVal:'Trip value', tdStd:'Standard shipping ({n} orders)', tdPaid:'You paid', tdSaved:'You saved',
  csQ:'Did Shipping Together make this order easier?', csYes:'Yes, helpful', csNo:'Not really', csThanks:'Thanks. Your answer helps us decide what to keep.',
- s0:'<b>Tap the Shipping Together banner</b> on Home to see your cart grouped by hub.', s9:'<b>Open Notifications</b> to see the grouped order confirmed.', s8:'<b>Open the trip details</b> after ordering: one pickup, savings, one-tap feedback.',
+ s0:'<b>Tap the Shipping Together banner</b> on Home to see your cart grouped by hub.', s9:'<b>Open Notifications</b> to see Shipping Together confirmed.', s8:'<b>Open the trip details</b> after ordering: one pickup, savings, one-tap feedback.',
  d0:'Home: a new Shipping Together banner and shortcut lead to the program.', dP:'The program page groups what is already in her cart by hub.',
  d9:'After ordering: one pickup trip for both orders, with a clear timeline.', d10:'She sees what she saved and answers one question. That answer is the satisfaction guardrail.',
  m7:'Program page views', m8:'Helpful answers (CSAT)'
@@ -1031,7 +1031,7 @@ Object.assign(T.vi, {
  tdT:'Chi tiết chuyến gom', tdStat:'Chờ lấy hàng một chuyến', tdStatP:'Shipper lấy tất cả đơn trước {t}', tdOrd:'Đặt hàng · {shop}', tdPick:'Shipper lấy {n} đơn trong một chuyến', tdPickT:'Trước {t} · {hub}', tdShip:'Đang vận chuyển', tdDel:'Giao hàng thành công',
  tdSaveH:'Phí ship của chuyến', tdVal:'Giá trị chuyến', tdStd:'Giao thường ({n} đơn)', tdPaid:'Bạn đã trả', tdSaved:'Bạn tiết kiệm',
  csQ:'Shipping Together có giúp bạn đặt đơn này dễ hơn không?', csYes:'Có, hữu ích', csNo:'Chưa hữu ích', csThanks:'Cảm ơn bạn. Câu trả lời giúp Shopee quyết định giữ tính năng nào.',
- s0:'<b>Bấm banner Shipping Together</b> ở Trang chủ để xem giỏ của bạn chia theo kho.', s9:'<b>Mở Thông báo</b> để thấy xác nhận gom đơn thành công.', s8:'<b>Mở chi tiết chuyến</b> sau khi đặt: một chuyến lấy hàng, số tiền tiết kiệm, phản hồi 1 chạm.',
+ s0:'<b>Bấm banner Shipping Together</b> ở Trang chủ để xem giỏ của bạn chia theo kho.', s9:'<b>Mở Thông báo</b> để thấy xác nhận Shipping Together thành công.', s8:'<b>Mở chi tiết chuyến</b> sau khi đặt: một chuyến lấy hàng, số tiền tiết kiệm, phản hồi 1 chạm.',
  d0:'Trang chủ: banner và lối tắt Ship Together mới dẫn vào chương trình.', dP:'Trang chương trình chia các món đã có trong giỏ theo kho.',
  d9:'Sau khi đặt: hai đơn đi chung một chuyến lấy hàng, có dòng thời gian rõ ràng.', d10:'Linh thấy số tiền tiết kiệm và trả lời một câu hỏi. Câu trả lời đó là guardrail về mức hài lòng.',
  m7:'Lượt xem trang chương trình', m8:'Phản hồi hữu ích (CSAT)'
@@ -1389,7 +1389,7 @@ function sheetHTML(){
     const rows = same.map(c => `<div class="mini"><div class="thumb">${art(c.pid)}</div><div><div class="n">${esc(PRODUCTS[c.pid].name[state.lang])}</div><small>${c.pid===s.pid?'<span class="new">'+t('justAdded')+'</span>':t('inCart')}</small></div>${priceH(PRODUCTS[c.pid].price*c.qty)}</div>`).join('');
     return `<div class="scrim" data-act="closeSheet"></div><div class="sh" role="dialog" aria-modal="true"><div class="added">${ic('check')}${t('addedOk')}</div>
       <div class="gom" style="border-top:0;margin:0" data-new="${t('gomTag')}"><div class="gom-h"><span class="tg">${ic('trip')}${t('gomTag')}</span><span class="hb">${hubName(hub)}</span></div>
-      ${same.length>=2 ? `<p style="padding:4px 12px 0;font-size:12.5px;color:var(--ink-2)">${t('addedGomH')}</p>${rows}${gomBar(val, same.length)}` : `<p style="padding:8px 12px 12px;font-size:12.5px;color:var(--ink-2)">${t('addedGomNone',{hub:hubName(hub)})}</p>`}</div>
+      ${same.length>=2 ? `<p style="padding:4px 12px 0;font-size:12.5px;color:var(--ink-2)">${t('addedGomH')}</p>${rows}${gomBar(val, same.length, 0, t('gomAll',{n:same.length}))}` : `<p style="padding:8px 12px 12px;font-size:12.5px;color:var(--ink-2)">${t('addedGomNone',{hub:hubName(hub)})}</p>`}</div>
       <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="closeSheet">${t('keepShopping')}</button><button class="btn-full" data-act="openCart">${t('seeGroup')}</button></div></div></div>`;
   }
   if(s.name==='info'){
@@ -1642,12 +1642,16 @@ function scrollToEl(el){
 function placeCaption(el){
   const cap = document.getElementById('cap'), scr = document.getElementById('screen').getBoundingClientRect();
   const r = el.getBoundingClientRect(); const inPhone = r.left >= scr.left && r.right <= scr.right;
-  cap.classList.toggle('top', inPhone && (r.top + r.height/2) > scr.top + scr.height*0.5);
+  cap.classList.toggle('top', inPhone && (r.top + r.height/2) > scr.top + scr.height*0.5); capBottom(cap);
 }
 async function pointAt(sel){
   const el = await findEl(sel); if(scrollToEl(el)) await dwait(450); placeCaption(el);
   const r = el.getBoundingClientRect(); fingerEl.classList.add('on');
   fingerEl.style.transform = `translate(${r.left + r.width/2}px, ${r.top + r.height/2}px)`; await dwait(750); return el;
+}
+function capBottom(cap){
+  const tb = document.querySelector('#screen .tabbar'), par = cap.offsetParent;
+  cap.style.bottom = (tb && par && !cap.classList.contains('top')) ? (par.getBoundingClientRect().bottom - tb.getBoundingClientRect().top + 8)+'px' : '';
 }
 function showCaption(n, total, key){
   const cap = document.getElementById('cap');
@@ -1655,7 +1659,7 @@ function showCaption(n, total, key){
   cap.querySelector('.cap-n').textContent = n ? `${n}/${total}` : ''; cap.querySelector('.cap-n').style.display = n ? '' : 'none';
   cap.querySelector('.cap-t').textContent = t(key);
   if(document.getElementById('sheet').classList.contains('open')) cap.classList.add('top');
-  cap.classList.add('on');
+  capBottom(cap); cap.classList.add('on');
 }
 async function runDemo(script, sc){
   const total = script.filter(s=>s.c).length; let n = 0;
