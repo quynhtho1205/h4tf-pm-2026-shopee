@@ -421,6 +421,9 @@ body.playing #shield{display:block}
 #stopFloat{display:none}
 body.playing #stopFloat,body.playing #pauseFloat{display:inline-flex}
 #pauseFloat{display:none}
+.demo-ctl [data-act=demoFree],.demo-ctl [data-act=demoRestart]{display:none}
+body.playing.paused .demo-ctl [data-act=demoFree],body.playing.paused .demo-ctl [data-act=demoRestart]{display:inline-flex}
+.demo-ctl{flex-wrap:wrap}
 .demo-ctl{display:flex;gap:8px;justify-content:center}
 .demo-ctl [data-act=demoPrev],.demo-ctl [data-act=demoNext]{display:none;background:#fff;color:var(--navy);border:1px solid #C9CED6}
 body.playing .demo-ctl [data-act=demoPrev],body.playing .demo-ctl [data-act=demoNext]{display:inline-flex}
@@ -664,7 +667,7 @@ body.paused #finger{animation-play-state:paused}
         </div>
       </div>
     </div>
-    <div class="demo-ctl"><button class="btn-s ghost-d" data-act="demoPrev" title="←">‹ Bước trước</button><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Tạm dừng · Space</button><button class="btn-s ghost-d" data-act="demoNext" title="→">Bước sau ›</button></div>
+    <div class="demo-ctl"><button class="btn-s ghost-d" data-act="demoPrev" title="←">‹ Bước trước</button><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Tạm dừng · Space</button><button class="btn-s ghost-d" data-act="demoNext" title="→">Bước sau ›</button><button class="btn-s" id="freeFloat" data-act="demoFree">Tự thao tác</button><button class="btn-s ghost-d" id="restartFloat" data-act="demoRestart">Làm lại từ đầu</button></div>
   </main>
   <aside class="panel hood" id="hood" aria-label="Cost and metrics"></aside>
 </div>
@@ -767,7 +770,7 @@ const T = {
   rule2:'Exit popup: shipping ≥ 15% of order, max once per 24h. Voucher caps shipping at 15% of the order (min ₫5,000).', rule3:'Tier % and the 15% cap are A/B parameters, not fixed numbers.',
   metH:'Metrics the prototype logs (B9)', m1:'Group section views', m2:'Items ticked in group', m3:'Trips reaching ₫200,000', m4:'Orders from the group', m5:'Exit popups shown', m6:'Popup accepted',
   eventsSum:'Analytics events ({n})', eventsEmpty:'Tap around the phone to see events.',
-  demoPlay:'Play auto demo · 2 cases', demoRunning:'Auto demo running…', demoPauseB:'Pause', demoResume:'Resume', demoPausedTxt:'Demo paused',
+  demoPlay:'Play auto demo · 2 cases', demoRunning:'Auto demo running…', demoPauseB:'Pause', demoResume:'Resume', demoPausedTxt:'Demo paused', demoFreeB:'Explore freely', demoRestartB:'Restart from the beginning',
   dotJump:'Jump the demo to this step', jumpH:'Click a number to jump to that demo step:', jumpSc:'Case {n}',
   scExpH:'The demo plays two cases:', scExp1:'Linh groups the shampoo with a face wash already in her cart: ₫204,000, free shipping.', scExp2:'Linh buys the shampoo alone, taps back at checkout, and the popup brings shipping from ₫23,000 to ₫9,000.',
   sc1T:'Case 1 of 2', sc1H:'Ship with what is already in the cart', sc1P:'Linh adds shampoo. Her cart already has a face wash from the same hub. Together they reach ₫200,000 and ship free in one trip.',
@@ -839,7 +842,7 @@ const T = {
   rule2:'Popup khi thoát: phí ship ≥ 15% đơn, tối đa 1 lần/24h. Voucher giới hạn phí ship ở 15% giá trị đơn (tối thiểu ₫5.000).', rule3:'% các bậc và mức 15% là tham số để A/B, không phải số cố định.',
   metH:'Chỉ số prototype ghi lại (B9)', m1:'Lượt xem nhóm gom', m2:'Món được tick trong nhóm', m3:'Chuyến đạt ₫200.000', m4:'Đơn đặt từ nhóm', m5:'Lượt hiện popup', m6:'Popup được chấp nhận',
   eventsSum:'Sự kiện analytics ({n})', eventsEmpty:'Bấm thử trên điện thoại để thấy sự kiện.',
-  demoPlay:'Chạy demo tự động · 2 trường hợp', demoRunning:'Đang chạy demo…', demoPauseB:'Tạm dừng', demoResume:'Tiếp tục', demoPausedTxt:'Đang tạm dừng',
+  demoPlay:'Chạy demo tự động · 2 trường hợp', demoRunning:'Đang chạy demo…', demoPauseB:'Tạm dừng', demoResume:'Tiếp tục', demoPausedTxt:'Đang tạm dừng', demoFreeB:'Tự thao tác', demoRestartB:'Làm lại từ đầu',
   dotJump:'Nhảy demo tới bước này', jumpH:'Bấm số để nhảy tới bước đó trong demo:', jumpSc:'Trường hợp {n}',
   scExpH:'Demo chạy lần lượt 2 trường hợp:', scExp1:'Linh gom dầu gội với sữa rửa mặt đã có trong giỏ: ₫204.000, miễn phí ship.', scExp2:'Linh chỉ mua dầu gội, bấm quay lại ở trang thanh toán, popup đưa phí ship từ ₫23.000 xuống ₫9.000.',
   sc1T:'Trường hợp 1/2', sc1H:'Gom với món đã có trong giỏ', sc1P:'Linh thêm dầu gội. Giỏ đã có sữa rửa mặt cùng kho. Gộp lại đạt ₫200.000 và được giao chung một chuyến, miễn phí ship.',
@@ -1354,7 +1357,7 @@ function renderPanels(){
    <div class="row-ctl"><span class="seg" role="group" aria-label="${t('lang')}"><button data-act="lang" data-l="en" aria-pressed="${state.lang==='en'}">EN</button><button data-act="lang" data-l="vi" aria-pressed="${state.lang==='vi'}">VI</button></span>
     <button class="switch" data-act="annot" aria-pressed="${state.annotate}"><span class="track"></span>${t('annot')}</button></div>
    <div class="play-row">${demo.on
-     ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>`
+     ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>${demo.paused?`</div><div class="play-row" style="margin-top:8px"><button class="btn-s" data-act="demoFree">${t('demoFreeB')}</button><button class="btn-s ghost" data-act="demoRestart">${ic('reset')}${t('demoRestartB')}</button>`:''}`
      : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
    <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol></div>
    <h2>${t('stepsH')}</h2>
@@ -1439,6 +1442,7 @@ async function dwait(ms){
 function setPaused(v){
   demo.paused = v; document.body.classList.toggle('paused', v);
   const f = document.getElementById('pauseFloat'); f.textContent = t(v ? 'demoResume' : 'demoPauseB') + ' · Space'; f.setAttribute('aria-pressed', v);
+  document.getElementById('freeFloat').textContent = t('demoFreeB'); document.getElementById('restartFloat').textContent = t('demoRestartB'); renderPanels();
   renderPanels();
 }
 function capCount(sc){ return (sc===1 ? SCRIPT : SCRIPT2).filter(s=>s.c).length; }
@@ -1513,6 +1517,8 @@ A.demoPlay = async () => {
 };
 A.resetAll = () => { if(demo.on){ demo.run = (demo.run||0) + 1; endDemo(); } A.reset(); };
 A.demoJump = d => { demo.target = {s:+d.s, n:+d.n}; demo.run = (demo.run||0) + 1; demo.on = false; demo.paused = false; document.body.classList.remove('paused'); A.demoPlay(); };
+A.demoFree = () => { if(!demo.on) return; demo.run = (demo.run||0) + 1; demo.fast = false; demo.target = null; document.body.classList.remove('ff'); endDemo(); };
+A.demoRestart = () => { demo.run = (demo.run||0) + 1; demo.fast = false; demo.target = null; document.body.classList.remove('ff'); if(demo.on) endDemo(); A.reset(); A.demoPlay(); };
 A.demoPause = () => { if(demo.on) setPaused(!demo.paused); };
 function stepMove(dir){
   if(!demo.on || !demo.cur) return; let {s, n} = demo.cur; n += dir;
@@ -1526,7 +1532,7 @@ A.evToggle = () => { state.evOpen = !state.evOpen; renderPanels(); };
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if(!el) return;
-  const ctl = ['resetAll','demoPause','demoJump','demoPrev','demoNext','evToggle'];
+  const ctl = ['resetAll','demoFree','demoRestart','demoPause','demoJump','demoPrev','demoNext','evToggle'];
   if(demo.on && e.isTrusted && !ctl.includes(el.dataset.act)) return;
   if(el.disabled) return;
   const fn = A[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset); }
