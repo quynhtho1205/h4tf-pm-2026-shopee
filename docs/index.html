@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shipping Together · Order Conversion prototype · H4TF PMA 2026</title>
-<meta name="description" content="Clickable prototype of Shipping Together: bundle a week's orders, receive them on one day, free shipping from 200,000 VND. Student case study, not affiliated with Shopee.">
+<meta name="description" content="Clickable prototype of Shipping Together: same-hub items already in the cart ship in one trip, with tiered shipping and a fair exit popup. Student case study, not affiliated with Shopee.">
 <style>
 :root{
   --orange:#EE4D2D; --orange-600:#D73211; --orange-50:#FFF1EE; --orange-100:#FCD0C7;
@@ -455,6 +455,105 @@ body.paused #finger{animation-play-state:paused}
   .disclaimer{padding:0 16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- v2: home ---------- */
+.home-top{flex:none;background:linear-gradient(180deg,#F53D2D,#FF6533);padding:52px 12px 12px;display:flex;gap:8px;align-items:center}
+.home-top .sbox{flex:1;height:36px;background:#fff;border-radius:2px;display:flex;align-items:center;gap:6px;padding:0 10px;color:var(--orange);font-size:13px}
+.home-top .sbox span{color:#999}
+.home-top .ib{color:#fff}
+.hbanner{margin:10px;border-radius:8px;background:linear-gradient(120deg,#FFF1EE,#FFE1D8);padding:14px;display:grid;grid-template-columns:1fr 52px;gap:10px;align-items:center}
+.hbanner b{display:block;font-size:14.5px;color:var(--orange-600)}
+.hbanner p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.hbanner .ico{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--orange)}
+.hbanner .ico svg.i{width:28px;height:28px}
+.hsec{padding:12px 12px 6px;font-size:13px;font-weight:600;color:var(--orange);background:#fff;border-bottom:1px solid var(--line-2)}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+.tile{background:#fff;text-align:left;border-radius:2px;overflow:hidden;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.tile .ti{aspect-ratio:1/1;background:#F2F0EC}
+.tile .ti img,.tile .ti svg{display:block;width:100%;height:100%;object-fit:cover}
+.tile .tn{padding:6px 8px 0;font-size:12.5px;line-height:1.3;height:40px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile .tp{padding:4px 8px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.tile .tp small{font-size:11px;color:var(--muted)}
+.hubtag{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--ink-2);background:#F5F5F5;border-radius:2px;padding:1px 5px}
+.hubtag svg.i{width:12px;height:12px}
+.tabbar{flex:none;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:20px}
+.tabbar button{flex:1;padding:8px 0 4px;font-size:10.5px;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabbar button.on{color:var(--orange)}
+
+/* ---------- v2: gom ship group ---------- */
+.gom{background:#fff;margin-bottom:8px;border-top:2px solid var(--teal)}
+.gom-h{display:flex;align-items:center;gap:8px;padding:11px 12px 4px}
+.gom-h .tg{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;background:var(--teal-50);color:var(--teal-strong);font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:2px}
+.gom-h .tg svg.i{width:14px;height:14px}
+.gom-h .hb{font-size:12.5px;color:var(--ink-2)}
+.gom-h .inf{margin-left:auto;color:#05A;font-size:12px}
+.gom-bar{padding:6px 12px 10px}
+.gom-bar .gl{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink-2)}
+.gom-bar .gl b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gtrack{position:relative;height:8px;border-radius:4px;background:#EAEAEA;margin:9px 0 4px}
+.gtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--teal);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.gtrack .mk{position:absolute;top:-3px;width:2px;height:14px;background:#fff;box-shadow:0 0 0 1px #D0D0D0;border-radius:1px}
+.gtrack .mk.hit{box-shadow:0 0 0 1px var(--teal)}
+.gticks{position:relative;height:16px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gticks span:last-child{transform:translateX(-100%)}
+.gticks span.hit{color:var(--teal-strong);font-weight:700}
+.gom-msg{margin-top:6px;font-size:12.5px;color:var(--ink)}
+.gom-msg b{color:var(--orange)}
+.bingo{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:4px;background:var(--teal-50);color:var(--teal-strong);font-size:13px;font-weight:650;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+.bingo svg.i{width:18px;height:18px;stroke-width:2.4}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+.gom-win{display:flex;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-2)}
+.gom-win svg.i{width:15px;height:15px;color:var(--teal)}
+.gom-win b{color:var(--ink);font-weight:600}
+.nogom{background:#fff;margin-bottom:8px}
+.nogom .ng-h{display:flex;align-items:center;gap:6px;padding:10px 12px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line-2)}
+.nogom .ng-h svg.i{width:15px;height:15px}
+.item .shopln{font-size:11.5px;color:var(--muted);margin-top:3px;display:flex;gap:6px;align-items:center}
+.item .ago{font-size:11px;color:var(--muted)}
+.tierlist{list-style:none;display:grid;gap:6px;margin:8px 0}
+.tierlist li{display:flex;justify-content:space-between;font-size:13px;padding:8px 10px;border-radius:4px;background:#F7F7F7}
+.tierlist li.cur{background:var(--teal-50);color:var(--teal-strong);font-weight:650}
+
+/* ---------- v2: after-add sheet ---------- */
+.added{display:flex;gap:10px;align-items:center;padding:14px;border-bottom:1px solid var(--line-2);font-size:14px;font-weight:600;color:var(--teal-strong)}
+.added svg.i{width:22px;height:22px;stroke-width:2.2}
+.mini{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:8px 12px;font-size:12.5px}
+.mini .thumb{width:40px;height:40px}
+.mini .n{line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.mini small{color:var(--muted)}
+.mini .new{font-size:10.5px;font-weight:700;color:#fff;background:var(--orange);border-radius:2px;padding:1px 5px;margin-left:4px}
+
+/* ---------- v2: exit popup (B6) ---------- */
+.popwrap{position:absolute;inset:0;display:grid;place-items:center;padding:0 26px}
+.pop{position:relative;width:100%;background:#fff;border-radius:10px;overflow:hidden;transform:scale(.94);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .2s}
+#sheet.open .pop{transform:none;opacity:1}
+.pop-h{background:var(--orange);color:#fff;text-align:center;padding:14px 16px 12px;font-size:17px;font-weight:700}
+.pop-b{padding:14px 16px 6px;text-align:center}
+.pop-b .why{font-size:14px;color:var(--ink);line-height:1.45}
+.pop-b .why b{color:var(--orange)}
+.pop-o{display:grid;grid-template-columns:54px 1fr 22px;gap:10px;align-items:center;width:100%;text-align:left;margin-top:10px;border:1px solid #F3D3CB;background:#FFFBFA;border-radius:4px;padding:10px}
+.pop-o .lg{width:54px;height:54px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center}
+.pop-o .lg.t{background:var(--teal)}
+.pop-o .lg svg.i{width:26px;height:26px}
+.pop-o b{display:block;font-size:14px;color:var(--orange)}
+.pop-o.t b{color:var(--teal-strong)}
+.pop-o small{display:block;font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+.pop-o .chev{color:#B5B5B5;width:18px;height:18px}
+.pop-f{padding:12px 16px 16px;display:grid;gap:4px}
+.pop-f .btn-full{border-radius:4px}
+.pop-f .lnkbtn{height:40px;color:var(--orange);font-size:15px}
+.pop-note{font-size:11.5px;color:var(--muted);margin-top:8px}
+.trip{margin:10px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.trip .th{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+.trip .th .ico{width:36px;height:36px;border-radius:8px;background:var(--teal-50);color:var(--teal-strong);display:grid;place-items:center;flex:none}
+.trip .th h3{font-size:14.5px;font-weight:650}
+.trip .th p{font-size:12px;color:var(--ink-2)}
+.trip .th .stat{margin-left:auto;font-size:12px;font-weight:700;color:var(--teal-strong);white-space:nowrap}
+.trip .th .stat.o{color:var(--orange)}
+.mtable{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.mtable td{padding:4px 0;border-bottom:1px solid #EEF0F3;color:var(--ink-2)}
+.mtable td:last-child{text-align:right;font-weight:650;color:var(--navy);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -477,15 +576,29 @@ body.paused #finger{animation-play-state:paused}
     </div>
     <div class="demo-ctl"><button class="btn-s ghost-d" data-act="demoPrev" title="←">‹ Back</button><button class="btn-s" id="pauseFloat" data-act="demoPause" aria-pressed="false">Pause · Space</button><button class="btn-s ghost-d" data-act="demoNext" title="→">Next ›</button></div>
   </main>
-  <aside class="panel hood" id="hood" aria-label="Under the hood"></aside>
+  <aside class="panel hood" id="hood" aria-label="Cost and metrics"></aside>
 </div>
-
 <script>
 /* ============ constants ============ */
-const FEE = 23000, FREE = 200000, HOLD_DAYS = 5;
-const START = () => new Date(2026, 11, 8, 10, 0); // Tue 8 Dec 2026, 10:00
-const WAIT_FEE = 15000; // reduced fee when a parcel stays under 200,000 after waiting
+const FEE = 23000;              // standard fee per shop, order under 200,000
+const FREE = 200000;            // free-shipping threshold (item value, before vouchers)
+const TIERS = [                 // Shipping Together: one fee for the whole trip, by trip value
+  {min:0,      off:.30},
+  {min:100000, off:.50},
+  {min:150000, off:.75},
+  {min:200000, off:1}
+];
+const POP_RATIO = .15;          // exit popup shows when shipping is at least 15% of the order
+const POP_FLOOR = 5000;         // popup voucher: shipping capped at 15% of order, never below 5,000
+const WIN_H = 24;               // orders from the same hub within 24h join one pickup trip
+const START = () => new Date(2026, 11, 8, 20, 30); // Tue 8 Dec 2026, 20:30 (peak shopping hour)
 
+const HUBS = { td:{en:'Thu Duc hub', vi:'Kho Thủ Đức'}, hn:{en:'Ha Noi hub', vi:'Kho Hà Nội'} };
+const SHOPS = {
+  s1:{name:'Ela De Pure Official', badge:'mall', hub:'td'},
+  s2:{name:'Skin Lab Store', badge:'fav', hub:'td'},
+  s3:{name:'Papery Hà Nội', badge:'fav', hub:'hn'}
+};
 const PRODUCTS = {
   p1:{shop:'s1', price:59000, orig:79000, sold:'12,4k', rating:'4.9', reviews:'3,2k',
       img:'https://images.unsplash.com/photo-1747858989102-cca0f4dc4a11?w=800&h=800&fit=crop&q=80',
@@ -494,339 +607,167 @@ const PRODUCTS = {
       desc:{en:'Sulfate-free formula for daily washing. Suits dry and damaged hair. One 400ml bottle lasts about 6 weeks.', vi:'Công thức không sulfate, gội hằng ngày được. Phù hợp tóc khô và hư tổn. Chai 400ml dùng khoảng 6 tuần.'}},
   p2:{shop:'s2', price:145000, orig:179000, sold:'5,8k', rating:'4.8', reviews:'1,1k',
       img:'https://images.unsplash.com/photo-1745133035248-044f76c40507?w=800&h=800&fit=crop&q=80',
-      name:{en:'Ela De Pure Gel Facial Cleanser 150ml, low pH for sensitive skin', vi:'Gel rửa mặt Ela De Pure 150ml, pH thấp cho da nhạy cảm'},
+      name:{en:'Gel Facial Cleanser 150ml, low pH for sensitive skin', vi:'Gel rửa mặt 150ml, pH thấp cho da nhạy cảm'},
       variant:{en:'150ml', vi:'150ml'},
-      desc:{en:'pH 5.5 gel cleanser. Fragrance-free, dermatologist tested. Removes sunscreen without tightness.', vi:'Gel rửa mặt pH 5.5. Không hương liệu, đã kiểm nghiệm da liễu. Làm sạch kem chống nắng mà không gây căng da.'}},
+      desc:{en:'pH 5.5 gel cleanser. Fragrance-free, dermatologist tested.', vi:'Gel rửa mặt pH 5.5. Không hương liệu, đã kiểm nghiệm da liễu.'}},
   p3:{shop:'s1', price:35000, orig:42000, sold:'20k+', rating:'4.9', reviews:'6,4k',
       img:'https://images.unsplash.com/photo-1588774583125-bac783343696?w=800&h=800&fit=crop&crop=focalpoint&fp-x=0.62&fp-y=0.62&fp-z=1.5&q=80',
       name:{en:'Herbal Mint Toothpaste 120g', vi:'Kem đánh răng thảo mộc bạc hà 120g'},
-      variant:{en:'120g', vi:'120g'},
-      desc:{en:'', vi:''}}
-};
-const SHOPS = {
-  s1:{name:'Ela De Pure Official', badge:'mall', color:'#8A7560', init:'EP', voucher:{off:5000, min:50000}},
-  s2:{name:'Skin Lab Store', badge:'fav', color:'#2B5D9B', init:'SL', voucher:null}
-};
-const VOUCHERS = {
-  pct10:{kind:'pct', pct:.10, cap:20000, min:150000},
-  fs15:{kind:'ship', cap:15000, min:99000}
+      variant:{en:'120g', vi:'120g'}, desc:{en:'', vi:''}},
+  p4:{shop:'s3', price:69000, orig:85000, sold:'2,1k', rating:'4.7', reviews:'540', art:'#8C6B4A',
+      name:{en:'A5 Leather Notebook, 160 dotted pages', vi:'Sổ tay A5 bìa da, 160 trang chấm'},
+      variant:{en:'Brown', vi:'Nâu'}, desc:{en:'', vi:''}}
 };
 
 /* ============ i18n ============ */
 const T = {
  en:{
-  guideTitle:'Shipping Together',
-  guideSub:'Clickable prototype · Order Conversion · H1 2027',
-  guideLead:'Linh, 20, a student in Thu Duc, needs shampoo (₫59,000). Shipping is ₫23,000, 39% of her order, so today she would leave the cart. Walk through her week.',
-  lang:'Language', annot:'Show what’s new', reset:'Reset demo',
-  stepsH:'Main scenario', tryH:'Also try (edge cases)',
-  s1:'<b>Add the shampoo to cart.</b> Note the new Shipping Together line and the all-in price.',
-  s2:'<b>Open the cart and check out.</b> The cart says what shipping costs before checkout.',
-  s3:'<b>Change the shipping option</b> to Shipping Together and pick a delivery day.',
-  s4:'<b>Place the order.</b> She pays ₫23,000 shipping now, refundable.',
-  s5:'<b>Two days later.</b> Fast-forward to Friday morning.',
-  s5b:'Fast-forward 2 days',
-  s6:'<b>Linh searches for a face wash she needs</b> and buys it. It joins her parcel with ₫0 shipping.',
-  s6b:'Search “face wash”',
-  s7:'<b>Open My purchases.</b> The bundle passed ₫200,000, so a refund is pending.',
-  s8:'<b>Friday 23:59 passes.</b> The bundle is settled and the ₫23,000 comes back.',
-  s8b:'Pass the cut-off',
-  s9:'<b>Sunday.</b> One parcel arrives.',
-  s9b:'Go to delivery day',
-  try1:'Cancel the face-wash order before cut-off: the refund disappears, she still pays only one fee.',
-  try2:'Cancel the shampoo order: the parcel fee moves to the next order.',
-  try3:'Change the delivery day in My purchases, or switch back to standard shipping at checkout.',
-  try4:'Change quantities or vouchers at checkout and watch the totals.',
-  hoodH:'Under the hood', liveH:'Live state',
-  demoTime:'Demo time', spay:'ShopeePay balance', bValue:'Bundle value', bDue:'Parcel shipping due', bPaid:'Shipping paid',
-  bRefund:'Refund at cut-off', bNone:'No open bundle',
-  rulesH:'Fee rule',
-  rules:'<code>value = sum of item prices in the bundle</code><br><code>fee due = value ≥ 200,000 ? 0 : 23,000</code><br><code>refund = shipping paid − fee due</code><br>Only one fee per parcel. Vouchers never lower the bundle value.',
-  eventsH:'Analytics events', eventsEmpty:'Events fire as you use the prototype. They map to the post-launch measurement plan.',
-  disclaimer:'Student prototype for the H4TF PM Academy 2026 case. Not affiliated with or endorsed by Shopee. Prices and data are simulated. Product photos: Unsplash (Unsplash License).',
-  fav:'Preferred',
+  guideTitle:'Shipping Together · clickable prototype', guideSub:'Order Conversion · Cart → Checkout · H1 2027',
+  guideLead:'Linh, 20, a student in Thu Duc, opens Shopee at 20:30. She needs a ₫59,000 shampoo, but shipping alone is ₫23,000 (39% of the order). Her cart already holds a face wash she saved two days ago from a shop in the same hub.',
+  lang:'Language', annot:'Show what is new', reset:'Reset', stepsH:'Step by step', tryH:'Try the edge cases',
+  s1:'<b>Open the app</b> and tap the shampoo.', s2:'<b>Add to cart.</b> A panel shows which items already in her cart ship from the same hub.',
+  s3:'<b>Open the cart.</b> Same-hub items sit in one Shipping Together group with a progress bar.',
+  s4:'<b>Tick the face wash.</b> The bar reaches ₫200,000: free shipping.', s5:'<b>Check out.</b> One trip, shipping ₫0 instead of ₫46,000.',
+  s6:'<b>Case 2: buy the shampoo alone.</b> Shipping is ₫23,000, 39% of the order.', s7:'<b>Tap back at checkout.</b> The exit popup offers a shipping voucher or her same-hub cart items.',
+  try1:'After an order, press "Next morning" in the guide and buy the face wash: within 24h it joins the same trip and the earlier shipping fee is refunded.',
+  try2:'Tick the notebook: it ships from the Ha Noi hub, so it cannot join the Thu Duc trip.',
+  try3:'Trigger the popup twice: it shows at most once every 24 hours.',
+  try4:'Cancel or return still work as on Shopee today. Nothing about the return policy changes.',
+  ffMorning:'Next morning, 09:00', ffBtn:'Next morning',
   // app
-  sold:'sold', ratings:'ratings', shopVouchers:'Shop vouchers', off:'off', shipping:'Shipping',
-  receive:'Receive', shipFee:'Shipping', stTitle:'Shipping Together', stBody:'Order this and anything else you need until {cut}, receive it all on {day}. One shipping fee per parcel, ₫0 from ₫200,000.',
-  stJoin:'Joins your {day} parcel', stJoinBody:'You already have a parcel arriving {day}. Add this before {cut} and it ships for ₫0.',
-  howWorks:'How it works', allin:'All-in price', allinIncl:'incl. {fee} shipping', allinFree:'no shipping',
-  viewShop:'View shop', online:'Active 5 minutes ago', details:'Product details',
-  chat:'Chat now', addCart:'Add to cart', buyNow:'Buy now',
-  qty:'Quantity', stock:'Stock: 312', addConfirm:'Add to cart', buyConfirm:'Buy now', added:'Added to cart',
-  cart:'Shopping cart', edit:'Edit', done:'Done', variant:'Variation', del:'Delete',
-  shopV:'₫5k off orders from ₫50k', freeFrom:'Free shipping from ₫200,000',
-  all:'All', total:'Total', checkout:'Check out', selectFirst:'Select items to check out',
-  shipLater:'Shipping is added at checkout',
-  hintPaid:'<b>Shipping for these items: ~{fee}</b> ({pct}% of the items). Prefer to wait a few days? Choose <b>Shipping Together</b> at checkout: one fee for everything you order until {cut}, ₫0 from ₫200,000.',
-  hintJoin:'<b>These items can join your {day} parcel</b> and ship for ₫0. Choose it at checkout.',
-  hintFree:'<b>Free shipping:</b> this order is over ₫200,000.',
-  coTitle:'Checkout', addrName:'Linh Tran', addrPhone:'(+84) 912 345 678', addrLine:'Dorm B, VNU-HCM, Linh Trung, Thu Duc, Ho Chi Minh City',
-  shopVoucher:'Shop voucher', applied:'−{v} applied', none:'None',
-  msg:'Message for seller', msgPh:'Leave a message',
-  shipOpt:'Shipping option', change:'Change',
-  std:'Standard', stdEta:'Receive {a} – {b}',
-  stOpt:'Shipping Together', stEta:'Receive {day} · order more until {cut}', stJoinEta:'Arrives {day} with your parcel',
-  noteNew:'You pay {fee} now. If everything you order until {cut} reaches ₫200,000, it is refunded to ShopeePay. If not, this is the only shipping fee for the whole parcel.',
-  noteJoin:'Joins your parcel arriving {day}. Parcel value after this order: {val}.',
-  orderTotal:'Order total ({n} item)', orderTotalN:'Order total ({n} items)',
-  spVoucher:'Shopee Voucher', select:'Select voucher', payMethod:'Payment method',
-  pdH:'Payment details', merch:'Merchandise subtotal', shipSub:'Shipping subtotal', shipDisc:'Shipping discount', vDisc:'Voucher discount', shopDisc:'Shop voucher discount',
-  totalPay:'Total payment', saved:'Saved', place:'Place order',
-  terms:'By placing the order you agree to the Shipping Together terms: your order is held until the cut-off and you can cancel it any time before it ships.',
-  shSheet:'Shipping option', confirm:'Confirm',
-  stdSub:'Ships today from the seller',
-  stNewTag:'NEW', pickDay:'Pick a delivery day', cutLbl:'order by {cut}',
-  how1:'Order now. We hold this order until the cut-off.',
-  how2:'Everything you order before the cut-off ships in one parcel, on your day.',
-  how3:'Parcel ≥ ₫200,000: shipping refunded. Below: you pay one fee, not one per order.',
-  how4:'No need to buy more. We ship on your day either way.',
-  stJoinOpt:'Join your {day} parcel', stJoinSub:'Ships with order #{n}. Parcel value {val}.',
-  overHold:'More than 5 days away',
-  vSheet:'Shopee Voucher', vPct:'10% off, max ₫20k', vPctMin:'Min. spend ₫150,000', vFs:'Free shipping, max ₫15k', vFsMin:'Min. spend ₫99,000',
-  vNoMin:'Spend {v} more to use', vNoShip:'Not needed: this order ships for ₫0', vRemoved:'Voucher removed: order no longer qualifies',
-  pSheet:'Payment method', spayName:'ShopeePay', spayBal:'Balance {v}', cod:'Cash on delivery', card:'Credit / debit card', cardSub:'Visa •••• 4821',
-  lowBal:'Not enough ShopeePay balance',
-  placed:'Order placed', placedSub:'Order #{id} · {total}', home:'Home', viewOrder:'My purchases',
-  pAdded:'Added to your Shipping Together parcel', pArrive:'Arrives {day}',
-  pValue:'Parcel value', of:'of', meterCap:'Anything else you need before {cut} ships in the same parcel. Nothing else? We still ship on {day}, no extra fee.',
-  pReached:'Your parcel passed ₫200,000. The {fee} shipping you paid comes back to ShopeePay at the cut-off.',
-  stdPlaced:'Arrives {a} – {b} with standard shipping.',
-  myP:'My purchases', tabBundle:'To bundle', tabShip:'To ship', tabRecv:'To receive', tabDone:'Completed', tabCx:'Cancelled',
-  bTitle:'Parcel for {day}', bSub:'Cut-off {cut} · {n} order', bSubN:'Cut-off {cut} · {n} orders',
-  bOpen:'Collecting orders', bSettled:'Packed', bDelivered:'Delivered',
-  order:'Order', held:'Held for your parcel', toShip:'Preparing', shipping:'On the way', delivered:'Delivered', cancelled:'Cancelled',
-  shipPaid:'shipping paid', cancel:'Cancel order', changeDay:'Change day', howShort:'How it works',
-  tValue:'Parcel value', tDue:'Parcel shipping', tPaid:'Shipping you paid', tRefund:'Refund at cut-off', tRefunded:'Refunded to ShopeePay', tSaved:'You saved vs. standard shipping',
-  tl1:'Orders join until <b>{cut}</b>', tl2:'Settled: refund if ≥ ₫200,000', tl3:'One parcel arrives <b>{day}</b>',
-  emptyB:'No parcel is collecting orders. Choose Shipping Together at checkout to start one.',
-  emptyO:'No orders here yet.',
-  cxTitle:'Cancel this order?', cxBody:'You get {v} back to ShopeePay.', cxMove:'Your parcel then needs one shipping fee of {fee}. It moves to order #{n}.', cxLost:'Your parcel falls below ₫200,000, so the {fee} refund no longer applies. You still pay only one fee.',
-  cxKeep:'Keep order', cxDo:'Cancel order', cxDone:'Order cancelled · {v} refunded',
-  dayTitle:'Change delivery day', dayBody:'Orders placed until the new cut-off join this parcel.', dayDone:'Delivery day changed to {day}',
-  settledToast:'Cut-off passed · {v} refunded to ShopeePay', settledNo:'Cut-off passed · parcel packed',
-  deliveredToast:'Parcel delivered', ff2:'Fast-forwarded to {t}',
-  savedTxt:'Shipping saved: {v}',
-  stdShipNote:'Standard orders ship separately, each with its own fee.',
-  searching:'Search: face wash'
+  search:'Search on Shopee', home:'Home', mall:'Mall', live:'Live', notif:'Notifications', me:'Me',
+  bannerH:'Shipping Together', bannerP:'Items in your cart from the same hub ship in one trip. From ₫200,000 the trip is free.',
+  forYou:'Daily discover', sold:'sold', ratings:'ratings', shipping:'Shipping', shipFrom:'Ships from {hub}',
+  shipLine:'Shipping {fee} · free when your same-hub items reach ₫200,000', guarantee:'Shopee Guarantee', guaranteeSub:'15-day free returns',
+  shopView:'View shop', descH:'Product details', addCart:'Add to cart', buyNow:'Buy now', chat:'Chat',
+  qty:'Quantity', stock:'In stock', confirm:'Confirm', addedOk:'Added to cart',
+  addedGomH:'Ship together with items already in your cart', addedGomNone:'No other cart items ship from {hub} yet.',
+  inCart:'In cart', justAdded:'New', seeGroup:'See the group in cart', keepShopping:'Keep shopping',
+  cartT:'Shopping cart', edit:'Edit', gomTag:'Shipping Together', gomHub:'{hub} · one pickup trip', how:'How it works',
+  gomPick:'Picked from this hub', gomNeed:'Add <b>{v}</b> more from this group for free shipping.', gomNeedTier:'Add <b>{v}</b> more to get <b>{p}% off</b> shipping.',
+  gomOne:'Tick 2 or more items in this group to ship them in one trip.',
+  bingo:'Free shipping for these items', gomWin:'Pickup together if you order before <b>{t}</b> (24h)', gomWinOpen:'Your trip is open until <b>{t}</b>: orders from this hub join it',
+  otherHub:'Ships from {hub} · cannot join the Thu Duc trip', ago2:'added 2 days ago', ago5:'added 5 days ago', agoNow:'just added',
+  selAll:'All', total:'Total', shipEst:'Shipping', checkout:'Check out', selected:'({n})',
+  coT:'Checkout', addr:'Nguyễn Linh', phone:'(+84) 912 345 678', addrL:'KTX Khu B, Đông Hòa, Dĩ An, Bình Dương',
+  shipBox:'Shipping option', std:'Standard', stdEta:'Receive in 2–3 days', gomBox:'Shipping Together · {n} items, 1 trip',
+  gomFree:'Trip value {v} ≥ ₫200,000', gomTier:'Trip value {v} · {p}% off', gomJoin:'Joins yesterday\'s trip ({v} already ordered)',
+  refundLine:'Refund of {v} shipping from your earlier order', popVApplied:'Shipping voucher applied',
+  voucher:'Shopee voucher', noV:'Select or enter code', pay:'Payment method', spay:'ShopeePay', bal:'Balance {v}',
+  payDet:'Payment details', merch:'Merchandise subtotal', shipSub:'Shipping subtotal', shipDisc:'Shipping discount', refund:'Shipping refund', grand:'Total payment',
+  place:'Place order', saveLbl:'Saved {v}', terms:'By placing the order you agree to Shopee Terms.',
+  popH:'Shipping is {p}% of this order', popWhy:'Shipping is <b>{fee}</b> on a <b>{v}</b> order. Two ways to make it fair:',
+  popV:'Shipping voucher for this order', popVSub:'Shipping drops to {fee} (no more than 15% of your order)',
+  popB:'Ship with items already in your cart', popBSub:'{n} items from {hub}. Together: {v}',
+  popGo:'Continue to checkout', popLeave:'Leave', popNote:'Shown once every 24 hours. No timer, no extra items suggested.',
+  okH:'Order placed', okP:'Shopee will update you as your order moves.', okHome:'Home', okOrders:'My orders',
+  ordT:'My purchases', toShip:'To ship', tripH:'One pickup trip · {hub}', tripP:'{n} orders · trip value {v}', tripFree:'Free shipping', tripFee:'Shipping {fee}',
+  tripUntil:'Open until {t} · same-hub orders join', ordShip:'Shipping', noOrders:'No orders yet.',
+  infoH:'How Shipping Together works',
+  info1:'Items from shops in the <b>same hub</b> are picked up in one trip, so they pay one shipping fee.',
+  info2:'The more the trip is worth, the less shipping costs:', info3:'Orders placed within <b>24 hours</b> from the same hub join the same trip. If the trip reaches a better tier, the difference is refunded to ShopeePay.',
+  info4:'Only items already in your cart are grouped. Shopee does not suggest extra items to reach the threshold. Returns and cancellations work as usual.',
+  tierRow:'{a} – {b}', tierTop:'from ₫200,000', offTxt:'{p}% off · {fee}', freeTxt:'Free',
+  vRemoved:'Voucher removed', toastV:'Shipping voucher applied: {fee}', toastRefund:'{v} shipping refunded to ShopeePay',
+  // panels
+  hoodH:'Cost & metrics check', hoodSub:'Updates live as you tap.', demoTime:'Demo time', spayBal:'ShopeePay',
+  cmpH:'This checkout', cmpStd:'Standard shipping', cmpNew:'With the prototype', cmpSave:'Linh saves {v} on shipping',
+  cmpEmpty:'Open a checkout to compare shipping with and without Shipping Together.',
+  ruleH:'Rules in this prototype', rule1:'Same-hub items, 2 or more: one fee for the trip. <code>&lt;100k −30%</code> <code>100–149k −50%</code> <code>150–199k −75%</code> <code>≥200k free</code>',
+  rule2:'Exit popup: shipping ≥ 15% of order, max once per 24h. Voucher caps shipping at 15% of the order (min ₫5,000).', rule3:'Tier % and the 15% cap are A/B parameters, not fixed numbers.',
+  metH:'Metrics the prototype logs (B9)', m1:'Group section views', m2:'Items ticked in group', m3:'Trips reaching ₫200,000', m4:'Orders from the group', m5:'Exit popups shown', m6:'Popup accepted',
+  eventsSum:'Analytics events ({n})', eventsEmpty:'Tap around the phone to see events.',
+  demoPlay:'Play auto demo · 2 cases', demoRunning:'Auto demo running…', demoPauseB:'Pause', demoResume:'Resume', demoPausedTxt:'Demo paused',
+  dotJump:'Jump the demo to this step', jumpH:'Click a number to jump to that demo step:', jumpSc:'Case {n}',
+  scExpH:'The demo plays two cases:', scExp1:'Linh groups the shampoo with a face wash already in her cart: ₫204,000, free shipping.', scExp2:'Linh buys the shampoo alone, taps back at checkout, and the popup brings shipping from ₫23,000 to ₫9,000.',
+  sc1T:'Case 1 of 2', sc1H:'Ship with what is already in the cart', sc1P:'Linh adds shampoo. Her cart already has a face wash from the same hub. Together they reach ₫200,000 and ship free in one trip.',
+  sc2T:'Case 2 of 2', sc2H:'She almost leaves at checkout', sc2P:'Linh buys only the shampoo. Shipping is 39% of the order, so she taps back. The exit popup makes shipping fair before she leaves.',
+  capS1:'Case 1 · ship with cart items', capS2:'Case 2 · exit popup',
+  endT:'Demo complete', endH:'Real needs only, no countdown',
+  end1:'<b>Case 1: ₫204,000 trip</b>Two items she already wanted, one trip, ₫0 shipping. Saved ₫46,000.',
+  end2:'<b>Case 2: ₫59,000 order</b>Popup voucher: shipping ₫9,000 instead of ₫23,000. She checks out instead of leaving.',
+  d1:'20:30, Linh opens Shopee and taps the shampoo she needs.', d2:'Shipping is ₫23,000. The page says which hub it ships from and that same-hub items can ship free together.',
+  d3:'After adding, a panel shows only items already in her cart from the same hub. Nothing new is suggested.',
+  d4:'In the cart, same-hub items form one Shipping Together group with a progress bar to ₫200,000.',
+  d5:'She ticks the face wash she saved two days ago.', d6:'₫204,000: the bar reaches the free tier.',
+  d7:'Checkout: one trip, shipping ₫0 instead of ₫23,000 × 2.', d8:'My purchases: both orders sit in one pickup trip.',
+  e1:'This time Linh buys only the shampoo.', e2:'Shipping is ₫23,000, 39% of a ₫59,000 order.', e3:'She taps back to leave the checkout.',
+  e4:'The exit popup names the problem: shipping is 39% of the order. No timer.', e5:'She takes the shipping voucher.',
+  e6:'Shipping is now ₫9,000, 15% of the order.', e7:'Order placed instead of an abandoned cart.'
  },
  vi:{
-  guideTitle:'Gom đơn ship cùng',
-  guideSub:'Prototype bấm được · Order Conversion · H1 2027',
-  guideLead:'Linh, 20 tuổi, sinh viên ở Thủ Đức, cần mua dầu gội (₫59.000). Phí ship ₫23.000, bằng 39% đơn hàng, nên hôm nay bạn ấy sẽ bỏ giỏ. Đi qua một tuần của Linh.',
-  lang:'Ngôn ngữ', annot:'Hiện phần mới', reset:'Làm lại từ đầu',
-  stepsH:'Kịch bản chính', tryH:'Thử thêm (edge case)',
-  s1:'<b>Thêm dầu gội vào giỏ.</b> Để ý dòng Gom đơn ship cùng mới và giá về tay.',
-  s2:'<b>Mở giỏ hàng và thanh toán.</b> Giỏ hàng báo trước phí ship.',
-  s3:'<b>Đổi phương thức vận chuyển</b> sang Gom đơn ship cùng và chọn ngày nhận.',
-  s4:'<b>Đặt hàng.</b> Trả ₫23.000 phí ship lúc này, có thể được hoàn.',
-  s5:'<b>Hai ngày sau.</b> Tua tới sáng thứ Sáu.',
-  s5b:'Tua nhanh 2 ngày',
-  s6:'<b>Linh tìm sữa rửa mặt đang cần</b> và mua. Đơn vào chung kiện, ship ₫0.',
-  s6b:'Tìm “sữa rửa mặt”',
-  s7:'<b>Mở Đơn mua.</b> Kiện đã vượt ₫200.000, khoản hoàn đang chờ.',
-  s8:'<b>Qua 23:59 thứ Sáu.</b> Kiện được chốt, ₫23.000 được hoàn.',
-  s8b:'Qua giờ chốt đơn',
-  s9:'<b>Chủ nhật.</b> Nhận một kiện duy nhất.',
-  s9b:'Tới ngày nhận hàng',
-  try1:'Hủy đơn sữa rửa mặt trước giờ chốt: khoản hoàn biến mất, vẫn chỉ trả một lần phí.',
-  try2:'Hủy đơn dầu gội: phí của kiện chuyển sang đơn còn lại.',
-  try3:'Đổi ngày nhận trong Đơn mua, hoặc quay lại giao tiêu chuẩn khi thanh toán.',
-  try4:'Đổi số lượng hoặc voucher khi thanh toán và xem tổng tiền thay đổi.',
-  hoodH:'Phía sau', liveH:'Trạng thái',
-  demoTime:'Thời gian demo', spay:'Số dư ShopeePay', bValue:'Giá trị kiện', bDue:'Phí ship của kiện', bPaid:'Phí ship đã trả',
-  bRefund:'Hoàn khi chốt', bNone:'Chưa có kiện đang gom',
-  rulesH:'Quy tắc tính phí',
-  rules:'<code>giá trị = tổng giá sản phẩm trong kiện</code><br><code>phí = giá trị ≥ 200.000 ? 0 : 23.000</code><br><code>hoàn = phí đã trả − phí</code><br>Mỗi kiện chỉ một lần phí. Voucher không làm giảm giá trị kiện.',
-  eventsH:'Sự kiện analytics', eventsEmpty:'Sự kiện xuất hiện khi bạn dùng prototype, khớp với kế hoạch đo lường sau launch.',
-  disclaimer:'Prototype sinh viên cho đề H4TF PM Academy 2026. Không liên kết hay được Shopee bảo trợ. Giá và dữ liệu là mô phỏng. Ảnh sản phẩm: Unsplash (Unsplash License).',
-  fav:'Yêu thích',
-  sold:'đã bán', ratings:'đánh giá', shopVouchers:'Mã giảm giá', off:'giảm', shipping:'Vận chuyển',
-  receive:'Nhận hàng', shipFee:'Phí vận chuyển', stTitle:'Gom đơn ship cùng', stBody:'Đặt món này và mọi thứ bạn cần tới {cut}, nhận tất cả vào {day}. Một lần phí ship cho cả kiện, ₫0 từ ₫200.000.',
-  stJoin:'Vào chung kiện {day}', stJoinBody:'Bạn đã có kiện giao {day}. Thêm món này trước {cut} để ship ₫0.',
-  howWorks:'Cách hoạt động', allin:'Giá về tay', allinIncl:'gồm {fee} phí ship', allinFree:'không phí ship',
-  viewShop:'Xem shop', online:'Online 5 phút trước', details:'Chi tiết sản phẩm',
-  chat:'Chat ngay', addCart:'Thêm vào giỏ', buyNow:'Mua ngay',
-  qty:'Số lượng', stock:'Kho: 312', addConfirm:'Thêm vào giỏ hàng', buyConfirm:'Mua ngay', added:'Đã thêm vào giỏ hàng',
-  cart:'Giỏ hàng', edit:'Sửa', done:'Xong', variant:'Phân loại', del:'Xóa',
-  shopV:'Giảm ₫5k đơn từ ₫50k', freeFrom:'Miễn phí vận chuyển từ ₫200.000',
-  all:'Tất cả', total:'Tổng', checkout:'Mua hàng', selectFirst:'Chọn sản phẩm để mua hàng',
-  shipLater:'Phí ship tính ở bước thanh toán',
-  hintPaid:'<b>Phí ship cho đơn này: ~{fee}</b> ({pct}% giá trị hàng). Chờ thêm vài ngày được không? Chọn <b>Gom đơn ship cùng</b> khi thanh toán: một lần phí cho mọi đơn tới {cut}, ₫0 từ ₫200.000.',
-  hintJoin:'<b>Các món này có thể vào chung kiện {day}</b>, ship ₫0. Chọn khi thanh toán.',
-  hintFree:'<b>Miễn phí vận chuyển:</b> đơn trên ₫200.000.',
-  coTitle:'Thanh toán', addrName:'Trần Linh', addrPhone:'(+84) 912 345 678', addrLine:'KTX Khu B, ĐHQG-HCM, Linh Trung, Thủ Đức, TP. Hồ Chí Minh',
-  shopVoucher:'Voucher của Shop', applied:'Đã giảm {v}', none:'Không có',
-  msg:'Lời nhắn cho Shop', msgPh:'Để lại lời nhắn',
-  shipOpt:'Phương thức vận chuyển', change:'Thay đổi',
-  std:'Tiêu chuẩn', stdEta:'Nhận hàng {a} – {b}',
-  stOpt:'Gom đơn ship cùng', stEta:'Nhận {day} · đặt thêm tới {cut}', stJoinEta:'Giao {day} cùng kiện của bạn',
-  noteNew:'Bạn trả {fee} lúc này. Nếu mọi đơn bạn đặt tới {cut} đạt ₫200.000, khoản này được hoàn về ShopeePay. Nếu không, đây là phí ship duy nhất cho cả kiện.',
-  noteJoin:'Vào chung kiện giao {day}. Giá trị kiện sau đơn này: {val}.',
-  orderTotal:'Tổng số tiền ({n} sản phẩm)', orderTotalN:'Tổng số tiền ({n} sản phẩm)',
-  spVoucher:'Shopee Voucher', select:'Chọn voucher', payMethod:'Phương thức thanh toán',
-  pdH:'Chi tiết thanh toán', merch:'Tổng tiền hàng', shipSub:'Tổng tiền phí vận chuyển', shipDisc:'Giảm giá phí vận chuyển', vDisc:'Voucher giảm giá', shopDisc:'Voucher của Shop',
-  totalPay:'Tổng thanh toán', saved:'Tiết kiệm', place:'Đặt hàng',
-  terms:'Khi đặt hàng, bạn đồng ý với điều khoản Gom đơn ship cùng: đơn được giữ tới giờ chốt và bạn có thể hủy bất cứ lúc nào trước khi giao.',
-  shSheet:'Phương thức vận chuyển', confirm:'Xác nhận',
-  stdSub:'Shop gửi hàng ngay hôm nay',
-  stNewTag:'MỚI', pickDay:'Chọn ngày nhận', cutLbl:'đặt trước {cut}',
-  how1:'Đặt ngay. Đơn được giữ tới giờ chốt.',
-  how2:'Mọi đơn đặt trước giờ chốt đi chung một kiện, giao đúng ngày bạn chọn.',
-  how3:'Kiện ≥ ₫200.000: hoàn phí ship. Dưới mức đó: chỉ trả một lần phí, không phải mỗi đơn một lần.',
-  how4:'Không cần mua thêm. Đến ngày vẫn giao như thường.',
-  stJoinOpt:'Vào chung kiện {day}', stJoinSub:'Đi cùng đơn #{n}. Giá trị kiện {val}.',
-  overHold:'Quá 5 ngày giữ đơn',
-  vSheet:'Shopee Voucher', vPct:'Giảm 10%, tối đa ₫20k', vPctMin:'Đơn tối thiểu ₫150.000', vFs:'Miễn phí vận chuyển, tối đa ₫15k', vFsMin:'Đơn tối thiểu ₫99.000',
-  vNoMin:'Mua thêm {v} để dùng', vNoShip:'Không cần: đơn này đã ship ₫0', vRemoved:'Đã gỡ voucher: đơn không còn đủ điều kiện',
-  pSheet:'Phương thức thanh toán', spayName:'Ví ShopeePay', spayBal:'Số dư {v}', cod:'Thanh toán khi nhận hàng', card:'Thẻ tín dụng / ghi nợ', cardSub:'Visa •••• 4821',
-  lowBal:'Số dư ShopeePay không đủ',
-  placed:'Đặt hàng thành công', placedSub:'Đơn #{id} · {total}', home:'Trang chủ', viewOrder:'Đơn mua',
-  pAdded:'Đã vào kiện Gom đơn ship cùng của bạn', pArrive:'Giao {day}',
-  pValue:'Giá trị kiện', of:'/', meterCap:'Món nào bạn cần trước {cut} sẽ đi chung kiện. Không cần gì thêm? Vẫn giao vào {day}, không thêm phí.',
-  pReached:'Kiện đã vượt ₫200.000. {fee} phí ship bạn đã trả sẽ được hoàn về ShopeePay khi chốt đơn.',
-  stdPlaced:'Giao {a} – {b} theo vận chuyển tiêu chuẩn.',
-  myP:'Đơn mua', tabBundle:'Chờ gom', tabShip:'Chờ lấy hàng', tabRecv:'Chờ giao hàng', tabDone:'Đã giao', tabCx:'Đã hủy',
-  bTitle:'Kiện giao {day}', bSub:'Chốt đơn {cut} · {n} đơn', bSubN:'Chốt đơn {cut} · {n} đơn',
-  bOpen:'Đang gom đơn', bSettled:'Đã đóng gói', bDelivered:'Đã giao',
-  order:'Đơn', held:'Đang giữ cho kiện', toShip:'Đang chuẩn bị', shipping:'Đang giao', delivered:'Đã giao', cancelled:'Đã hủy',
-  shipPaid:'phí ship đã trả', cancel:'Hủy đơn', changeDay:'Đổi ngày', howShort:'Cách hoạt động',
-  tValue:'Giá trị kiện', tDue:'Phí ship của kiện', tPaid:'Phí ship bạn đã trả', tRefund:'Hoàn khi chốt đơn', tRefunded:'Đã hoàn về ShopeePay', tSaved:'Tiết kiệm so với giao tiêu chuẩn',
-  tl1:'Nhận thêm đơn tới <b>{cut}</b>', tl2:'Chốt đơn: hoàn phí nếu ≥ ₫200.000', tl3:'Nhận một kiện vào <b>{day}</b>',
-  emptyB:'Chưa có kiện nào đang gom. Chọn Gom đơn ship cùng khi thanh toán để bắt đầu.',
-  emptyO:'Chưa có đơn hàng.',
-  cxTitle:'Hủy đơn này?', cxBody:'Bạn được hoàn {v} về ShopeePay.', cxMove:'Kiện khi đó cần một lần phí ship {fee}, chuyển sang đơn #{n}.', cxLost:'Kiện xuống dưới ₫200.000 nên khoản hoàn {fee} không còn. Bạn vẫn chỉ trả một lần phí.',
-  cxKeep:'Giữ đơn', cxDo:'Hủy đơn', cxDone:'Đã hủy đơn · hoàn {v}',
-  dayTitle:'Đổi ngày nhận', dayBody:'Đơn đặt trước giờ chốt mới sẽ vào kiện này.', dayDone:'Đã đổi ngày nhận sang {day}',
-  settledToast:'Đã chốt đơn · hoàn {v} về ShopeePay', settledNo:'Đã chốt đơn · kiện đã đóng gói',
-  deliveredToast:'Đã giao kiện', ff2:'Đã tua tới {t}',
-  savedTxt:'Tiết kiệm phí ship: {v}',
-  stdShipNote:'Đơn tiêu chuẩn giao riêng, mỗi đơn một lần phí.',
-  searching:'Tìm: sữa rửa mặt'
+  guideTitle:'Gom đơn ship cùng · prototype tương tác', guideSub:'Order Conversion · Giỏ hàng → Thanh toán · H1 2027',
+  guideLead:'Linh 20 tuổi, sinh viên ở Thủ Đức, mở Shopee lúc 20:30. Linh cần chai dầu gội ₫59.000, nhưng riêng phí ship đã ₫23.000 (39% đơn). Trong giỏ của Linh có sẵn một chai sữa rửa mặt Linh lưu từ 2 ngày trước, của một shop cùng kho.',
+  lang:'Ngôn ngữ', annot:'Đánh dấu phần mới', reset:'Làm lại', stepsH:'Tự bấm từng bước', tryH:'Thử thêm các tình huống khác',
+  s1:'<b>Mở app</b> và bấm vào dầu gội.', s2:'<b>Thêm vào giỏ.</b> Bảng nhỏ hiện các món đã có trong giỏ cùng kho.',
+  s3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Gom đơn ship cùng, có thanh tiến độ.',
+  s4:'<b>Tick sữa rửa mặt.</b> Thanh chạm ₫200.000: miễn phí ship.', s5:'<b>Thanh toán.</b> Một chuyến, phí ship ₫0 thay vì ₫46.000.',
+  s6:'<b>Trường hợp 2: chỉ mua dầu gội.</b> Phí ship ₫23.000, bằng 39% đơn.', s7:'<b>Bấm quay lại ở trang thanh toán.</b> Popup gợi ý voucher ship hoặc gom với món đã có trong giỏ.',
+  try1:'Sau khi đặt một đơn, bấm "Sáng hôm sau" ở bảng hướng dẫn rồi mua sữa rửa mặt: trong 24h đơn vào chung chuyến và phí ship đơn trước được hoàn.',
+  try2:'Tick cuốn sổ: hàng gửi từ Kho Hà Nội nên không vào chung chuyến Thủ Đức.',
+  try3:'Thử kích hoạt popup hai lần: popup chỉ hiện tối đa 1 lần mỗi 24 giờ.',
+  try4:'Hủy đơn và trả hàng vẫn như Shopee hiện tại. Chính sách trả hàng không thay đổi.',
+  ffMorning:'Sáng hôm sau, 09:00', ffBtn:'Sáng hôm sau',
+  search:'Tìm trên Shopee', home:'Trang chủ', mall:'Mall', live:'Live', notif:'Thông báo', me:'Tôi',
+  bannerH:'Gom đơn ship cùng', bannerP:'Các món trong giỏ cùng kho được giao chung một chuyến. Từ ₫200.000 chuyến đó miễn phí ship.',
+  forYou:'Gợi ý hôm nay', sold:'Đã bán', ratings:'đánh giá', shipping:'Vận chuyển', shipFrom:'Gửi từ {hub}',
+  shipLine:'Phí ship {fee} · miễn phí khi các món cùng kho đạt ₫200.000', guarantee:'Shopee đảm bảo', guaranteeSub:'Trả hàng miễn phí 15 ngày',
+  shopView:'Xem shop', descH:'Chi tiết sản phẩm', addCart:'Thêm vào giỏ', buyNow:'Mua ngay', chat:'Chat ngay',
+  qty:'Số lượng', stock:'Còn hàng', confirm:'Xác nhận', addedOk:'Đã thêm vào giỏ hàng',
+  addedGomH:'Giao chung với các món đã có trong giỏ', addedGomNone:'Chưa có món nào khác trong giỏ gửi từ {hub}.',
+  inCart:'Trong giỏ', justAdded:'Mới', seeGroup:'Xem nhóm trong giỏ', keepShopping:'Tiếp tục mua sắm',
+  cartT:'Giỏ hàng', edit:'Sửa', gomTag:'Gom đơn ship cùng', gomHub:'{hub} · một chuyến lấy hàng', how:'Cách hoạt động',
+  gomPick:'Đã chọn trong kho này', gomNeed:'Thêm <b>{v}</b> từ nhóm này để được miễn phí ship.', gomNeedTier:'Thêm <b>{v}</b> để được <b>giảm {p}%</b> phí ship.',
+  gomOne:'Chọn từ 2 món trở lên trong nhóm để giao chung một chuyến.',
+  bingo:'Miễn phí ship cho các món này', gomWin:'Lấy hàng chung nếu đặt trước <b>{t}</b> (24h)', gomWinOpen:'Chuyến của bạn mở đến <b>{t}</b>: đơn cùng kho sẽ vào chung',
+  otherHub:'Gửi từ {hub} · không vào chung chuyến Thủ Đức', ago2:'thêm 2 ngày trước', ago5:'thêm 5 ngày trước', agoNow:'vừa thêm',
+  selAll:'Tất cả', total:'Tổng', shipEst:'Phí ship', checkout:'Mua hàng', selected:'({n})',
+  coT:'Thanh toán', addr:'Nguyễn Linh', phone:'(+84) 912 345 678', addrL:'KTX Khu B, Đông Hòa, Dĩ An, Bình Dương',
+  shipBox:'Phương thức vận chuyển', std:'Nhanh', stdEta:'Nhận trong 2–3 ngày', gomBox:'Gom đơn ship cùng · {n} món, 1 chuyến',
+  gomFree:'Giá trị chuyến {v} ≥ ₫200.000', gomTier:'Giá trị chuyến {v} · giảm {p}%', gomJoin:'Vào chung chuyến hôm qua (đã đặt {v})',
+  refundLine:'Hoàn {v} phí ship của đơn trước', popVApplied:'Đã áp voucher ship',
+  voucher:'Shopee Voucher', noV:'Chọn hoặc nhập mã', pay:'Phương thức thanh toán', spay:'ShopeePay', bal:'Số dư {v}',
+  payDet:'Chi tiết thanh toán', merch:'Tổng tiền hàng', shipSub:'Tổng tiền phí vận chuyển', shipDisc:'Giảm giá phí vận chuyển', refund:'Hoàn phí ship', grand:'Tổng thanh toán',
+  place:'Đặt hàng', saveLbl:'Tiết kiệm {v}', terms:'Nhấn "Đặt hàng" đồng nghĩa với việc bạn đồng ý tuân theo Điều khoản Shopee.',
+  popH:'Phí ship đang chiếm {p}% đơn của bạn', popWhy:'Phí ship <b>{fee}</b> cho đơn <b>{v}</b>. Có hai cách để hợp lý hơn:',
+  popV:'Voucher ship cho đơn này', popVSub:'Phí ship còn {fee} (không quá 15% giá trị đơn)',
+  popB:'Giao chung với món đã có trong giỏ', popBSub:'{n} món từ {hub}. Gộp lại: {v}',
+  popGo:'Tiếp tục thanh toán', popLeave:'Rời trang', popNote:'Hiện tối đa 1 lần mỗi 24 giờ. Không đếm ngược, không gợi ý mua thêm.',
+  okH:'Đặt hàng thành công', okP:'Shopee sẽ cập nhật khi đơn hàng được giao.', okHome:'Trang chủ', okOrders:'Đơn mua',
+  ordT:'Đơn mua', toShip:'Chờ lấy hàng', tripH:'Một chuyến lấy hàng · {hub}', tripP:'{n} đơn · giá trị chuyến {v}', tripFree:'Miễn phí ship', tripFee:'Phí ship {fee}',
+  tripUntil:'Mở đến {t} · đơn cùng kho sẽ vào chung', ordShip:'Phí ship', noOrders:'Chưa có đơn nào.',
+  infoH:'Gom đơn ship cùng hoạt động thế nào',
+  info1:'Các món từ shop <b>cùng kho</b> được lấy trong một chuyến, nên chỉ trả một phí ship.',
+  info2:'Chuyến càng giá trị, phí ship càng thấp:', info3:'Đơn đặt trong vòng <b>24 giờ</b> từ cùng kho sẽ vào chung chuyến. Nếu chuyến lên bậc tốt hơn, phần chênh được hoàn về ShopeePay.',
+  info4:'Chỉ gom các món đã có trong giỏ. Shopee không gợi ý mua thêm cho đủ ngưỡng. Hủy đơn và trả hàng vẫn như bình thường.',
+  tierRow:'{a} – {b}', tierTop:'từ ₫200.000', offTxt:'giảm {p}% · {fee}', freeTxt:'Miễn phí',
+  vRemoved:'Đã gỡ voucher', toastV:'Đã áp voucher ship: {fee}', toastRefund:'Đã hoàn {v} phí ship về ShopeePay',
+  hoodH:'Kiểm tra chi phí & chỉ số', hoodSub:'Tự cập nhật theo từng thao tác.', demoTime:'Thời gian demo', spayBal:'ShopeePay',
+  cmpH:'Đơn đang thanh toán', cmpStd:'Giao thường', cmpNew:'Với prototype', cmpSave:'Linh tiết kiệm {v} phí ship',
+  cmpEmpty:'Mở trang thanh toán để so phí ship có và không có Gom đơn ship cùng.',
+  ruleH:'Quy tắc trong prototype', rule1:'Từ 2 món cùng kho: một phí cho cả chuyến. <code>&lt;100k −30%</code> <code>100–149k −50%</code> <code>150–199k −75%</code> <code>≥200k miễn phí</code>',
+  rule2:'Popup khi thoát: phí ship ≥ 15% đơn, tối đa 1 lần/24h. Voucher giới hạn phí ship ở 15% giá trị đơn (tối thiểu ₫5.000).', rule3:'% các bậc và mức 15% là tham số để A/B, không phải số cố định.',
+  metH:'Chỉ số prototype ghi lại (B9)', m1:'Lượt xem nhóm gom', m2:'Món được tick trong nhóm', m3:'Chuyến đạt ₫200.000', m4:'Đơn đặt từ nhóm', m5:'Lượt hiện popup', m6:'Popup được chấp nhận',
+  eventsSum:'Sự kiện analytics ({n})', eventsEmpty:'Bấm thử trên điện thoại để thấy sự kiện.',
+  demoPlay:'Chạy demo tự động · 2 trường hợp', demoRunning:'Đang chạy demo…', demoPauseB:'Tạm dừng', demoResume:'Tiếp tục', demoPausedTxt:'Đang tạm dừng',
+  dotJump:'Nhảy demo tới bước này', jumpH:'Bấm số để nhảy tới bước đó trong demo:', jumpSc:'Trường hợp {n}',
+  scExpH:'Demo chạy lần lượt 2 trường hợp:', scExp1:'Linh gom dầu gội với sữa rửa mặt đã có trong giỏ: ₫204.000, miễn phí ship.', scExp2:'Linh chỉ mua dầu gội, bấm quay lại ở trang thanh toán, popup đưa phí ship từ ₫23.000 xuống ₫9.000.',
+  sc1T:'Trường hợp 1/2', sc1H:'Gom với món đã có trong giỏ', sc1P:'Linh thêm dầu gội. Giỏ đã có sữa rửa mặt cùng kho. Gộp lại đạt ₫200.000 và được giao chung một chuyến, miễn phí ship.',
+  sc2T:'Trường hợp 2/2', sc2H:'Suýt rời trang thanh toán', sc2P:'Linh chỉ mua dầu gội. Phí ship bằng 39% đơn nên Linh bấm quay lại. Popup giúp phí ship hợp lý trước khi Linh rời đi.',
+  capS1:'Trường hợp 1 · gom với món trong giỏ', capS2:'Trường hợp 2 · popup khi thoát',
+  endT:'Hết demo', endH:'Chỉ nhu cầu thật, không đếm ngược',
+  end1:'<b>Trường hợp 1: chuyến ₫204.000</b>Hai món Linh vốn đã muốn mua, một chuyến, phí ship ₫0. Tiết kiệm ₫46.000.',
+  end2:'<b>Trường hợp 2: đơn ₫59.000</b>Voucher từ popup: phí ship ₫9.000 thay vì ₫23.000. Linh đặt hàng thay vì bỏ đi.',
+  d1:'20:30, Linh mở Shopee và bấm vào dầu gội đang cần.', d2:'Phí ship ₫23.000. Trang sản phẩm cho biết hàng gửi từ kho nào và món cùng kho có thể giao chung miễn phí.',
+  d3:'Sau khi thêm, bảng nhỏ chỉ hiện các món đã có trong giỏ cùng kho. Không gợi ý món mới.',
+  d4:'Trong giỏ, các món cùng kho thành một nhóm Gom đơn ship cùng, có thanh tiến độ tới ₫200.000.',
+  d5:'Linh tick chai sữa rửa mặt đã lưu từ 2 ngày trước.', d6:'₫204.000: thanh chạm mốc miễn phí.',
+  d7:'Thanh toán: một chuyến, phí ship ₫0 thay vì ₫23.000 × 2.', d8:'Đơn mua: hai đơn nằm chung một chuyến lấy hàng.',
+  e1:'Lần này Linh chỉ mua dầu gội.', e2:'Phí ship ₫23.000, bằng 39% đơn ₫59.000.', e3:'Linh bấm quay lại để rời trang thanh toán.',
+  e4:'Popup nói đúng vấn đề: phí ship chiếm 39% đơn. Không đếm ngược.', e5:'Linh chọn voucher ship.',
+  e6:'Phí ship giờ còn ₫9.000, bằng 15% đơn.', e7:'Đặt hàng thành công thay vì bỏ giỏ.'
  }
 };
-/* copy for the Shopee-native version of the new UI */
-Object.assign(T.en, {
-  stRow:'Shipping Together · receive {day}', stRowSub:'One shipping fee for everything you order this week · ₫0 from ₫200,000',
-  stRowJoin:'Joins your {day} parcel', stRowJoinSub:'add before {cut}', shipTotal:'Shipping {fee} · total {tot}',
-  hintPaid:'Shipping ~<b>{fee}</b> ({pct}% of items). Pay one fee for the whole week with Shipping Together',
-  hintJoin:'Can join your {day} parcel · shipping ₫0',
-  noteNew:'Refunded if your parcel reaches ₫200,000 by {cut}', noteJoin:'Ships with order #{n} · parcel value {val}',
-  stSheetSub:'Pick a delivery day. Orders placed until the cut-off ship together.',
-  cutLine:'Cut-off {cut}. Shipping ₫0 if the parcel reaches ₫200,000.',
-  stJoinSub:'Arrives {day} with order #{n}',
-  pAdded:'Shipping Together · arrives {day}', pReached:'Parcel passed ₫200,000: {fee} shipping refund at cut-off',
-  meterCap:'Order what you need before {cut}. We ship on {day} either way.',
-  orderTot:'Order total',
-  bOpenH:'Collecting orders · arrives {day}', bOpenP:'Orders placed until {cut} ship in this parcel',
-  bPackedH:'Parcel packed · arrives {day}', bPackedP:'{v} shipping refunded to ShopeePay', bPackedP0:'One shipping fee for the whole parcel',
-  bShipInfo:'Shipping Together · SPX Express', bSub:'{n} order', bSubN:'{n} orders', bFeeH:'Parcel shipping', gotIt:'Got it',
-  how1:'Pick a delivery day at checkout. The order is placed and paid now.',
-  how2:'Anything you order before the cut-off (2 days before delivery) goes in the same parcel.',
-  how3:'Parcel worth ₫200,000 or more: the shipping you paid is refunded. Below that, you pay one fee for the whole parcel.',
-  how4:'No need to buy more. The parcel ships on your day either way, and you can cancel any order before the cut-off.'
-});
-Object.assign(T.vi, {
-  stRow:'Gom đơn ship cùng · nhận {day}', stRowSub:'Một lần phí ship cho mọi đơn trong tuần · ₫0 từ ₫200.000',
-  stRowJoin:'Vào chung kiện {day}', stRowJoinSub:'thêm trước {cut}', shipTotal:'Phí vận chuyển {fee} · tổng {tot}',
-  hintPaid:'Phí ship ~<b>{fee}</b> ({pct}% giá trị hàng). Trả một lần phí cho cả tuần với Gom đơn ship cùng',
-  hintJoin:'Có thể vào chung kiện {day} · phí ship ₫0',
-  noteNew:'Được hoàn nếu kiện đạt ₫200.000 trước {cut}', noteJoin:'Đi cùng đơn #{n} · giá trị kiện {val}',
-  stSheetSub:'Chọn ngày nhận. Các đơn đặt trước giờ chốt sẽ giao chung.',
-  cutLine:'Chốt đơn {cut}. Phí ship ₫0 nếu kiện đạt ₫200.000.',
-  stJoinSub:'Giao {day} cùng đơn #{n}',
-  pAdded:'Gom đơn ship cùng · giao {day}', pReached:'Kiện đã vượt ₫200.000: hoàn {fee} phí ship khi chốt đơn',
-  meterCap:'Cần gì thì đặt trước {cut}. Đến {day} vẫn giao như thường.',
-  orderTot:'Thành tiền',
-  bOpenH:'Đang gom đơn · giao {day}', bOpenP:'Đơn đặt tới {cut} sẽ đi chung kiện này',
-  bPackedH:'Đã đóng gói · giao {day}', bPackedP:'Đã hoàn {v} phí ship về ShopeePay', bPackedP0:'Một lần phí ship cho cả kiện',
-  bShipInfo:'Gom đơn ship cùng · SPX Express', bSub:'{n} đơn', bSubN:'{n} đơn', bFeeH:'Phí ship của kiện', gotIt:'Đã hiểu',
-  how1:'Chọn ngày nhận khi thanh toán. Đơn được đặt và thanh toán ngay.',
-  how2:'Mọi đơn đặt trước giờ chốt (2 ngày trước ngày giao) đi chung một kiện.',
-  how3:'Kiện từ ₫200.000: hoàn phí ship đã trả. Dưới mức đó: chỉ trả một lần phí cho cả kiện.',
-  how4:'Không cần mua thêm. Đến ngày vẫn giao, và bạn hủy được bất kỳ đơn nào trước giờ chốt.'
-});
-Object.assign(T.en, {
-  s4:'<b>Place the order.</b> Shipping is ₫0 now; it is settled at the cut-off.',
-  s5:'<b>Three days later.</b> Fast-forward to Friday morning.', s5b:'Fast-forward to Friday',
-  s7:'<b>Open My purchases.</b> The parcel passed ₫200,000, so shipping is free.',
-  s8:'<b>Saturday 23:59 cut-off.</b> The parcel ships free. Under ₫200,000 she would choose: ship for ₫15,000 or cancel.',
-  try1:'Cancel the face-wash order, then pass the cut-off: the parcel is under ₫200,000, so she chooses to ship for ₫15,000 or cancel.',
-  try2:'Scenario 2 of the auto demo plays that path end to end.',
-  rules:'<code>parcel value = item prices of all orders in it</code><br><code>at checkout: shipping = 0</code><br><code>at cut-off: value ≥ 200,000 → free</code><br><code>otherwise → ship for 15,000 or cancel</code><br>Waiting up to 5 days earns a lower fee than the standard ₫23,000. Vouchers never lower the parcel value.',
-  bPhase:'Parcel status', ph_open:'Collecting', ph_decide:'Needs decision', ph_settled:'Shipped', ph_delivered:'Delivered', ph_void:'Cancelled',
-  bPaid:'Shipping paid', bDue:'Shipping at cut-off',
-  stRowSub:'Wait up to 5 days for one parcel · free from ₫200,000, ₫15,000 otherwise',
-  hintPaid:'Shipping ~<b>{fee}</b> ({pct}% of items). Can wait a few days? One parcel: free from ₫200,000, otherwise ₫15,000',
-  noteNew:'₫0 now. Free if your parcel reaches ₫200,000 by {cut}. Otherwise you choose: ship for {fee} or cancel.',
-  noteFree:'Free shipping: the parcel is over ₫200,000.', noteUnder:'If it stays under ₫200,000: ship for {fee} or cancel.',
-  noteJoin:'Ships with order #{n} · parcel {val}.',
-  cutLine:'Cut-off {cut}. Free from ₫200,000; under that, ship for {fee} or cancel.',
-  stSheetSub:'Pick a delivery day within 5 days. Orders placed until the cut-off ship together.',
-  pReached:'Parcel passed ₫200,000: shipping is free',
-  meterCap:'Order what you need before {cut}. If it stays under ₫200,000, you choose: ship for {fee} or cancel.',
-  bFreeH:'Free shipping unlocked · arrives {day}', bPackedPaid:'Shipped for {fee} instead of ₫23,000 per order', bPackedFree:'Free shipping: parcel over ₫200,000',
-  shipFreeLbl:'Free', shipUnderLbl:'{fee} or cancel', shipDecideLbl:'Your choice', tShipEnd:'Shipping at cut-off', tShipFinal:'Shipping charged',
-  bDecideH:'Your parcel stayed under ₫200,000', bDecideP:'Parcel value {v}. Because you waited, shipping is {fee} instead of {std}.',
-  decBody:'Nothing else was added before the cut-off. Because you waited, you can ship it for {fee} instead of {std}, or cancel and get a full refund.',
-  decStd:'Standard shipping', decNow:'Shipping Together rate', decShip:'Ship for {fee}', decCancel:'Cancel order',
-  decShipDone:'{fee} shipping charged · parcel on the way', decCancelDone:'Orders cancelled · full refund to ShopeePay',
-  decideFirst:'Choose to ship or cancel first', noOpen:'No parcel is collecting orders', settledFree:'Cut-off passed · parcel ships free',
-  cxDrop:'Your parcel drops below ₫200,000. At the cut-off you choose: ship for {fee} or cancel.',
-  how1:'Pick a delivery day within 5 days at checkout. You pay for the items now; shipping is ₫0 for now.',
-  how2:'Anything you order before the cut-off (the night before delivery) goes in the same parcel.',
-  how3:'Parcel worth ₫200,000 or more: free shipping.',
-  how4:'Under ₫200,000 at the cut-off: ship it for ₫15,000 instead of ₫23,000, or cancel for a full refund. Nobody asks you to buy more.',
-  d6:'Shipping ₫0 now. If the parcel reaches ₫200,000 by Saturday 23:59, it ships free.',
-  d8:'Three days later: Friday morning.', d12:'My purchases: the parcel passed ₫200,000, so shipping is free.',
-  d13:'The Saturday 23:59 cut-off passes. The parcel ships free.', d15:'Two real needs, one parcel, ₫0 shipping instead of ₫46,000.',
-  e1:'Scenario 2: Linh orders only the shampoo and picks Sunday delivery.', e2:'Shipping is ₫0 now.',
-  e3:'Nothing else comes up. Fast-forward past the Saturday cut-off.',
-  e4:'The parcel stayed at ₫59,000. Because she waited, shipping is ₫15,000 instead of ₫23,000. She could also cancel.',
-  e5:'She still needs the shampoo, so she ships it for ₫15,000.',
-  e6:'Sunday: it arrives. She paid ₫8,000 less for shipping and was never pushed to buy more.',
-  demoPlay:'Demo 1 · parcel reaches ₫200k', demoPlay2:'Demo 2 · parcel stays under ₫200k'
-});
-Object.assign(T.vi, {
-  s4:'<b>Đặt hàng.</b> Phí ship ₫0 lúc này, tính khi chốt đơn.',
-  s5:'<b>Ba ngày sau.</b> Tua tới sáng thứ Sáu.', s5b:'Tua tới thứ Sáu',
-  s7:'<b>Mở Đơn mua.</b> Kiện đã vượt ₫200.000 nên được freeship.',
-  s8:'<b>Chốt đơn 23:59 thứ Bảy.</b> Kiện giao miễn phí. Nếu dưới ₫200.000, Linh chọn: giao với ₫15.000 hoặc hủy.',
-  try1:'Hủy đơn sữa rửa mặt rồi qua giờ chốt: kiện dưới ₫200.000, Linh chọn giao với ₫15.000 hoặc hủy.',
-  try2:'Kịch bản 2 của demo tự động chạy trọn nhánh này.',
-  rules:'<code>giá trị kiện = tổng giá sản phẩm các đơn trong kiện</code><br><code>khi thanh toán: phí ship = 0</code><br><code>khi chốt: giá trị ≥ 200.000 → miễn phí</code><br><code>nếu không → giao với 15.000 hoặc hủy</code><br>Chờ tối đa 5 ngày được phí thấp hơn mức tiêu chuẩn ₫23.000. Voucher không làm giảm giá trị kiện.',
-  bPhase:'Trạng thái kiện', ph_open:'Đang gom', ph_decide:'Chờ quyết định', ph_settled:'Đang giao', ph_delivered:'Đã giao', ph_void:'Đã hủy',
-  bPaid:'Phí ship đã trả', bDue:'Phí ship khi chốt',
-  stRowSub:'Chờ tối đa 5 ngày, giao một kiện · miễn phí từ ₫200.000, nếu không ₫15.000',
-  hintPaid:'Phí ship ~<b>{fee}</b> ({pct}% giá trị hàng). Chờ được vài ngày? Một kiện: miễn phí từ ₫200.000, nếu không ₫15.000',
-  noteNew:'₫0 lúc này. Miễn phí nếu kiện đạt ₫200.000 trước {cut}. Nếu không, bạn chọn: giao với {fee} hoặc hủy.',
-  noteFree:'Miễn phí vận chuyển: kiện trên ₫200.000.', noteUnder:'Nếu vẫn dưới ₫200.000: giao với {fee} hoặc hủy.',
-  noteJoin:'Đi cùng đơn #{n} · kiện {val}.',
-  cutLine:'Chốt đơn {cut}. Miễn phí từ ₫200.000; dưới mức đó, giao với {fee} hoặc hủy.',
-  stSheetSub:'Chọn ngày nhận trong vòng 5 ngày. Các đơn đặt trước giờ chốt giao chung.',
-  pReached:'Kiện đã vượt ₫200.000: miễn phí vận chuyển',
-  meterCap:'Cần gì thì đặt trước {cut}. Nếu vẫn dưới ₫200.000, bạn chọn: giao với {fee} hoặc hủy.',
-  bFreeH:'Đã được miễn phí ship · giao {day}', bPackedPaid:'Giao với {fee} thay vì ₫23.000 mỗi đơn', bPackedFree:'Miễn phí vận chuyển: kiện trên ₫200.000',
-  shipFreeLbl:'Miễn phí', shipUnderLbl:'{fee} hoặc hủy', shipDecideLbl:'Bạn chọn', tShipEnd:'Phí ship khi chốt', tShipFinal:'Phí ship đã tính',
-  bDecideH:'Kiện của bạn chưa đạt ₫200.000', bDecideP:'Giá trị kiện {v}. Vì bạn đã chờ, phí ship chỉ {fee} thay vì {std}.',
-  decBody:'Không có đơn nào thêm trước giờ chốt. Vì bạn đã chờ, bạn có thể giao với {fee} thay vì {std}, hoặc hủy và được hoàn tiền toàn bộ.',
-  decStd:'Phí giao tiêu chuẩn', decNow:'Phí Gom đơn ship cùng', decShip:'Giao với {fee}', decCancel:'Hủy đơn',
-  decShipDone:'Đã tính {fee} phí ship · kiện đang giao', decCancelDone:'Đã hủy đơn · hoàn toàn bộ về ShopeePay',
-  decideFirst:'Hãy chọn giao hoặc hủy trước', noOpen:'Chưa có kiện đang gom', settledFree:'Đã chốt đơn · kiện được miễn phí ship',
-  cxDrop:'Kiện sẽ xuống dưới ₫200.000. Khi chốt đơn, bạn chọn: giao với {fee} hoặc hủy.',
-  how1:'Chọn ngày nhận trong vòng 5 ngày khi thanh toán. Bạn trả tiền hàng ngay; phí ship tạm thời ₫0.',
-  how2:'Mọi đơn đặt trước giờ chốt (tối hôm trước ngày giao) đi chung một kiện.',
-  how3:'Kiện từ ₫200.000: miễn phí vận chuyển.',
-  how4:'Dưới ₫200.000 khi chốt: giao với ₫15.000 thay vì ₫23.000, hoặc hủy và được hoàn tiền toàn bộ. Không ai bắt bạn mua thêm.',
-  d6:'Phí ship ₫0 lúc này. Nếu kiện đạt ₫200.000 trước 23:59 thứ Bảy, kiện được miễn phí.',
-  d8:'Ba ngày sau: sáng thứ Sáu.', d12:'Đơn mua: kiện đã vượt ₫200.000 nên được miễn phí ship.',
-  d13:'Qua giờ chốt 23:59 thứ Bảy. Kiện được giao miễn phí.', d15:'Hai nhu cầu thật, một kiện, phí ship ₫0 thay vì ₫46.000.',
-  e1:'Kịch bản 2: Linh chỉ đặt dầu gội và chọn nhận Chủ nhật.', e2:'Phí ship ₫0 lúc này.',
-  e3:'Không phát sinh nhu cầu nào khác. Tua qua giờ chốt thứ Bảy.',
-  e4:'Kiện vẫn ₫59.000. Vì đã chờ, phí ship chỉ ₫15.000 thay vì ₫23.000. Linh cũng có thể hủy.',
-  e5:'Linh vẫn cần dầu gội nên chọn giao với ₫15.000.',
-  e6:'Chủ nhật: nhận hàng. Linh trả ít hơn ₫8.000 phí ship và không bị ép mua thêm.',
-  demoPlay:'Demo 1 · kiện đạt ₫200k', demoPlay2:'Demo 2 · kiện dưới ₫200k'
-});
 function t(k, vars){ let s = (T[state.lang][k] ?? T.en[k] ?? k); if(vars) for(const [a,b] of Object.entries(vars)) s = s.split('{'+a+'}').join(b); return s; }
 
 /* ============ helpers ============ */
@@ -834,102 +775,82 @@ const numFmt = n => Math.round(n).toLocaleString(state.lang==='vi' ? 'de-DE' : '
 const vnd = n => '₫' + numFmt(n);
 const priceH = (n, cls='') => `<span class="price ${cls}"><span class="cur">₫</span>${numFmt(n)}</span>`;
 const DOW = {en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], vi:['CN','T2','T3','T4','T5','T6','T7']};
-const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const pad = n => String(n).padStart(2,'0');
-function fd(d){ return state.lang==='vi' ? `${DOW.vi[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}` : `${DOW.en[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; }
 function ftm(d){ return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-function fcut(d){ return `${fd(d)}, ${ftm(d)}`; }
-const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
-const dayStart = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-function cutoffFor(delivery){ const c = addDays(delivery,-1); c.setHours(23,59,0,0); return c; }
-function nextDow(dow, from){ for(let i=2;i<=8;i++){ const d = dayStart(addDays(from,i)); if(d.getDay()===dow) return d; } }
-function dayOptions(){ // Sat, Sun, Mon
-  return [6,0,1].map(dow => { const d = nextDow(dow, state.now); const diff = Math.round((d - dayStart(state.now))/864e5); return {dow, date:d, cut:cutoffFor(d), ok: diff<=HOLD_DAYS}; });
-}
+function fdt(d){ return state.lang==='vi' ? `${ftm(d)} ${DOW.vi[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}` : `${ftm(d)} ${DOW.en[d.getDay()]} ${d.getDate()} Dec`; }
+const addH = (d,h) => new Date(d.getTime() + h*36e5);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const round1k = n => Math.round(n/1000)*1000;
+const hubOf = pid => SHOPS[PRODUCTS[pid].shop].hub;
+const hubName = h => HUBS[h][state.lang];
 
 const I = {
  back:'<path d="M15 5l-7 7 7 7"/>', chev:'<path d="M9 6l6 6-6 6"/>',
  cart:'<path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
  share:'<path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
- more:'<circle cx="5.5" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="18.5" cy="12" r=".9"/>',
  chat:'<path d="M4 5h16v11H9.5L5 19.5V16H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
  truck:'<path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.2v3.3h-7"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>',
  pkg:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9M8 5.3l8 4.4"/>',
- clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
- info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
- check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
- loc:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>', loc:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
  ticket:'<path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.2M14.5 11.4v1.2M14.5 15.3v1.2"/>',
  wallet:'<path d="M4 7.5h15.5a.5.5 0 0 1 .5.5v10.5a.5.5 0 0 1-.5.5H5a1 1 0 0 1-1-1V6.5A1.5 1.5 0 0 1 5.5 5H17"/><path d="M16 13.5h.01"/>',
- cash:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.5"/>',
- card:'<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h3"/>',
- store:'<path d="M4 9.5L5.5 4h13L20 9.5M4 9.5h16V20H4zM9.5 20v-5h5v5"/>',
- refund:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/><path d="M12 8.5v7M14 10h-3a1.3 1.3 0 0 0 0 2.6h2a1.3 1.3 0 0 1 0 2.6h-3"/>',
- cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ store:'<path d="M4 9.5L5.5 4h13L20 9.5M4 9.5h16V20H4zM9.5 20v-5h5v5"/>', shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
- search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
- bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
- fwd:'<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>', reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/>',
- doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/>', homeI:'<path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/>',
+ live:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>', mallI:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+ reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/>', play:'<path d="M8 5.5v13l11-6.5z"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+ trip:'<path d="M3 17h2.5M8.5 17H14M17 17h1.5a1 1 0 0 0 1-1v-3.5L17 9h-4V6H4a1 1 0 0 0-1 1v9"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="15.5" cy="17.5" r="1.6"/><path d="M6 10h4M6 12.5h3"/>'
 };
 const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
-
 function art(pid){
   const p = PRODUCTS[pid];
-  return `<img src="${p.img}" alt="${esc(p.name[state.lang])}" loading="lazy" decoding="async">`;
+  if(p.img) return `<img src="${p.img}" alt="${esc(p.name[state.lang])}" loading="lazy" decoding="async">`;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(p.name[state.lang])}"><rect width="100" height="100" fill="#EFE8DF"/><rect x="28" y="16" width="46" height="66" rx="4" fill="${p.art}"/><rect x="28" y="16" width="7" height="66" fill="rgba(0,0,0,.18)"/><rect x="44" y="30" width="22" height="3" rx="1.5" fill="rgba(255,255,255,.55)"/><circle cx="70" cy="50" r="3" fill="#D9C2A3"/></svg>`;
 }
 
 /* ============ state ============ */
 let state;
-function freshState(lang='en', annotate=false){
-  return {lang, annotate, now:START(), stack:[{v:'pdp', pid:'p1'}], cart:[{pid:'p3', qty:1, on:false}],
-    co:null, orders:[], bundle:null, events:[], spay:250000, editCart:false, sheet:null, ordTab:'bundle', seq:0,
-    flags:{coOpened:false, ff:false, searched:false, viewedAfter2:false}};
+const DEFAULT_LANG = document.documentElement.lang==='vi' ? 'vi' : 'en';
+function freshState(lang=DEFAULT_LANG, annotate=false){
+  return {lang, annotate, now:START(), stack:[{v:'home'}],
+    cart:[{pid:'p2', qty:1, on:false, ago:'ago2'}, {pid:'p3', qty:1, on:false, ago:'ago5'}, {pid:'p4', qty:1, on:false, ago:'ago5'}],
+    co:null, orders:[], trips:{}, oldTrips:[], events:[], spay:300000, sheet:null, popAt:null, seq:0,
+    flags:{added:false, cart:false, bingo:false, placed1:false, buyAlone:false, popped:false}, m:{view:0, tick:0, free:0, fromGroup:0, popShow:0, popOk:0}};
 }
 state = freshState();
-
 function log(name, props={}){ state.events.unshift({at:new Date(state.now), name, props}); if(state.events.length>40) state.events.pop(); }
 
-/* ============ bundle math ============ */
-function bundleOpen(){ const b = state.bundle; return b && b.phase==='open' && state.now <= b.cut ? b : null; }
-function bOrders(b=state.bundle){ return b ? state.orders.filter(o => o.bundle===b.id && !o.cx) : []; }
-function bStats(b=state.bundle){
-  const os = bOrders(b); const value = os.reduce((s,o)=>s+o.merch,0);
-  const free = value>=FREE;
-  const paid = os.reduce((s,o)=>s+o.ship,0);
-  return {os, value, free, paid, stdFees:os.reduce((s,o)=>s+o.stdFee,0)};
-}
-
-/* ============ checkout math ============ */
+/* ============ shipping math ============ */
+function tierOf(v){ let tr = TIERS[0]; for(const x of TIERS) if(v>=x.min) tr = x; return tr; }
+function nextTier(v){ return TIERS.find(x => x.min > v) || null; }
+function tierFee(v){ return round1k(FEE * (1 - tierOf(v).off)); }
+function stdFee(lines){ const by = {}; lines.forEach(l => by[l.p.shop]=(by[l.p.shop]||0)+l.sub); return Object.values(by).reduce((s,v)=>s+(v>=FREE?0:FEE),0); }
 function lines(items){ return items.map(it => ({...it, p:PRODUCTS[it.pid], sub:PRODUCTS[it.pid].price*it.qty})); }
-function stdFeeOf(items){ // per shop
-  const by = {}; lines(items).forEach(l => by[l.p.shop]=(by[l.p.shop]||0)+l.sub);
-  return Object.values(by).reduce((s,v)=>s+(v>=FREE?0:FEE),0);
-}
-function calc(co){
-  const L = lines(co.items); const merch = L.reduce((s,l)=>s+l.sub,0);
-  const byShop = {}; L.forEach(l => byShop[l.p.shop]=(byShop[l.p.shop]||0)+l.sub);
-  let shopDisc = 0; for(const [sid,v] of Object.entries(byShop)){ const sv = SHOPS[sid].voucher; if(sv && v>=sv.min) shopDisc += sv.off; }
-  const join = co.ship==='together' && bundleOpen();
-  let ship;
-  if(co.ship==='standard') ship = stdFeeOf(co.items);
-  else ship = 0; // Shipping Together: nothing charged at checkout
-  const projected = co.ship==='together' ? (join ? bStats().value : 0) + merch : merch;
-  const pctOk = merch >= VOUCHERS.pct10.min;
-  const fsOk = merch >= VOUCHERS.fs15.min && ship>0;
-  const vDisc = co.pv==='pct10' && pctOk ? Math.min(VOUCHERS.pct10.cap, Math.round(merch*VOUCHERS.pct10.pct/1000)*1000) : 0;
-  const sDisc = co.pv==='fs15' && fsOk ? Math.min(VOUCHERS.fs15.cap, ship) : 0;
-  const stdShip = stdFeeOf(co.items);
-  const total = merch - shopDisc - vDisc + ship - sDisc;
-  return {L, merch, shopDisc, ship, sDisc, vDisc, total, join, pctOk, fsOk, stdShip, items:L.reduce((s,l)=>s+l.qty,0),
-    projected, saved: shopDisc + vDisc + sDisc + (co.ship==='standard' ? 0 : (projected>=FREE ? stdShip : 0))};
-}
-function normalizeVoucher(silent){
-  const co = state.co; if(!co || !co.pv) return;
-  const c = calc(co);
-  if((co.pv==='pct10' && !c.pctOk) || (co.pv==='fs15' && !c.fsOk)){ co.pv = null; if(!silent) toast(t('vRemoved')); }
+function openTrip(hub){ const tr = state.trips[hub]; return tr && state.now < tr.until ? tr : null; }
+function tripValue(tr){ return state.orders.filter(o => o.trip===tr.id && !o.cx).reduce((s,o)=>s+o.merch,0); }
+function tripOrders(tr){ return state.orders.filter(o => o.trip===tr.id && !o.cx); }
+
+/* per-hub shipping for a set of items being checked out */
+function shipFor(items, voucher){
+  const L = lines(items); const merch = L.reduce((s,l)=>s+l.sub,0);
+  const hubs = {}; L.forEach(l => { const h = SHOPS[l.p.shop].hub; (hubs[h] = hubs[h] || []).push(l); });
+  let ship = 0, refund = 0, std = 0; const parts = [];
+  for(const [h, hl] of Object.entries(hubs)){
+    const hv = hl.reduce((s,l)=>s+l.sub,0); const hstd = stdFee(hl); std += hstd;
+    const tr = openTrip(h); const prior = tr ? tripValue(tr) : 0; const priorPaid = tr ? tr.paid : 0;
+    const count = hl.reduce((s,l)=>s+l.qty,0) + (tr ? tripOrders(tr).length : 0);
+    if(count >= 2){
+      const combined = hv + prior; const fee = tierFee(combined);
+      const pay = Math.max(0, fee - priorPaid); const back = Math.max(0, priorPaid - fee);
+      ship += pay; refund += back; parts.push({hub:h, gom:true, combined, prior, fee, pay, back, std:hstd, n:count});
+    } else { ship += hstd; parts.push({hub:h, gom:false, fee:hstd, pay:hstd, std:hstd, n:count}); }
+  }
+  let vDisc = 0;
+  if(voucher==='pop'){ const cap = Math.max(POP_FLOOR, round1k(merch*POP_RATIO)); vDisc = Math.max(0, ship - cap); }
+  return {L, merch, ship, vDisc, refund, std, parts, net: ship - vDisc, total: merch + ship - vDisc - refund};
 }
 
 /* ============ navigation ============ */
@@ -937,10 +858,8 @@ const top_ = () => state.stack[state.stack.length-1];
 function go(v, extra={}){ state.stack.push({v, ...extra}); closeSheet(true); render(); }
 function back(){ if(state.stack.length>1) state.stack.pop(); closeSheet(true); render(); }
 function resetTo(v, extra={}){ state.stack=[{v,...extra}]; closeSheet(true); render(); }
-
-/* ============ toast & sheet ============ */
 let toastT;
-function toast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('on'), 2000); }
+function toast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('on'), 2200); }
 function openSheet(name, data={}){ state.sheet = {name, ...data}; renderSheet(); }
 function closeSheet(silent){ state.sheet = null; if(!silent) renderSheet(); }
 
@@ -952,625 +871,388 @@ function statusBar(light){
 }
 const cartCount = () => state.cart.reduce((s,c)=>s+c.qty,0);
 
+function vHome(){
+  const tiles = ['p1','p2','p4','p3'].map(pid => { const p = PRODUCTS[pid];
+    return `<button class="tile" data-act="openPdp" data-pid="${pid}" data-coach="tile-${pid}"><div class="ti">${art(pid)}</div><div class="tn">${SHOPS[p.shop].badge==='mall'?'<span class="mall">Mall</span>':''}${esc(p.name[state.lang])}</div><div class="tp">${priceH(p.price)}<small>${t('sold')} ${p.sold}</small></div></button>`; }).join('');
+  return `<div class="view">
+   <div class="home-top"><div class="sbox">${ic('search')}<span>${t('search')}</span></div><button class="ib" data-act="openCart" aria-label="${t('cartT')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button><button class="ib" aria-label="${t('chat')}">${ic('chat')}</button></div>
+   <div class="body">
+    <button class="hbanner" data-act="info" data-new="${t('gomTag')}" style="width:calc(100% - 20px);text-align:left"><div><b>${t('bannerH')}</b><p>${t('bannerP')}</p></div><span class="ico">${ic('trip')}</span></button>
+    <div class="hsec">${t('forYou').toUpperCase()}</div>
+    <div class="hgrid">${tiles}</div>
+   </div>
+   <nav class="tabbar"><button class="on">${ic('homeI')}${t('home')}</button><button>${ic('mallI')}${t('mall')}</button><button>${ic('live')}${t('live')}</button><button>${ic('bell')}${t('notif')}</button><button data-act="toOrders">${ic('user')}${t('me')}</button></nav>
+  </div>`;
+}
+
 function vPDP(pid){
-  const p = PRODUCTS[pid], sh = SHOPS[p.shop], b = bundleOpen();
-  const d = dayOptions().find(o=>o.dow===0) ;
-  const stdA = addDays(state.now,2), stdB = addDays(state.now,3);
-  const fee = p.price>=FREE?0:FEE;
-  const pct = Math.round((1-p.price/p.orig)*100);
-  const stBlock = b
-    ? `<button class="ship st-row" data-act="stInfo" data-new="Shipping Together">${ic('pkg')}<div><div class="ln">${t('stRowJoin',{day:fd(b.delivery)})}</div><div class="sub"><span class="tl">${t('shipFee')} ${vnd(0)}</span> · ${t('stRowJoinSub',{cut:fcut(b.cut)})}</div></div>${ic('chev','chev')}</button>`
-    : `<button class="ship st-row" data-act="stInfo" data-new="Shipping Together">${ic('pkg')}<div><div class="ln">${t('stRow',{day:fd(d.date)})}</div><div class="sub">${t('stRowSub')}</div></div>${ic('chev','chev')}</button>`;
-  const allin = '';
-  return `<div class="view" style="position:relative">
-   <div class="pdp-top"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button>
-    <div class="grp"><button class="ib" aria-label="Share">${ic('share')}</button><button class="ib" data-act="openCart" data-coach="cart-icon" aria-label="${t('cart')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button><button class="ib" aria-label="More">${ic('more')}</button></div></div>
+  const p = PRODUCTS[pid], sh = SHOPS[p.shop], hub = sh.hub; const off = Math.round((1-p.price/p.orig)*100);
+  const stars = Array(5).fill(STAR).join('');
+  const tr = openTrip(hub);
+  return `<div class="view">
+   <div class="pdp-top"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="grp"><button class="ib" aria-label="Share">${ic('share')}</button><button class="ib" data-act="openCart" aria-label="${t('cartT')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button></div></div>
    <div class="body">
     <div class="hero">${art(pid)}<span class="pager">1/5</span></div>
     <div class="card">
-     <div class="price-row">${priceH(p.price,'xl')}<span class="strike">${vnd(p.orig)}</span><span class="disc">-${pct}%</span><span class="sold">${p.sold} ${t('sold')}</span></div>
-     <div class="pname">${sh.badge==='mall'?'<span class="mall">Mall</span>':'<span class="fav">'+t('fav')+'</span>'}${esc(p.name[state.lang])}</div>
-     <div class="rating"><span class="stars">${STAR.repeat(5)}</span><b style="color:var(--ink)">${p.rating}</b><span>· ${p.reviews} ${t('ratings')}</span></div>
-     ${sh.voucher?`<div class="vrow"><span class="lbl">${t('shopVouchers')}</span><span class="chip-v">${t('off')} ₫5k</span></div>`:''}
-     <div class="ship">${ic('truck')}<div><div class="ln">${t('receive')} ${fd(stdA)} – ${fd(stdB)}</div><div class="sub" data-new="All-in price">${t('shipTotal',{fee:vnd(fee),tot:vnd(p.price+fee)})}</div></div>${ic('chev','chev')}</div>
-     ${stBlock}
-     ${allin}
+     <div class="price-row">${priceH(p.price,'xl')}<span class="strike">${vnd(p.orig)}</span><span class="disc">-${off}%</span><span class="sold">${t('sold')} ${p.sold}</span></div>
+     <div class="pname">${sh.badge==='mall'?'<span class="mall">Mall</span>':'<span class="fav">'+(state.lang==='vi'?'Yêu thích':'Preferred')+'</span>'}${esc(p.name[state.lang])}</div>
+     <div class="rating"><span class="stars">${stars}</span>${p.rating} · ${p.reviews} ${t('ratings')}</div>
+     <div class="ship" data-new="${t('gomTag')}">${ic('truck')}<div><div class="ln">${t('shipLine',{fee:vnd(FEE)})}</div><div class="sub">${t('shipFrom',{hub:hubName(hub)})}${tr?' · '+t('tripUntil',{t:fdt(tr.until)}):''}</div></div><button class="lnk" data-act="info">${t('how')}</button></div>
+     <div class="vrow"><span class="lbl">${t('guarantee')}</span>${ic('shield')}<span style="color:var(--ink-2)">${t('guaranteeSub')}</span></div>
     </div>
     <div class="gap"></div>
-    <div class="card shoprow"><span class="avatar" style="background:${sh.color}">${sh.init}</span><div><div class="nm">${sh.name}</div><div class="meta">${t('online')}</div></div><button class="btn-o">${t('viewShop')}</button></div>
+    <div class="card shoprow"><span class="avatar" style="background:#8A7560">${esc(sh.name.slice(0,2).toUpperCase())}</span><div><div class="nm">${esc(sh.name)}</div><div class="meta">${hubName(hub)}</div></div><button class="btn-o">${t('shopView')}</button></div>
     <div class="gap"></div>
-    <div class="card desc"><h3>${t('details')}</h3>${esc(p.desc[state.lang])}</div>
-    <div style="height:12px"></div>
+    <div class="card desc"><h3>${t('descH')}</h3>${esc(p.desc[state.lang]||p.name[state.lang])}</div>
+    <div style="height:20px"></div>
    </div>
-   <div class="bar" style="padding-bottom:22px;background:#00BFA5"><div class="pdp-bar">
-    <button class="ic" aria-label="${t('chat')}">${ic('chat')}<span>${t('chat')}</span></button>
-    <button class="ic" data-act="sheetAdd" data-pid="${pid}" data-mode="cart" data-coach="add">${ic('cart')}<span>${t('addCart')}</span></button>
-    <button class="buy" data-act="sheetAdd" data-pid="${pid}" data-mode="buy" data-coach="buy">${t('buyNow')}</button>
-   </div></div></div>`;
+   <div class="bar"><div class="pdp-bar"><button class="ic">${ic('chat')}<span>${t('chat')}</span></button><button class="ic" data-act="sheetAdd" data-pid="${pid}" data-mode="cart" data-coach="add">${ic('cart')}<span>${t('addCart')}</span></button><button class="buy" data-act="sheetAdd" data-pid="${pid}" data-mode="buy" data-coach="buy">${t('buyNow')}</button></div></div>
+  </div>`;
+}
+
+/* group progress block for a set of picked lines in one hub */
+function gomBar(value, n, prior=0){
+  const v = value + prior; const tr = tierOf(v); const nx = nextTier(v);
+  const pct = Math.min(100, v/FREE*100);
+  const marks = TIERS.filter(x=>x.min>0).map(x => `<span class="mk ${v>=x.min?'hit':''}" style="left:calc(${x.min/FREE*100}% - 1px)"></span>`).join('');
+  const ticks = [{min:0,lbl:'₫0'}].concat(TIERS.filter(x=>x.min>0).map(x=>({min:x.min, lbl:x.off===1?t('freeTxt'):'−'+Math.round(x.off*100)+'%'})))
+    .map((x,i,a) => `<span class="${v>=x.min && x.min>0?'hit':''}" style="left:${x.min/FREE*100}%">${i===0?'':x.lbl}</span>`).join('');
+  let msg;
+  if(n < 2) msg = `<div class="gom-msg">${t('gomOne')}</div>`;
+  else if(v >= FREE) msg = `<div class="bingo">${ic('check')}${t('bingo')}</div>`;
+  else msg = `<div class="gom-msg">${nx.off===1 ? t('gomNeed',{v:vnd(nx.min - v)}) : t('gomNeedTier',{v:vnd(nx.min - v), p:Math.round(nx.off*100)})}</div>`;
+  return `<div class="gom-bar"><div class="gl"><span>${t('gomPick')}</span><b>${vnd(v)}</b></div><div class="gtrack"><i style="width:${pct}%"></i>${marks}</div><div class="gticks">${ticks}</div>${msg}</div>`;
+}
+
+function itemRow(c, i){
+  const p = PRODUCTS[c.pid];
+  return `<div class="item"><button class="cb ${c.on?'on':''}" data-act="cb" data-i="${i}" data-cb="${c.pid}" role="checkbox" aria-checked="${c.on}" aria-label="${esc(p.name[state.lang])}">${c.on?ic('check'):''}</button>
+    <div class="thumb">${art(c.pid)}</div>
+    <div><div class="n">${esc(p.name[state.lang])}</div><span class="var">${esc(p.variant[state.lang])}</span>
+     <div class="ir">${priceH(p.price)}<span class="qty"><button data-act="qty" data-i="${i}" data-d="-1" ${c.qty<=1?'disabled':''} aria-label="−">${ic('minus')}</button><span class="num">${c.qty}</span><button data-act="qty" data-i="${i}" data-d="1" aria-label="+">${ic('plus')}</button></span></div>
+     <div class="shopln">${SHOPS[p.shop].badge==='mall'?'<span class="mall">Mall</span>':''}${esc(SHOPS[p.shop].name)} · <span class="ago">${t(c.ago)}</span></div></div></div>`;
 }
 
 function vCart(){
-  const sel = state.cart.filter(c=>c.on); const selItems = sel.map(c=>({pid:c.pid,qty:c.qty}));
-  const L = lines(selItems); const sub = L.reduce((s,l)=>s+l.sub,0); const fee = stdFeeOf(selItems);
-  const b = bundleOpen(); const d = dayOptions().find(o=>o.dow===0);
-  const groups = {}; state.cart.forEach((c,i)=>{ const s = PRODUCTS[c.pid].shop; (groups[s]=groups[s]||[]).push({...c,i}); });
+  const byHub = {}; state.cart.forEach((c,i) => { (byHub[hubOf(c.pid)] = byHub[hubOf(c.pid)] || []).push({c,i}); });
   let html = '';
-  for(const [sid, items] of Object.entries(groups)){
-    const sh = SHOPS[sid]; const allOn = items.every(x=>x.on);
-    html += `<div class="card" style="margin-bottom:8px"><div class="shop-h"><button class="cb ${allOn?'on':''}" data-act="cbShop" data-sid="${sid}" role="checkbox" aria-checked="${allOn}" aria-label="${sh.name}">${allOn?ic('check'):''}</button>${sh.badge==='mall'?'<span class="mall">Mall</span>':'<span class="fav">'+t('fav')+'</span>'}${sh.name}${ic('chev','chev')}</div>`;
-    items.forEach(x => { const p = PRODUCTS[x.pid];
-      html += `<div class="item"><button class="cb ${x.on?'on':''}" data-act="cbItem" data-i="${x.i}" role="checkbox" aria-checked="${x.on}" aria-label="${esc(p.name[state.lang])}" style="margin-top:31px">${x.on?ic('check'):''}</button>
-       <div class="thumb">${art(x.pid)}</div>
-       <div><div class="n">${esc(p.name[state.lang])}</div><span class="var">${t('variant')}: ${p.variant[state.lang]} ${ic('chev')}</span>
-        <div class="ir"><span>${priceH(p.price)} <span class="strike">${vnd(p.orig)}</span></span>
-        ${state.editCart?`<button class="del" data-act="delItem" data-i="${x.i}">${t('del')}</button>`:`<span class="qty"><button data-act="qty" data-i="${x.i}" data-d="-1" ${x.qty<=1?'disabled':''} aria-label="−">${ic('minus')}</button><span class="num">${x.qty}</span><button data-act="qty" data-i="${x.i}" data-d="1" aria-label="+">${ic('plus')}</button></span>`}</div></div></div>`; });
-    if(sh.voucher) html += `<div class="svrow">${ic('ticket')}<span>${t('shopV')}</span><span class="r">${ic('chev','chev')}</span></div>`;
-    html += `<div class="svrow teal">${ic('truck')}<span>${t('freeFrom')}</span></div></div>`;
+  for(const [h, rows] of Object.entries(byHub)){
+    const tr = openTrip(h);
+    const canGom = rows.length >= 2 || (tr && rows.length >= 1);
+    if(canGom){
+      const picked = rows.filter(r=>r.c.on); const val = picked.reduce((s,r)=>s+PRODUCTS[r.c.pid].price*r.c.qty,0);
+      const n = picked.reduce((s,r)=>s+r.c.qty,0) + (tr ? tripOrders(tr).length : 0);
+      html += `<section class="gom" data-new="${t('gomTag')}"><div class="gom-h"><span class="tg">${ic('trip')}${t('gomTag')}</span><span class="hb">${t('gomHub',{hub:hubName(h)})}</span><button class="inf" data-act="info">${t('how')}</button></div>
+        ${gomBar(val, n, tr ? tripValue(tr) : 0)}
+        ${rows.map(r=>itemRow(r.c, r.i)).join('')}
+        <div class="gom-win">${ic('clock')}<span>${tr ? t('gomWinOpen',{t:fdt(tr.until)}) : t('gomWin',{t:fdt(addH(state.now, WIN_H))})}</span></div></section>`;
+    } else {
+      html += `<section class="nogom"><div class="ng-h">${ic('loc')}${t('otherHub',{hub:hubName(h)})}</div>${rows.map(r=>itemRow(r.c, r.i)).join('')}</section>`;
+    }
   }
-  let hint = '';
-  if(sub>0){
-    if(b) hint = `<button class="cart-tip" data-act="stInfo" data-new="Shipping cost up front">${ic('pkg')}<span>${t('hintJoin',{day:fd(b.delivery)})}</span>${ic('chev','chev')}</button>`;
-    else if(fee>0) hint = `<button class="cart-tip" data-act="stInfo" data-new="Shipping cost up front">${ic('truck')}<span>${t('hintPaid',{fee:vnd(fee),pct:Math.round(fee/sub*100)})}</span>${ic('chev','chev')}</button>`;
-    else hint = `<div class="cart-tip">${ic('truck')}<span>${t('hintFree')}</span></div>`;
-  }
-  const allOn = state.cart.length && state.cart.every(c=>c.on);
-  const body = state.cart.length ? html : `<div class="empty">${ic('cart')}<div>${t('emptyO')}</div></div>`;
-  return `<div class="view"><div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('cart')} <small>(${cartCount()})</small></div><button class="hdr-link" data-act="editCart">${state.editCart?t('done'):t('edit')}</button></div>
-   <div class="body" style="padding-top:8px">${body}</div>
-   ${hint}
-   <div class="bar"><div class="cart-bar"><button class="all" data-act="cbAll"><span class="cb ${allOn?'on':''}" role="checkbox" aria-checked="${!!allOn}">${allOn?ic('check'):''}</span>${t('all')}</button>
-    <div class="tot">${t('total')} ${priceH(sub)}<br><span>${t('shipLater')}</span></div>
-    <button class="cta" data-act="toCheckout" data-coach="cart-checkout" ${sel.length?'':'aria-disabled="true"'}>${t('checkout')} (${sel.reduce((s,c)=>s+c.qty,0)})</button></div></div></div>`;
+  const sel = state.cart.filter(c=>c.on);
+  const s = sel.length ? shipFor(sel) : null;
+  return `<div class="view">
+   <div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('cartT')} <small>(${cartCount()})</small></div><button class="hdr-link">${t('edit')}</button></div>
+   <div class="body" style="padding-top:8px">${html}<div style="height:12px"></div></div>
+   <div class="bar"><div class="cart-bar"><span class="all"><span class="cb ${sel.length===state.cart.length?'on':''}">${sel.length===state.cart.length?ic('check'):''}</span>${t('selAll')}</span>
+    <div class="tot">${t('total')} ${priceH(s ? s.merch : 0)}<br>${s ? `${t('shipEst')} <b>${s.ship ? vnd(s.ship) : t('freeTxt')}</b>${s.std>s.ship?` <s style="color:#999">${vnd(s.std)}</s>`:''}` : ''}</div>
+    <button class="cta" data-act="toCheckout" ${sel.length?'':'disabled'}>${t('checkout')} ${t('selected',{n:sel.reduce((a,c)=>a+c.qty,0)})}</button></div></div>
+  </div>`;
 }
 
-function shipBox(c){
-  const co = state.co; const b = bundleOpen();
-  if(co.ship==='standard'){
-    const a = addDays(state.now,2), bb = addDays(state.now,3);
-    return `<button class="shipbox" data-act="sheetShip" data-coach="ship-row"><div class="top">${t('shipOpt')}<span>${t('change')} ${ic('chev')}</span></div>
-      <div class="mid"><span>${t('std')}</span><span class="fee">${vnd(c.ship)}</span></div>
-      <div class="eta">${ic('truck')}${t('stdEta',{a:fd(a),b:fd(bb)})}</div></button>`;
+function shipBox(s){
+  const gp = s.parts.find(p=>p.gom);
+  if(gp){
+    const tr = tierOf(gp.combined);
+    const sub = gp.combined >= FREE ? t('gomFree',{v:vnd(gp.combined)}) : t('gomTier',{v:vnd(gp.combined), p:Math.round(tr.off*100)});
+    return `<div class="shipbox" data-new="${t('gomTag')}"><div class="top">${t('shipBox')}<span>${ic('trip')}</span></div>
+      <div class="mid"><span>${t('gomBox',{n:gp.n})}</span><span class="fee">${gp.std>gp.pay?`<s>${vnd(gp.std)}</s>`:''}${gp.pay?vnd(gp.pay):t('freeTxt')}</span></div>
+      <div class="note">${sub}</div>${gp.prior?`<div class="note">${t('gomJoin',{v:vnd(gp.prior)})}</div>`:''}${gp.back?`<div class="note" style="color:var(--teal-strong)">${t('refundLine',{v:vnd(gp.back)})}</div>`:''}
+      <div class="eta">${ic('clock')}${t('stdEta')}</div></div>`;
   }
-  if(c.join){
-    const val = c.projected;
-    return `<button class="shipbox" data-act="sheetShip" data-new="Shipping Together" data-coach="ship-row"><div class="top">${t('shipOpt')}<span>${t('change')} ${ic('chev')}</span></div>
-      <div class="mid"><span>${t('stOpt')}</span><span class="fee"><s>${vnd(c.stdShip)}</s>${vnd(0)}</span></div>
-      <div class="eta">${ic('pkg')}${t('stJoinEta',{day:fd(b.delivery)})}</div>
-      <div class="note">${t('noteJoin',{n:bOrders(b)[0].code,val:vnd(val)})} ${val>=FREE?t('noteFree'):t('noteUnder',{fee:vnd(WAIT_FEE)})}</div></button>`;
-  }
-  const o = dayOptions().find(x=>x.dow===co.day);
-  return `<button class="shipbox" data-act="sheetShip" data-new="Shipping Together" data-coach="ship-row"><div class="top">${t('shipOpt')}<span>${t('change')} ${ic('chev')}</span></div>
-    <div class="mid"><span>${t('stOpt')}</span><span class="fee"><s>${vnd(c.stdShip)}</s>${vnd(0)}</span></div>
-    <div class="eta">${ic('cal')}${t('stEta',{day:fd(o.date),cut:fcut(o.cut)})}</div>
-    <div class="note">${c.merch>=FREE ? t('noteFree') : t('noteNew',{cut:fcut(o.cut),fee:vnd(WAIT_FEE)})}</div></button>`;
+  return `<div class="shipbox" style="border-color:var(--line);background:#fff"><div class="top" style="color:var(--ink-2)">${t('shipBox')}</div>
+    <div class="mid"><span>${t('std')}</span><span class="fee">${s.vDisc?`<s>${vnd(s.ship)}</s>${vnd(s.net)}`:vnd(s.ship)}</span></div>
+    ${s.vDisc?`<div class="note" style="color:var(--teal-strong)">${t('popVApplied')}</div>`:''}<div class="eta">${ic('clock')}${t('stdEta')}</div></div>`;
 }
 
 function vCheckout(){
-  const co = state.co; const c = calc(co);
-  const byShop = {}; c.L.forEach(l => (byShop[l.p.shop]=byShop[l.p.shop]||[]).push(l));
-  let shops = '';
-  for(const [sid, ls] of Object.entries(byShop)){
-    const sh = SHOPS[sid]; const shopSub = ls.reduce((s,l)=>s+l.sub,0);
-    shops += `<div class="card" style="margin-top:8px"><div class="shop-h">${ic('store')}${sh.badge==='mall'?'<span class="mall">Mall</span>':''}${sh.name}</div>`;
-    ls.forEach(l => { shops += `<div class="co-item"><div class="thumb">${art(l.pid)}</div><div><div class="n">${esc(l.p.name[state.lang])}</div><span class="var">${l.p.variant[state.lang]}</span>
-      <div class="ir"><span>${priceH(l.p.price)}</span><span class="qty"><button data-act="coQty" data-pid="${l.pid}" data-d="-1" ${l.qty<=1?'disabled':''} aria-label="−">${ic('minus')}</button><span class="num">${l.qty}</span><button data-act="coQty" data-pid="${l.pid}" data-d="1" aria-label="+">${ic('plus')}</button></span></div></div></div>`; });
-    const sv = sh.voucher;
-    shops += `<div class="lrow">${ic('ticket','lead')}<span class="l">${t('shopVoucher')}</span><span class="r">${sv && shopSub>=sv.min ? `<span class="ok">${t('applied',{v:vnd(sv.off)})}</span>` : t('none')}</span></div>`;
-    shops += `<div class="lrow"><span class="l">${t('msg')}</span><span class="r">${t('msgPh')} ${ic('chev','chev')}</span></div></div>`;
-  }
-  const vLabel = co.pv==='pct10' ? `<span class="ok">−${vnd(c.vDisc)}</span>` : co.pv==='fs15' ? `<span class="ok">−${vnd(c.sDisc)}</span>` : t('select');
-  const payLabel = co.pay==='spay' ? `${t('spayName')}` : co.pay==='cod' ? t('cod') : t('card');
-  return `<div class="view"><div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('coTitle')}</div></div>
+  const co = state.co; const s = shipFor(co.items, co.voucher);
+  const items = s.L.map(l => `<div class="co-item"><div class="thumb">${art(l.pid)}</div><div><div class="n">${esc(l.p.name[state.lang])}</div><span class="var">${esc(l.p.variant[state.lang])}</span><div class="ir"><span>${priceH(l.p.price)}</span><span>x${l.qty}</span></div></div></div>`).join('');
+  const saved = s.std - s.net + s.refund;
+  return `<div class="view">
+   <div class="hdr"><button class="ib" data-act="coBack" aria-label="Back">${ic('back')}</button><div class="ttl">${t('coT')}</div></div>
    <div class="body">
-    <div class="card addr">${ic('loc')}<div><div class="who">${t('addrName')} <span>| ${t('addrPhone')}</span></div><div style="color:var(--ink-2)">${t('addrLine')}</div></div>${ic('chev','chev')}</div>
-    ${shops}
-    <div class="card">${shipBox(c)}
-     <div class="sum">${c.items>1?t('orderTotalN',{n:c.items}):t('orderTotal',{n:c.items})}: ${priceH(c.merch - c.shopDisc + c.ship)}</div></div>
-    <div class="card" style="margin-top:8px">
-     <button class="lrow" data-act="sheetVoucher">${ic('ticket','lead')}<span class="l">${t('spVoucher')}</span><span class="r">${vLabel} ${ic('chev','chev')}</span></button>
-     <button class="lrow" data-act="sheetPay">${ic('wallet','lead')}<span class="l">${t('payMethod')}</span><span class="r">${payLabel} ${ic('chev','chev')}</span></button>
-    </div>
-    <div class="card pd" style="margin-top:8px"><h3>${ic('doc')}${t('pdH')}</h3><dl class="kv2">
-     <dt>${t('merch')}</dt><dd>${vnd(c.merch)}</dd>
-     <dt>${t('shipSub')}</dt><dd>${vnd(c.ship)}</dd>
-     ${c.sDisc?`<dt>${t('shipDisc')}</dt><dd class="minus">−${vnd(c.sDisc)}</dd>`:''}
-     ${c.shopDisc?`<dt>${t('shopDisc')}</dt><dd class="minus">−${vnd(c.shopDisc)}</dd>`:''}
-     ${c.vDisc?`<dt>${t('vDisc')}</dt><dd class="minus">−${vnd(c.vDisc)}</dd>`:''}
-     <dt class="grand">${t('totalPay')}</dt><dd class="grand">${vnd(c.total)}</dd></dl></div>
-    <div class="terms">${t('terms')}</div>
+    <div class="card addr">${ic('loc')}<div><div class="who">${t('addr')} <span>${t('phone')}</span></div><div>${t('addrL')}</div></div>${ic('chev','chev')}</div>
+    <div class="gap"></div>
+    <div class="card">${items}${shipBox(s)}<div class="sum">${t('total')} (${s.L.reduce((a,l)=>a+l.qty,0)}): ${priceH(s.merch + s.net)}</div></div>
+    <div class="gap"></div>
+    <div class="card"><div class="lrow">${ic('ticket','lead')}<span class="l">${t('voucher')}</span><span class="r">${co.voucher?`<span class="ok">${t('popVApplied')}</span>`:t('noV')}${ic('chev','chev')}</span></div>
+     <div class="lrow">${ic('wallet','lead')}<span class="l">${t('pay')}</span><span class="r">${t('spay')} · ${t('bal',{v:vnd(state.spay)})}${ic('chev','chev')}</span></div></div>
+    <div class="gap"></div>
+    <div class="card pd"><h3>${t('payDet')}</h3><dl class="kv2"><dt>${t('merch')}</dt><dd>${vnd(s.merch)}</dd><dt>${t('shipSub')}</dt><dd>${vnd(s.std)}</dd>
+     ${s.std - s.ship > 0 ? `<dt>${t('shipDisc')}</dt><dd class="minus">−${vnd(s.std - s.ship)}</dd>`:''}${s.vDisc?`<dt>${t('popVApplied')}</dt><dd class="minus">−${vnd(s.vDisc)}</dd>`:''}${s.refund?`<dt>${t('refund')}</dt><dd class="minus">−${vnd(s.refund)}</dd>`:''}
+     <dt class="grand">${t('grand')}</dt><dd class="grand">${vnd(s.total)}</dd></dl></div>
+    <p class="terms">${t('terms')}</p>
    </div>
-   <div class="bar"><div class="co-bar"><div class="tot">${t('totalPay')} ${priceH(c.total)}<br><span class="sv">${t('saved')} ${vnd(c.saved)}</span></div><button class="cta" data-act="place" data-coach="place">${t('place')}</button></div></div></div>`;
+   <div class="bar"><div class="co-bar"><div class="tot">${t('grand')} ${priceH(s.total)}${saved>0?`<br><span class="sv">${t('saveLbl',{v:vnd(saved)})}</span>`:''}</div><button class="cta" data-act="place">${t('place')}</button></div></div>
+  </div>`;
 }
 
-function vSuccess(oid){
-  const o = state.orders.find(x=>x.id===oid);
-  let card = '';
-  if(o.bundle){
-    const b = state.bundle; const st = bStats(b); const pct = Math.min(100, st.value/FREE*100);
-    card = `<div class="card" style="margin-top:8px"><button class="ship srow" data-act="toOrders" data-coach="view-bundle" data-new="Parcel status">${ic('pkg')}<div><div class="ln">${t('pAdded',{day:fd(b.delivery)})}</div>
-       <div class="sub">${t('pValue')} <b class="num">${vnd(st.value)}</b> / ${vnd(FREE)}</div><div class="track"><i style="width:${pct}%"></i></div>
-       <div class="sub">${st.free ? t('pReached') : t('meterCap',{cut:fcut(b.cut),fee:vnd(WAIT_FEE)})}</div></div>${ic('chev','chev')}</button></div>`;
-  } else {
-    card = `<div class="card" style="margin-top:8px"><button class="ship srow" data-act="toOrders">${ic('truck')}<div><div class="ln">${t('std')}</div><div class="sub">${t('stdPlaced',{a:fd(addDays(o.at,2)),b:fd(addDays(o.at,3))})}</div></div>${ic('chev','chev')}</button></div>`;
-  }
-  return `<div class="view"><div class="body"><div class="ok-hero"><div class="ck">${ic('check')}</div><h2>${t('placed')}</h2><p>${t('placedSub',{id:o.code,total:vnd(o.total)})}</p>
-   <div class="btns"><button data-act="home">${t('home')}</button><button class="fill" data-act="toOrders">${t('viewOrder')}</button></div></div>${card}</div></div>`;
+function vSuccess(){
+  return `<div class="view"><div class="ok-hero"><div class="ck">${ic('check')}</div><h2>${t('okH')}</h2><p>${t('okP')}</p>
+    <div class="btns"><button data-act="goHome">${t('okHome')}</button><button class="fill" data-act="toOrders">${t('okOrders')}</button></div></div>
+    <div class="body">${tripsHtml()}</div></div>`;
 }
-
-function orderBlock(o, inBundle){
-  const statusTxt = o.cx ? t('cancelled') : ({held:t('held'), toShip:t('toShip'), shipping:t('shipping'), delivered:t('delivered')})[o.status];
-  const canCx = !o.cx && (o.status==='held' || o.status==='toShip');
-  let items = o.items.map(it => { const p = PRODUCTS[it.pid]; return `<div class="oi"><div class="thumb">${art(it.pid)}</div><div><div class="n">${esc(p.name[state.lang])}</div><small>${p.variant[state.lang]} · x${it.qty}</small></div><span class="num" style="font-size:13px">${vnd(p.price*it.qty)}</span></div>`; }).join('');
-  const shopId = PRODUCTS[o.items[0].pid].shop, sh = SHOPS[shopId];
-  return `<div class="card ocard ${o.cx?'cx':''}"><div class="oh">${sh.badge==='mall'?'<span class="mall">Mall</span>':'<span class="fav">'+t('fav')+'</span>'}<b>${sh.name}</b><span class="os ${o.cx?'mut':''}">${statusTxt}</span></div>${items}
-   <div class="om">#${o.code} · ${fd(o.at)} ${ftm(o.at)}${inBundle?` · ${t('shipFee')} ${vnd(o.ship)}`:''}</div>
-   <div class="of"><span>${t('orderTot')}: ${priceH(o.total)}</span></div>
-   ${canCx?`<div class="oa"><button class="btn-g" data-act="askCancel" data-oid="${o.id}">${t('cancel')}</button></div>`:''}</div>`;
+function tripsHtml(){
+  const ids = [...new Set(state.orders.filter(o=>!o.cx).map(o=>o.trip))];
+  if(!ids.length) return `<div class="empty">${ic('pkg')}<p>${t('noOrders')}</p></div>`;
+  return ids.map(id => {
+    const tr = Object.values(state.trips).find(x=>x.id===id) || state.oldTrips.find(x=>x.id===id); const os = state.orders.filter(o=>o.trip===id && !o.cx);
+    const val = os.reduce((s,o)=>s+o.merch,0); const fee = tr.paid;
+    return `<div class="trip"><div class="th"><span class="ico">${ic('trip')}</span><div><h3>${t('tripH',{hub:hubName(tr.hub)})}</h3><p>${t('tripP',{n:os.length, v:vnd(val)})}</p></div><span class="stat ${fee?'o':''}">${fee?t('tripFee',{fee:vnd(fee)}):t('tripFree')}</span></div>
+      ${os.map(o => `<div class="ord"><div class="oh"><span>${esc(SHOPS[PRODUCTS[o.items[0].pid].shop].name)}</span><b>${t('toShip')}</b></div>${o.items.map(it=>`<div class="oi"><div class="thumb">${art(it.pid)}</div><div><div class="n">${esc(PRODUCTS[it.pid].name[state.lang])}</div><small>x${it.qty}</small></div>${priceH(PRODUCTS[it.pid].price*it.qty)}</div>`).join('')}<div class="of"><span>${fdt(o.at)}</span><span>${t('ordShip')} ${o.ship?vnd(o.ship):t('freeTxt')}</span></div></div>`).join('')}
+      <div class="gom-win">${ic('clock')}<span>${state.now < tr.until ? t('tripUntil',{t:fdt(tr.until)}) : ''}</span></div></div>`;
+  }).join('');
 }
-
 function vOrders(){
-  const tab = state.ordTab; const b = state.bundle;
-  const tabs = [['bundle','tabBundle'],['ship','tabShip'],['recv','tabRecv'],['done','tabDone'],['cx','tabCx']];
-  let content = '';
-  if(tab==='bundle'){
-    if(b && (b.phase==='open' || b.phase==='decide' || b.phase==='settled') && bStats(b).os.length){
-      const st = bStats(b); const pct = Math.min(100, st.value/FREE*100); const open = b.phase==='open', decide = b.phase==='decide';
-      const allB = state.orders.filter(o=>o.bundle===b.id);
-      const n = st.os.length;
-      const head = decide
-        ? `<div class="obanner warn" data-new="Decision at cut-off"><div><h3>${t('bDecideH')}</h3><p>${t('bDecideP',{v:vnd(st.value),fee:vnd(WAIT_FEE),std:vnd(st.stdFees)})}</p>
-             <div class="ob-acts"><button data-act="decideCancel">${t('decCancel')}</button><button class="pri" data-act="decideShip" data-coach="decide-ship">${t('decShip',{fee:vnd(WAIT_FEE)})}</button></div></div></div>`
-        : `<div class="obanner" data-new="Parcel tracker"><div><h3>${open?(st.free?t('bFreeH',{day:fd(b.delivery)}):t('bOpenH',{day:fd(b.delivery)})):t('bPackedH',{day:fd(b.delivery)})}</h3><p>${open?t('bOpenP',{cut:fcut(b.cut)}):(st.paid?t('bPackedPaid',{fee:vnd(st.paid)}):t('bPackedFree'))}</p></div>${ic('pkg')}</div>`;
-      const shipEnd = open ? (st.free ? t('shipFreeLbl') : t('shipUnderLbl',{fee:vnd(WAIT_FEE)})) : decide ? t('shipDecideLbl') : (st.paid ? vnd(st.paid) : t('shipFreeLbl'));
-      content = `${head}
-       <div class="card"><div class="ship srow" style="cursor:default">${ic('truck')}<div><div class="ln">${t('bShipInfo')}</div>
-         <div class="sub">${n>1?t('bSubN',{n}):t('bSub',{n})} · ${t('pValue')} <b class="num">${vnd(st.value)}</b> / ${vnd(FREE)}</div><div class="track"><i style="width:${pct}%"></i></div></div>
-         ${open?`<button class="lnk" data-act="sheetDay">${t('changeDay')}</button>`:'<span></span>'}</div></div>
-       ${allB.map(o=>orderBlock(o,true)).join('')}
-       <div class="card pd" style="margin-top:8px"><h3>${ic('doc')}${t('bFeeH')}</h3><dl class="kv2">
-        <dt>${t('tValue')}</dt><dd>${vnd(st.value)}</dd>
-        <dt>${t('tPaid')}</dt><dd>${vnd(st.paid)}</dd>
-        <dt class="grand">${open||decide?t('tShipEnd'):t('tShipFinal')}</dt><dd class="grand">${shipEnd}</dd>
-       </dl><button class="lnk" style="margin-top:10px" data-act="stInfo">${t('howShort')}</button></div>`;
-    } else content = `<div class="empty">${ic('pkg')}<div>${t('emptyB')}</div></div>`;
-  } else {
-    const pick = {ship:o=>!o.cx&&!o.bundle&&o.status==='toShip', recv:o=>!o.cx&&o.status==='shipping', done:o=>!o.cx&&o.status==='delivered', cx:o=>o.cx}[tab];
-    const os = state.orders.filter(pick);
-    content = os.length ? `<div class="bcard">${os.map(o=>orderBlock(o,false)).join('')}</div>` : `<div class="empty">${ic('bag')}<div>${t('emptyO')}</div></div>`;
-    if(tab==='done' && b && b.phase==='delivered' && b.stdFees - bStats(b).paid > 0){ const saved = b.stdFees - bStats(b).paid; content =`<div class="bnote" style="margin:10px">${t('savedTxt',{v:vnd(Math.max(0,saved))})}</div>` + content; }
-  }
-  return `<div class="view"><div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('myP')}</div><button class="ib" aria-label="Search">${ic('search')}</button></div>
-   <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="ordTab" data-tab="${k}" ${k==='bundle'?'data-new="New tab" data-coach="orders-tab"':''}>${t(l)}</button>`).join('')}</div>
-   <div class="body">${content}<div style="height:20px"></div></div></div>`;
+  return `<div class="view"><div class="hdr"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="ttl">${t('ordT')}</div></div>
+   <div class="tabs" role="tablist"><button role="tab" aria-selected="false">${state.lang==='vi'?'Chờ xác nhận':'To pay'}</button><button role="tab" aria-selected="true">${t('toShip')}</button><button role="tab" aria-selected="false">${state.lang==='vi'?'Chờ giao hàng':'To receive'}</button><button role="tab" aria-selected="false">${state.lang==='vi'?'Đã giao':'Completed'}</button></div>
+   <div class="body">${tripsHtml()}</div></div>`;
 }
 
 /* ============ sheets ============ */
 function sheetHTML(){
   const s = state.sheet; if(!s) return '';
-  const head = title => `<div class="sh-h">${title}<button class="ib x" data-act="closeSheet" aria-label="Close">${ic('x')}</button></div>`;
   if(s.name==='add'){
     const p = PRODUCTS[s.pid];
-    return `${head(s.mode==='buy'?t('buyNow'):t('addCart'))}<div class="sh-b"><div class="add-sh"><div class="thumb">${art(s.pid)}</div><div>${priceH(p.price)}<small>${t('stock')}</small><small>${t('variant')}: ${p.variant[state.lang]}</small></div></div>
-     <div class="qrow"><span>${t('qty')}</span><span class="qty"><button data-act="sQty" data-d="-1" ${s.qty<=1?'disabled':''} aria-label="−">${ic('minus')}</button><span class="num">${s.qty}</span><button data-act="sQty" data-d="1" aria-label="+">${ic('plus')}</button></span></div></div>
-     <div class="sh-f"><button class="btn-full" data-act="confirmAdd" data-coach="sheet-confirm">${s.mode==='buy'?t('buyConfirm'):t('addConfirm')}</button></div>`;
+    return `<div class="scrim" data-act="closeSheet"></div><div class="sh" role="dialog" aria-modal="true"><div class="add-sh"><div class="thumb">${art(s.pid)}</div><div>${priceH(p.price)}<small>${t('stock')}</small><small>${esc(p.variant[state.lang])}</small></div></div>
+      <div class="qrow"><span>${t('qty')}</span><span class="qty"><button disabled aria-label="−">${ic('minus')}</button><span class="num">1</span><button aria-label="+">${ic('plus')}</button></span></div>
+      <div class="sh-f"><button class="btn-full" data-act="confirmAdd">${s.mode==='buy'?t('buyNow'):t('addCart')}</button></div></div>`;
   }
-  if(s.name==='ship'){
-    const co = state.co; const c = calc({...co}); const b = bundleOpen();
-    const pick = s.pick; const opts = dayOptions();
-    const stdC = calc({...co, ship:'standard'}); const stC = calc({...co, ship:'together'});
-    const a = addDays(state.now,2), bb = addDays(state.now,3);
-    let stInner;
-    if(b){
-      const first = bOrders(b)[0];
-      stInner = `<span class="t1">${t('stOpt')}<span class="fee"><s>${vnd(stdC.ship)}</s>${vnd(0)}</span></span><span class="tick">${ic('check')}</span>
-        <span class="t2">${t('stJoinSub',{day:fd(b.delivery),n:first.code})}</span>`;
-    } else {
-      stInner = `<span class="t1">${t('stOpt')}<span class="fee"><s>${vnd(stdC.ship)}</s>${vnd(0)}</span></span><span class="tick">${ic('check')}</span>
-        <span class="t2">${t('stSheetSub')}</span>
-        <span class="days" role="radiogroup" aria-label="${t('pickDay')}">${opts.map(o=>`<span class="day" role="radio" tabindex="0" aria-checked="${pick.ship==='together' && pick.day===o.dow}" data-act="pickDay" data-dow="${o.dow}" ${o.ok?'':'aria-disabled="true"'}>${fd(o.date)}</span>`).join('')}</span>
-        <span class="t2 cutline">${(()=>{ const o = opts.find(x=>x.dow===pick.day) || opts[1]; return t('cutLine',{cut:fcut(o.cut),fee:vnd(WAIT_FEE)}); })()}</span>`;
-    }
-    return `${head(t('shSheet'))}<div class="sh-b">
-      <button class="opt" role="radio" aria-checked="${pick.ship==='standard'}" data-act="pickShip" data-ship="standard"><span class="t1">${t('std')}<span class="fee">${vnd(stdC.ship)}</span></span><span class="tick">${ic('check')}</span><span class="t2">${t('stdEta',{a:fd(a),b:fd(bb)})}</span></button>
-      <div class="opt" role="radio" tabindex="0" aria-checked="${pick.ship==='together'}" data-act="pickShip" data-ship="together" data-coach="ship-opt-together" data-new="New shipping option" style="cursor:pointer">${stInner}</div>
-     </div><div class="sh-f"><button class="btn-full" data-act="confirmShip" data-coach="ship-confirm">${t('confirm')}</button></div>`;
-  }
-  if(s.name==='voucher'){
-    const co = state.co; const c = calc(co);
-    const pick = s.pick;
-    const v1ok = c.pctOk, v2ok = c.fsOk;
-    const v2why = c.merch < VOUCHERS.fs15.min ? t('vNoMin',{v:vnd(VOUCHERS.fs15.min-c.merch)}) : (c.ship===0 ? t('vNoShip') : '');
-    return `${head(t('vSheet'))}<div class="sh-b">
-      <button class="vch" role="radio" aria-checked="${pick==='pct10'}" data-act="pickV" data-v="pct10" ${v1ok?'':'disabled'}><span class="lg o">SHOPEE<br>10%</span><span class="tx"><b>${t('vPct')}</b><small>${t('vPctMin')}</small>${v1ok?'':`<span class="no">${t('vNoMin',{v:vnd(VOUCHERS.pct10.min-c.merch)})}</span>`}</span><span class="radio"></span></button>
-      <button class="vch" role="radio" aria-checked="${pick==='fs15'}" data-act="pickV" data-v="fs15" ${v2ok?'':'disabled'}><span class="lg t">FREE<br>SHIP</span><span class="tx"><b>${t('vFs')}</b><small>${t('vFsMin')}</small>${v2ok?'':`<span class="no">${v2why}</span>`}</span><span class="radio"></span></button>
-     </div><div class="sh-f"><button class="btn-full" data-act="confirmV">${t('confirm')}</button></div>`;
-  }
-  if(s.name==='pay'){
-    const pick = s.pick;
-    const row = (k, icon, name, sub) => `<button class="pay" role="radio" aria-checked="${pick===k}" data-act="pickPay" data-p="${k}">${ic(icon)}<span>${name}${sub?`<small>${sub}</small>`:''}</span><span class="radio"></span></button>`;
-    return `${head(t('pSheet'))}<div class="sh-b">${row('spay','wallet',t('spayName'),t('spayBal',{v:vnd(state.spay)}))}${row('cod','cash',t('cod'),'')}${row('card','card',t('card'),t('cardSub'))}</div><div class="sh-f"><button class="btn-full" data-act="confirmPay">${t('confirm')}</button></div>`;
+  if(s.name==='added'){
+    const hub = hubOf(s.pid); const same = state.cart.filter(c => hubOf(c.pid)===hub);
+    const val = same.reduce((a,c)=>a+PRODUCTS[c.pid].price*c.qty,0);
+    const rows = same.map(c => `<div class="mini"><div class="thumb">${art(c.pid)}</div><div><div class="n">${esc(PRODUCTS[c.pid].name[state.lang])}</div><small>${c.pid===s.pid?'<span class="new">'+t('justAdded')+'</span>':t('inCart')}</small></div>${priceH(PRODUCTS[c.pid].price*c.qty)}</div>`).join('');
+    return `<div class="scrim" data-act="closeSheet"></div><div class="sh" role="dialog" aria-modal="true"><div class="added">${ic('check')}${t('addedOk')}</div>
+      <div class="gom" style="border-top:0;margin:0" data-new="${t('gomTag')}"><div class="gom-h"><span class="tg">${ic('trip')}${t('gomTag')}</span><span class="hb">${hubName(hub)}</span></div>
+      ${same.length>=2 ? `<p style="padding:4px 12px 0;font-size:12.5px;color:var(--ink-2)">${t('addedGomH')}</p>${rows}${gomBar(val, same.length)}` : `<p style="padding:8px 12px 12px;font-size:12.5px;color:var(--ink-2)">${t('addedGomNone',{hub:hubName(hub)})}</p>`}</div>
+      <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="closeSheet">${t('keepShopping')}</button><button class="btn-full" data-act="openCart">${t('seeGroup')}</button></div></div></div>`;
   }
   if(s.name==='info'){
-    return `${head(t('stTitle'))}<div class="sh-b info-sh"><ol class="rules"><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li><li>${t('how4')}</li></ol></div><div class="sh-f"><button class="btn-full" data-act="closeSheet">${t('gotIt')}</button></div>`;
+    const rows = TIERS.map((x,i) => { const hi = TIERS[i+1]; const fee = round1k(FEE*(1-x.off));
+      return `<li><span>${hi ? t('tierRow',{a:vnd(x.min), b:vnd(hi.min-1000)}) : t('tierTop')}</span><span>${x.off===1?t('freeTxt'):t('offTxt',{p:Math.round(x.off*100), fee:vnd(fee)})}</span></li>`; }).join('');
+    return `<div class="scrim" data-act="closeSheet"></div><div class="sh" role="dialog" aria-modal="true"><div class="sh-h">${t('infoH')}<button class="ib x" data-act="closeSheet" aria-label="Close">${ic('x')}</button></div>
+      <div class="sh-b info-sh"><p>${t('info1')}</p><p>${t('info2')}</p><ul class="tierlist">${rows}</ul><p>${t('info3')}</p><p>${t('info4')}</p></div></div>`;
   }
-  if(s.name==='cancel'){
-    const o = state.orders.find(x=>x.id===s.oid);
-    let extra = '';
-    if(o.bundle && state.bundle.phase==='open'){
-      const before = bStats(); const after = bStatsWithout(o.id);
-      if(before.free && !after.free && after.os.length) extra = t('cxDrop',{fee:vnd(WAIT_FEE)});
-    }
-    return `${head(t('cxTitle'))}<div class="sh-b info-sh"><p>${t('cxBody',{v:vnd(o.total)})}</p>${extra?`<div class="bnote warn" style="margin:8px 0">${extra}</div>`:''}</div>
-      <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="closeSheet">${t('cxKeep')}</button><button class="btn-full" data-act="doCancel" data-oid="${o.id}">${t('cxDo')}</button></div></div>`;
-  }
-  if(s.name==='day'){
-    const b = state.bundle; const first = bOrders(b)[0];
-    const opts = [6,0,1].map(dow=>{ const d = nextDow(dow, first.at); const cut = cutoffFor(d); const diff = Math.round((d-dayStart(first.at))/864e5); return {dow,date:d,cut,ok: diff<=HOLD_DAYS && cut>=state.now}; });
-    return `${head(t('dayTitle'))}<div class="sh-b info-sh"><p>${t('dayBody')}</p><div class="days" role="radiogroup">${opts.map(o=>`<button class="day" role="radio" aria-checked="${s.pick===o.dow}" data-act="pickDay2" data-dow="${o.dow}" ${o.ok?'':'disabled'}>${fd(o.date)}</button>`).join('')}</div><p class="cutline">${(()=>{ const o = opts.find(x=>x.dow===s.pick); return o ? t('cutLine',{cut:fcut(o.cut),fee:vnd(WAIT_FEE)}) : ''; })()}</p></div>
-      <div class="sh-f"><button class="btn-full" data-act="confirmDay">${t('confirm')}</button></div>`;
-  }
-  if(s.name==='decide'){
-    const st = bStats();
-    return `${head(t('bDecideH'))}<div class="sh-b info-sh"><p>${t('decBody',{v:vnd(st.value),fee:vnd(WAIT_FEE),std:vnd(st.stdFees)})}</p>
-      <dl class="kv2 dec"><dt>${t('tValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('decStd')}</dt><dd><s>${vnd(st.stdFees)}</s></dd><dt><b>${t('decNow')}</b></dt><dd><b class="price">${vnd(WAIT_FEE)}</b></dd></dl></div>
-      <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="decideCancel">${t('decCancel')}</button><button class="btn-full" data-act="decideShip" data-coach="decide-ship">${t('decShip',{fee:vnd(WAIT_FEE)})}</button></div></div>`;
+  if(s.name==='pop'){
+    const co = state.co; const cur = shipFor(co.items); const withV = shipFor(co.items, 'pop');
+    const hub = hubOf(co.items[0].pid); const others = state.cart.filter(c => hubOf(c.pid)===hub && !co.items.some(i=>i.pid===c.pid));
+    const allVal = cur.merch + others.reduce((a,c)=>a+PRODUCTS[c.pid].price*c.qty,0);
+    const pct = Math.round(cur.ship/cur.merch*100);
+    return `<div class="scrim"></div><div class="popwrap"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="popH" data-new="B6">
+      <div class="pop-h" id="popH">${t('popH',{p:pct})}</div>
+      <div class="pop-b"><p class="why">${t('popWhy',{fee:vnd(cur.ship), v:vnd(cur.merch)})}</p>
+       <button class="pop-o" data-act="popVoucher"><span class="lg">${ic('ticket')}</span><span><b>${t('popV')}</b><small>${t('popVSub',{fee:vnd(withV.net)})}</small></span>${ic('chev','chev')}</button>
+       ${others.length ? `<button class="pop-o t" data-act="popBundle"><span class="lg t">${ic('trip')}</span><span><b>${t('popB')}</b><small>${t('popBSub',{n:others.length, hub:hubName(hub), v:vnd(allVal)})}</small></span>${ic('chev','chev')}</button>` : ''}
+       <p class="pop-note">${t('popNote')}</p></div>
+      <div class="pop-f"><button class="btn-full" data-act="popStay">${t('popGo')}</button><button class="lnkbtn" data-act="popLeave">${t('popLeave')}</button></div></div></div>`;
   }
   return '';
 }
-function bStatsWithout(oid){
-  const os = bOrders().filter(o=>o.id!==oid); const value = os.reduce((s,o)=>s+o.merch,0);
-  return {os, value, free: value>=FREE};
-}
 function renderSheet(){
   const el = document.getElementById('sheet');
-  if(!state.sheet){ el.classList.remove('open'); el.setAttribute('aria-hidden','true'); setTimeout(()=>{ if(!state.sheet) el.innerHTML=''; },260); applyCoach(); return; }
-  const wasOpen = el.classList.contains('open') && el.querySelector('.sh');
-  el.innerHTML = `<div class="scrim" data-act="closeSheet"></div><div class="sh" role="dialog" aria-modal="true">${sheetHTML()}</div>`;
-  el.setAttribute('aria-hidden','false');
-  if(wasOpen) el.classList.add('open'); else requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(state.sheet) el.classList.add('open'); }));
-  applyCoach(); renderPanels();
+  if(state.sheet){ el.innerHTML = sheetHTML(); el.setAttribute('aria-hidden','false'); requestAnimationFrame(()=>{ if(state.sheet) el.classList.add('open'); }); }
+  else { el.classList.remove('open'); el.setAttribute('aria-hidden','true'); setTimeout(()=>{ if(!state.sheet) el.innerHTML=''; }, 260); }
+  applyCoach();
 }
 
 /* ============ actions ============ */
 const A = {
-  back, home(){ resetTo('pdp',{pid:'p1'}); },
-  openCart(){ go('cart'); },
-  closeSheet(){ closeSheet(); },
-  stInfo(){ openSheet('info'); log('shiptogether_info_open'); },
-  sheetAdd(d){ openSheet('add',{pid:d.pid, mode:d.mode, qty:1}); },
-  sQty(d){ state.sheet.qty = Math.max(1, state.sheet.qty + +d.d); renderSheet(); },
-  confirmAdd(){
-    const s = state.sheet;
-    if(s.mode==='cart'){
-      const ex = state.cart.find(c=>c.pid===s.pid); if(ex){ ex.qty += s.qty; ex.on = true; } else state.cart.unshift({pid:s.pid, qty:s.qty, on:true});
-      log('add_to_cart',{pid:s.pid, qty:s.qty}); closeSheet(); toast(t('added')); render();
-    } else {
-      startCheckout([{pid:s.pid, qty:s.qty}], 'buy_now');
-    }
+  back: () => back(), goHome: () => resetTo('home'), closeSheet: () => closeSheet(),
+  openPdp: d => { go('pdp', {pid:d.pid}); log('pdp_view', {pid:d.pid, hub:hubOf(d.pid)}); },
+  info: () => { openSheet('info'); log('gom_info_open'); },
+  openCart: () => { state.flags.cart = true; go('cart'); state.m.view++; log('gom_section_view', {groups:1}); },
+  sheetAdd: d => openSheet('add', {pid:d.pid, mode:d.mode}),
+  confirmAdd: () => {
+    const {pid, mode} = state.sheet;
+    if(mode==='buy'){ state.flags.buyAlone = true; startCheckout([{pid, qty:1}], 'buy'); return; }
+    const ex = state.cart.find(c=>c.pid===pid);
+    if(ex){ ex.qty++; ex.on = true; } else state.cart.unshift({pid, qty:1, on:true, ago:'agoNow'});
+    state.flags.added = true; log('add_to_cart', {pid}); openSheet('added', {pid}); log('gom_panel_after_add', {hub:hubOf(pid)}); render();
   },
-  cbItem(d){ const c = state.cart[+d.i]; c.on = !c.on; render(); },
-  cbShop(d){ const items = state.cart.filter(c=>PRODUCTS[c.pid].shop===d.sid); const on = !items.every(c=>c.on); items.forEach(c=>c.on=on); render(); },
-  cbAll(){ const on = !state.cart.every(c=>c.on); state.cart.forEach(c=>c.on=on); render(); },
-  qty(d){ const c = state.cart[+d.i]; c.qty = Math.max(1, c.qty + +d.d); render(); },
-  editCart(){ state.editCart = !state.editCart; render(); },
-  delItem(d){ state.cart.splice(+d.i,1); render(); },
-  toCheckout(){ const sel = state.cart.filter(c=>c.on); if(!sel.length){ toast(t('selectFirst')); return; } startCheckout(sel.map(c=>({pid:c.pid, qty:c.qty})), 'cart'); },
-  coQty(d){ const it = state.co.items.find(i=>i.pid===d.pid); it.qty = Math.max(1, it.qty + +d.d); normalizeVoucher(); render(); },
-  sheetShip(){ openSheet('ship',{pick:{ship:state.co.ship, day:state.co.day}}); log('shipping_option_open',{current:state.co.ship}); },
-  pickShip(d){ state.sheet.pick.ship = d.ship; renderSheet(); },
-  pickDay(d){ state.sheet.pick.ship='together'; state.sheet.pick.day = +d.dow; renderSheet(); },
-  confirmShip(){ const p = state.sheet.pick; state.co.ship = p.ship; state.co.day = p.day; log('shipping_option_select',{option:p.ship==='together'?(bundleOpen()?'together_join':'together_new'):'standard', day:p.ship==='together'?DOW.en[p.day]:'-'}); closeSheet(); normalizeVoucher(); render(); },
-  sheetVoucher(){ openSheet('voucher',{pick:state.co.pv}); },
-  pickV(d){ state.sheet.pick = state.sheet.pick===d.v ? null : d.v; renderSheet(); },
-  confirmV(){ state.co.pv = state.sheet.pick; closeSheet(); render(); },
-  sheetPay(){ openSheet('pay',{pick:state.co.pay}); },
-  pickPay(d){ state.sheet.pick = d.p; renderSheet(); },
-  confirmPay(){ state.co.pay = state.sheet.pick; closeSheet(); render(); },
-  place(){ placeOrder(); },
-  toOrders(){ state.ordTab = state.bundle && state.bundle.phase!=='delivered' && bStats().os.length ? 'bundle' : 'ship'; if(top_().v==='orders') render(); else go('orders'); if(state.flags.p2placed) state.flags.viewedAfter2 = true; renderPanels(); },
-  ordTab(d){ state.ordTab = d.tab; render(); },
-  askCancel(d){ openSheet('cancel',{oid:d.oid}); },
-  doCancel(d){ cancelOrder(d.oid); },
-  sheetDay(){ openSheet('day',{pick:state.bundle.delivery.getDay()}); },
-  pickDay2(d){ state.sheet.pick = +d.dow; renderSheet(); },
-  confirmDay(){ const b = state.bundle; const first = bOrders(b)[0]; const d = nextDow(state.sheet.pick, first.at); b.delivery = d; b.cut = cutoffFor(d); log('bundle_day_change',{day:DOW.en[d.getDay()]}); closeSheet(); toast(t('dayDone',{day:fd(d)})); render(); },
-  // guide
-  lang(d){ state.lang = d.l; document.documentElement.lang = d.l; render(); if(state.sheet) renderSheet(); },
-  annot(){ state.annotate = !state.annotate; render(); },
-  reset(){ const l = state.lang, a = state.annotate; state = freshState(l, a); render(); renderSheet(); },
-  ff2(){ advanceTo(new Date(Math.max(state.now.getTime(), new Date(2026,11,11,9,30).getTime()))); state.flags.ff = true; toast(t('ff2',{t:fcut(state.now)})); render(); },
-  search(){ state.flags.searched = true; log('search',{q:'face wash'}); toast(t('searching')); state.stack.push({v:'pdp',pid:'p2'}); closeSheet(true); render(); },
-  cutoff(){ const b = state.bundle; if(!b || b.phase!=='open'){ toast(t('noOpen')); return; } const target = new Date(b.cut.getTime()+6*60000); advanceTo(target < state.now ? state.now : target); render(); if(state.bundle.phase==='decide') openSheet('decide'); },
-  decideShip(){ decide('ship'); },
-  decideCancel(){ decide('cancel'); },
-  deliver(){ const b = state.bundle; if(b && b.phase==='decide'){ toast(t('decideFirst')); openSheet('decide'); return; } let target = b ? new Date(b.delivery) : addDays(dayStart(state.now),2); target.setHours(14,0,0,0); if(target<state.now) target = new Date(state.now.getTime()+60000); advanceTo(target); deliverAll(); render(); }
+  cb: d => { const c = state.cart[+d.i]; c.on = !c.on; if(c.on){ state.m.tick++; log('gom_item_tick', {pid:c.pid}); }
+    const sel = state.cart.filter(x=>x.on); const s = sel.length ? shipFor(sel) : null;
+    if(s && s.parts.some(p=>p.gom && p.combined>=FREE) && !state.flags.bingo){ state.flags.bingo = true; state.m.free++; log('gom_reach_free', {value:s.parts.find(p=>p.gom).combined}); }
+    render(); },
+  qty: d => { const c = state.cart[+d.i]; c.qty = Math.max(1, c.qty + (+d.d)); render(); },
+  toCheckout: () => { const sel = state.cart.filter(c=>c.on).map(c=>({pid:c.pid, qty:c.qty})); if(sel.length) startCheckout(sel, 'cart'); },
+  coBack: () => {
+    const co = state.co; const s = shipFor(co.items, co.voucher);
+    const cool = state.popAt && (state.now - state.popAt) < WIN_H*36e5;
+    if(!co.voucher && s.merch && s.net/s.merch >= POP_RATIO && !cool){ state.popAt = new Date(state.now); state.m.popShow++; state.flags.popped = true; log('exit_popup_show', {ship_ratio:+(s.net/s.merch).toFixed(2)}); openSheet('pop'); }
+    else back();
+  },
+  popVoucher: () => { state.co.voucher = 'pop'; state.m.popOk++; const s = shipFor(state.co.items,'pop'); log('exit_popup_accept', {choice:'voucher', fee:s.net}); closeSheet(); render(); toast(t('toastV',{fee:vnd(s.net)})); },
+  popBundle: () => { const co = state.co; const hub = hubOf(co.items[0].pid); state.m.popOk++; log('exit_popup_accept', {choice:'bundle'});
+    co.items.forEach(it => { const ex = state.cart.find(c=>c.pid===it.pid); if(ex) ex.on = true; else state.cart.unshift({pid:it.pid, qty:it.qty, on:true, ago:'agoNow'}); });
+    state.cart.forEach(c => { if(hubOf(c.pid)===hub) c.on = true; });
+    state.co = null; state.stack.pop(); A.openCart(); },
+  popStay: () => { log('exit_popup_dismiss', {choice:'stay'}); closeSheet(); },
+  popLeave: () => { log('exit_popup_dismiss', {choice:'leave'}); closeSheet(true); back(); },
+  place: () => placeOrder(),
+  toOrders: () => go('orders'),
+  lang: d => { state.lang = d.l; render(); renderSheet(); },
+  annot: () => { state.annotate = !state.annotate; render(); },
+  morning: () => { const d = new Date(state.now); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); if(d > state.now) state.now = d; state.cart.forEach(c=>c.on=false); log('time_jump', {to:'09:00'}); resetTo('home'); toast(t('ffMorning')); },
+  reset: () => { const l = state.lang, a = state.annotate; state = freshState(l, a); closeSheet(true); render(); }
 };
-
-function startCheckout(items, from){
-  state.co = {items:items.map(i=>({...i})), ship: bundleOpen() ? 'together' : 'standard', day:0, pv:null, pay:'spay', from};
-  state.flags.coOpened = true; log('checkout_view',{from, items:items.length, default_ship:state.co.ship});
-  closeSheet(true); go('checkout');
-}
-
+function startCheckout(items, from){ state.co = {items, from, voucher:null}; const s = shipFor(items); log('checkout_view', {from, ship:s.ship, ratio:+(s.ship/s.merch).toFixed(2), gom:s.parts.some(p=>p.gom)}); go('checkout'); }
 function placeOrder(){
-  const co = state.co; const c = calc(co);
-  if(co.pay==='spay' && state.spay < c.total){ toast(t('lowBal')); return; }
-  state.seq++; const id = 'o'+state.seq; const code = '2612' + pad(state.now.getDate()) + String(100+state.seq);
-  const o = {id, code, items:co.items.map(i=>({...i})), merch:c.merch, ship:c.ship, total:c.total, stdFee:c.stdShip, at:new Date(state.now), pay:co.pay, cx:false, bundle:null, status:'toShip'};
-  if(co.ship==='together'){
-    let b = bundleOpen();
-    if(!b){ const del = nextDow(co.day, state.now); b = state.bundle = {id:'b'+state.seq, delivery:del, cut:cutoffFor(del), phase:'open', refunded:0, stdFees:0}; log('bundle_created',{day:DOW.en[del.getDay()]}); }
-    o.bundle = b.id; o.status = 'held'; b.stdFees += c.stdShip;
+  const co = state.co; const s = shipFor(co.items, co.voucher);
+  const byHub = {}; s.L.forEach(l => { const h = SHOPS[l.p.shop].hub; (byHub[h] = byHub[h] || []).push(l); });
+  let vLeft = s.vDisc;
+  for(const part of s.parts){
+    const h = part.hub; let tr = openTrip(h);
+    if(!tr){ if(state.trips[h]) state.oldTrips.push(state.trips[h]); tr = state.trips[h] = {id:'T'+(++state.seq), hub:h, until:addH(state.now, WIN_H), paid:0}; }
+    const v = Math.min(vLeft, part.pay); vLeft -= v; const pay = part.pay - v;
+    if(part.back){ let r = part.back; state.spay += r; for(const o of tripOrders(tr)){ const x = Math.min(o.ship, r); o.ship -= x; r -= x; } toast(t('toastRefund',{v:vnd(part.back)})); log('trip_refund', {v:part.back}); }
+    const byShop = {}; byHub[h].forEach(l => (byShop[l.p.shop] = byShop[l.p.shop] || []).push(l));
+    Object.keys(byShop).forEach((sid, k) => { const items = byShop[sid].map(l=>({pid:l.pid, qty:l.qty})); const merch = byShop[sid].reduce((a,l)=>a+l.sub,0);
+      state.orders.push({id:'O'+(++state.seq), trip:tr.id, hub:h, items, merch, ship: k===0 ? pay : 0, at:new Date(state.now), cx:false}); });
+    tr.paid = part.gom ? part.fee - v : tr.paid + pay;
   }
-  if(co.pay==='spay') state.spay -= c.total;
-  state.orders.push(o);
-  co.items.forEach(i => { const k = state.cart.findIndex(x=>x.pid===i.pid); if(k>-1) state.cart.splice(k,1); });
-  if(o.items.some(i=>i.pid==='p2')) state.flags.p2placed = true;
-  const st = o.bundle ? bStats() : null;
-  log('order_placed',{order:o.code, ship_mode:co.ship, merch:o.merch, ship_fee:o.ship, total:o.total, ...(st?{bundle_value:st.value}:{})});
-  if(st && st.value>=FREE && st.value - o.merch < FREE) log('bundle_threshold_reached',{bundle_value:st.value, shipping:'free'});
-  state.co = null;
-  state.stack = [{v:'pdp',pid:'p1'},{v:'success', oid:id}]; closeSheet(true); render();
+  state.spay -= (s.merch + s.net);
+  if(co.from==='cart'){ state.m.fromGroup += s.parts.some(p=>p.gom) ? 1 : 0; state.cart = state.cart.filter(c => !co.items.some(i=>i.pid===c.pid)); }
+  state.flags.placed1 = state.flags.placed1 || co.from==='cart';
+  log('order_placed', {merch:s.merch, ship:s.net, refund:s.refund, gom:s.parts.some(p=>p.gom), voucher:co.voucher||'none'});
+  state.co = null; state.stack = [{v:'home'}, {v:'success'}]; closeSheet(true); render();
 }
 
-function cancelOrder(oid){
-  const o = state.orders.find(x=>x.id===oid);
-  o.cx = true; if(o.pay==='spay') state.spay += o.total;
-  if(o.bundle){ const b = state.bundle; b.stdFees -= o.stdFee; if(!bOrders(b).length) b.phase = 'void'; }
-  log('order_cancel',{order:o.code, in_bundle:!!o.bundle, refund:o.total});
-  closeSheet(); toast(t('cxDone',{v:vnd(o.total)})); render();
-}
-
-function shipBundle(b){ b.phase = 'settled'; bOrders(b).forEach(o=>o.status='shipping'); }
-function settle(){
-  const b = state.bundle; if(!b || b.phase!=='open') return;
-  const st = bStats(b);
-  if(st.free){ shipBundle(b); log('bundle_settled',{orders:st.os.length, bundle_value:st.value, shipping:0}); toast(t('settledFree')); }
-  else { b.phase = 'decide'; log('bundle_decision_needed',{bundle_value:st.value, offered_fee:WAIT_FEE}); }
-}
-function decide(choice){
-  const b = state.bundle; if(!b || b.phase!=='decide') return;
-  const st = bStats(b);
-  if(choice==='ship'){
-    const o = st.os[0]; o.ship += WAIT_FEE; o.total += WAIT_FEE; if(o.pay==='spay') state.spay -= WAIT_FEE;
-    shipBundle(b); log('bundle_decision',{choice:'ship_reduced_fee', fee:WAIT_FEE, bundle_value:st.value});
-    toast(t('decShipDone',{fee:vnd(WAIT_FEE)}));
-  } else {
-    st.os.forEach(o=>{ o.cx = true; if(o.pay==='spay') state.spay += o.total; });
-    b.phase = 'void'; log('bundle_decision',{choice:'cancel', refund:st.os.reduce((x,o)=>x+o.total,0)});
-    toast(t('decCancelDone'));
-  }
-  closeSheet(true);
-  state.ordTab = choice==='ship' ? 'recv' : 'cx';
-  if(top_().v!=='orders') state.stack.push({v:'orders'});
-  render();
-}
-function deliverAll(){
-  state.orders.forEach(o=>{ if(!o.cx && o.status==='shipping') o.status='delivered'; });
-  if(state.bundle && state.bundle.phase==='settled'){ state.bundle.phase='delivered'; log('bundle_delivered',{}); }
-  toast(t('deliveredToast'));
-}
-function advanceTo(d){
-  state.now = d;
-  state.orders.forEach(o=>{ if(!o.cx && !o.bundle && o.status==='toShip' && state.now - o.at > 36e5*20) o.status='shipping'; });
-  if(state.bundle && state.bundle.phase==='open' && state.now > state.bundle.cut) settle();
-}
-
-/* ============ guide + hood panels ============ */
+/* ============ guide + hood ============ */
 function progress(){
-  const o1 = state.orders.find(o=>o.items.some(i=>i.pid==='p1'));
-  const f = state.flags; const b = state.bundle;
+  const f = state.flags; const v = top_().v;
   return [
-    {k:'s1', done: !!o1 || state.cart.some(c=>c.pid==='p1') || (state.co && state.co.items.some(i=>i.pid==='p1')), coach:['sheet-confirm','add']},
-    {k:'s2', done: !!o1 || (state.co && state.co.items.some(i=>i.pid==='p1')), coach:['cart-checkout','cart-icon']},
-    {k:'s3', done: !!(o1 && o1.bundle) || (state.co && state.co.ship==='together'), coach:['ship-confirm','ship-opt-together','ship-row']},
-    {k:'s4', done: !!o1, coach:['place']},
-    {k:'s5', done: f.ff, coach:['g-ff2'], btn:['ff2','s5b','fwd']},
-    {k:'s6', done: !!f.p2placed, coach:['g-search','sheet-confirm','buy','place','ship-row'], btn:['search','s6b','search']},
-    {k:'s7', done: f.viewedAfter2 || (b && b.phase!=='open'), coach:['view-bundle','orders-tab']},
-    {k:'s8', done: !!(b && b.phase!=='open'), coach:['decide-ship','g-cutoff'], btn:['cutoff','s8b','clock']},
-    {k:'s9', done: !!(b && b.phase==='delivered'), coach:['g-deliver'], btn:['deliver','s9b','pkg']}
+    {k:'s1', done: v!=='home' || f.added},
+    {k:'s2', done: f.added},
+    {k:'s3', done: f.cart},
+    {k:'s4', done: f.bingo},
+    {k:'s5', done: f.placed1},
+    {k:'s6', done: f.buyAlone},
+    {k:'s7', done: f.popped}
   ];
 }
-function btnOk(act){ const b = state.bundle; if(act==='cutoff') return !!(b && b.phase==='open'); if(act==='deliver') return !!(b && (b.phase==='settled'||b.phase==='decide')) || state.orders.some(o=>!o.cx&&!o.bundle&&o.status!=='delivered'); return true; }
-function currentStep(){ const p = progress(); const i = p.findIndex(s=>!s.done); return i; }
-function cmpBlock(b, st){
-  if(!st || !st.os.length) return `<div class="cmp"><h3>${t('cmpH')}</h3><p class="cmp-empty">${t('cmpEmpty')}</p></div>`;
-  const tog = b.phase==='open' ? (st.free ? 0 : WAIT_FEE) : b.phase==='decide' ? WAIT_FEE : st.paid;
-  const save = st.stdFees - tog;
-  const note = b.phase==='open' && !st.free ? t('cmpNoteOpen') : b.phase==='decide' ? t('cmpNoteDecide') : '';
-  const n = st.os.length;
-  return `<div class="cmp"><h3>${t('cmpH')}</h3>
-   <table><thead><tr><th></th><th>${t('cmpStd',{n, s:n>1?'s':''})}</th><th class="hl">${t('cmpTog')}</th></tr></thead><tbody>
-   <tr><td>${t('cmpItems')}</td><td>${vnd(st.value)}</td><td class="hl">${vnd(st.value)}</td></tr>
-   <tr><td>${t('cmpShip')}</td><td>${vnd(st.stdFees)}</td><td class="hl">${vnd(tog)}</td></tr>
-   <tr class="tot"><td>${t('cmpTotal')}</td><td>${vnd(st.value+st.stdFees)}</td><td class="hl">${vnd(st.value+tog)}</td></tr>
-   </tbody></table>
-   <p class="cmp-save">${t('cmpSave',{v:vnd(save)})}</p>${note?`<p class="cmp-note">${note}</p>`:''}</div>`;
+function currentStep(){ return progress().findIndex(s=>!s.done); }
+const STEP_TO_DEMO = [[1,1],[1,3],[1,4],[1,5],[1,7],[2,2],[2,4]];
+function cmpBlock(){
+  const v = top_().v;
+  if(v!=='checkout' || !state.co) return `<div class="cmp"><h3>${t('cmpH')}</h3><p class="cmp-empty">${t('cmpEmpty')}</p></div>`;
+  const s = shipFor(state.co.items, state.co.voucher); const save = s.std - s.net + s.refund;
+  return `<div class="cmp"><h3>${t('cmpH')}</h3><table><tr><th></th><th>${t('cmpStd')}</th><th>${t('cmpNew')}</th></tr>
+   <tr><td>${t('merch')}</td><td>${vnd(s.merch)}</td><td>${vnd(s.merch)}</td></tr>
+   <tr><td>${t('shipEst')}</td><td>${vnd(s.std)}</td><td class="hl">${vnd(s.net - s.refund)}</td></tr>
+   <tr class="tot"><td>${t('total')}</td><td>${vnd(s.merch+s.std)}</td><td class="hl">${vnd(s.total)}</td></tr></table>
+   ${save>0?`<p class="cmp-save">${t('cmpSave',{v:vnd(save)})}</p>`:''}</div>`;
 }
 function renderPanels(){
   const P = progress(); const cur = currentStep();
   document.getElementById('guide').innerHTML = `
-   <h1>${t('guideTitle')}</h1>
+   <h1>${t('guideTitle')}</h1><p style="font-size:12px;color:#737B86;margin-top:2px">${t('guideSub')}</p>
    <p class="lead">${t('guideLead')}</p>
    <div class="row-ctl"><span class="seg" role="group" aria-label="${t('lang')}"><button data-act="lang" data-l="en" aria-pressed="${state.lang==='en'}">EN</button><button data-act="lang" data-l="vi" aria-pressed="${state.lang==='vi'}">VI</button></span>
     <button class="switch" data-act="annot" aria-pressed="${state.annotate}"><span class="track"></span>${t('annot')}</button></div>
    <div class="play-row">${demo.on
      ? `<button class="btn-s" data-act="demoPause" aria-pressed="${!!demo.paused}">${demo.paused?ic('play'):''}${t(demo.paused?'demoResume':'demoPauseB')}</button><span style="font-size:12px;color:#737B86;align-self:center">${t(demo.paused?'demoPausedTxt':'demoRunning')}</span>`
      : `<button class="btn-s btn-play" data-act="demoPlay">${ic('play')}${t('demoPlay')}</button>`}</div>
-   <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol><p style="margin-top:6px;color:#737B86">${t('scExpTip')}</p></div>
+   <div class="rule" style="margin-top:10px"><b>${t('scExpH')}</b><ol style="margin:4px 0 0 18px;padding:0"><li>${t('scExp1')}</li><li>${t('scExp2')}</li></ol></div>
    <h2>${t('stepsH')}</h2>
-   <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><button class="dot" data-act="demoJump" data-s="1" data-n="${STEP_TO_DEMO[i]}" title="${t('dotJump')}" aria-label="${t('dotJump')} ${i+1}">${s.done?ic('check'):i+1}</button><div>${t(s.k)}${s.btn?`<div class="act"><button class="btn-s ${i===cur?'':'ghost'}" data-act="${s.btn[0]}" data-coach="g-${s.btn[0]}" ${btnOk(s.btn[0])?'':'disabled'}>${ic(s.btn[2])}${t(s.btn[1])}</button></div>`:''}</div></li>`).join('')}</ol>
+   <ol class="steps">${P.map((s,i)=>`<li class="step ${s.done?'done':''} ${i===cur?'now':''}"><button class="dot" data-act="demoJump" data-s="${STEP_TO_DEMO[i][0]}" data-n="${STEP_TO_DEMO[i][1]}" title="${t('dotJump')}" aria-label="${t('dotJump')} ${i+1}">${s.done?ic('check'):i+1}</button><div>${t(s.k)}</div></li>`).join('')}</ol>
    <h2>${t('tryH')}</h2><ul class="try"><li>${t('try1')}</li><li>${t('try2')}</li><li>${t('try3')}</li><li>${t('try4')}</li></ul>
-   <div class="row-ctl" style="margin-top:16px"><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div>`;
-  markJump();
-  const b = state.bundle; const st = b ? bStats(b) : null;
-  const shipTxt = !st || !st.os.length ? '' : (b.phase==='open' ? (st.free ? t('hShipFree') : t('hShipOpen',{fee:vnd(WAIT_FEE)})) : b.phase==='decide' ? t('hShipWait') : (st.paid ? t('hShipPaid',{fee:vnd(st.paid)}) : t('hShipFree')));
+   <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s ghost" data-act="resetAll">${ic('reset')}${t('reset')}</button></div>`;
+  const m = state.m;
   document.getElementById('hood').innerHTML = `
-   <h1 style="font-size:16px">${t('hoodH')}</h1>
-   <p style="font-size:12px;margin-top:4px">${t('hoodSub')}</p>
-   <dl class="kv" style="margin-top:14px"><dt>${t('demoTime')}</dt><dd>${fcut(state.now)}</dd><dt>${t('spay')}</dt><dd>${vnd(state.spay)}</dd>
-    ${st && st.os.length ? `<dt>${t('pValue')}</dt><dd>${vnd(st.value)}</dd><dt>${t('shipFee')}</dt><dd class="pos">${shipTxt}</dd>` : `<dt>${t('pValue')}</dt><dd style="font-weight:400;color:#737B86">${t('bNone')}</dd>`}</dl>
-   ${cmpBlock(b, st)}
-   <p class="rule" style="margin-top:14px">${t('rulesShort')}</p>
+   <h1 style="font-size:16px">${t('hoodH')}</h1><p style="font-size:12px;margin-top:4px">${t('hoodSub')}</p>
+   <dl class="kv" style="margin-top:14px"><dt>${t('demoTime')}</dt><dd>${fdt(state.now)}</dd><dt>${t('spayBal')}</dt><dd>${vnd(state.spay)}</dd></dl>
+   ${cmpBlock()}
+   <div class="cmp"><h3>${t('metH')}</h3><table class="mtable">
+    <tr><td>${t('m1')}</td><td>${m.view}</td></tr><tr><td>${t('m2')}</td><td>${m.tick}</td></tr><tr><td>${t('m3')}</td><td>${m.free}</td></tr>
+    <tr><td>${t('m4')}</td><td>${m.fromGroup}</td></tr><tr><td>${t('m5')}</td><td>${m.popShow}</td></tr><tr><td>${t('m6')}</td><td>${m.popOk}</td></tr></table></div>
+   <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p><p style="margin-top:4px">${t('rule2')}</p><p style="margin-top:4px;color:#737B86">${t('rule3')}</p></div>
    <details class="evts" ${state.evOpen?'open':''}><summary data-act="evToggle">${t('eventsSum',{n:state.events.length})}</summary>
    ${state.events.length ? `<ul class="log">${state.events.map(e=>`<li><span class="t">${ftm(e.at)}</span><b>${e.name}</b>${Object.keys(e.props).length?' '+esc(JSON.stringify(e.props)):''}</li>`).join('')}</ul>` : `<p class="log-empty">${t('eventsEmpty')}</p>`}</details>`;
 }
-
+const COACH = [['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['buy'],['coBack']];
 function applyCoach(){
   document.querySelectorAll('.coach').forEach(e=>e.classList.remove('coach'));
+  if(demo.on) return;
   const i = currentStep(); if(i<0) return;
-  const targets = progress()[i].coach || [];
-  for(const k of targets){
-    const inSheet = document.querySelector(`#sheet [data-coach="${k}"]`);
-    const el = state.sheet ? inSheet : document.querySelector(`#app [data-coach="${k}"], #guide [data-coach="${k}"]`);
-    if(el){ el.classList.add('coach'); break; }
-    if(!state.sheet && k.startsWith('g-')){ const g = document.querySelector(`#guide [data-coach="${k}"]`); if(g){ g.classList.add('coach'); break; } }
-  }
+  const k = COACH[i][0]; const root = state.sheet ? '#sheet' : '#app';
+  const sel = k==='cb-p2' ? `${root} [data-cb="p2"]` : k==='toCheckout' ? `${root} [data-act="toCheckout"]` : k==='openCartBtn' ? `${root} [data-act="openCart"]` : k==='coBack' ? `${root} [data-act="coBack"]` : `${root} [data-coach="${k}"]`;
+  const el = document.querySelector(sel); if(el) el.classList.add('coach');
 }
 
 /* ============ render ============ */
 function render(){
   const v = top_(); let html = '', light = false;
-  if(v.v==='pdp'){ html = vPDP(v.pid); light = true; if(!v.logged){ v.logged = true; log('pdp_view',{pid:v.pid, bundle_open:!!bundleOpen()}); } }
-  else if(v.v==='cart'){ html = vCart(); if(!v.logged){ v.logged=true; log('cart_view',{items:state.cart.length}); } }
+  if(v.v==='home') html = vHome();
+  else if(v.v==='pdp'){ html = vPDP(v.pid); light = true; }
+  else if(v.v==='cart') html = vCart();
   else if(v.v==='checkout') html = vCheckout();
-  else if(v.v==='success') html = vSuccess(v.oid);
-  else if(v.v==='orders'){ html = vOrders(); }
-  const app = document.getElementById('app');
-  app.innerHTML = html;
+  else if(v.v==='success'){ html = vSuccess(); light = true; }
+  else if(v.v==='orders') html = vOrders();
+  document.getElementById('app').innerHTML = html;
   document.getElementById('screen').classList.toggle('annot', state.annotate);
-  statusBar(v.v==='success');
+  statusBar(light || v.v==='home');
   if(!state.sheet && document.getElementById('sheet').classList.contains('open')) renderSheet();
   renderPanels(); applyCoach();
 }
 
 /* ============ auto demo ============ */
-I.play = '<path d="M8 5.5v13l11-6.5z"/>';
-Object.assign(T.en, {
-  demoPlay:'Play auto demo', demoStop:'Stop', demoRunning:'Auto demo running…', demoDone:'Demo finished. Try the edge cases yourself.',
-  d1:'Linh needs shampoo (₫59,000). Shipping adds ₫23,000, 39% of the order. New: a Shipping Together line under delivery.',
-  d2:'She adds it to cart and opens the cart.',
-  d3:'The cart shows the shipping cost up front, before checkout.',
-  d4:'At checkout she opens Shipping option.',
-  d5:'She picks Shipping Together with Sunday delivery. No countdown, no add-on suggestions.',
-  d7:'Order placed and held for her Sunday parcel.',
-  d9:'She searches for a face wash she actually needs.',
-  d10:'The product page says it can join her Sunday parcel for ₫0 shipping.',
-  d11:'Shipping ₫0. Her parcel is now worth ₫204,000.',
-  d14:'Sunday: one parcel arrives.'
-});
-Object.assign(T.vi, {
-  demoPlay:'Chạy demo tự động', demoStop:'Dừng', demoRunning:'Đang chạy demo…', demoDone:'Hết demo. Hãy tự thử các edge case.',
-  d1:'Linh cần dầu gội (₫59.000). Phí ship thêm ₫23.000, bằng 39% đơn. Mới: dòng Gom đơn ship cùng ngay dưới thông tin giao hàng.',
-  d2:'Linh thêm vào giỏ và mở giỏ hàng.',
-  d3:'Giỏ hàng báo trước phí ship, trước khi thanh toán.',
-  d4:'Ở bước thanh toán, Linh mở Phương thức vận chuyển.',
-  d5:'Linh chọn Gom đơn ship cùng, nhận Chủ nhật. Không đếm ngược, không gợi ý mua thêm.',
-  d6:'Linh trả ₫23.000 phí ship lúc này. Khoản này được hoàn nếu kiện đạt ₫200.000 trước 23:59 thứ Sáu.',
-  d7:'Đặt hàng xong, đơn được giữ cho kiện Chủ nhật.',
-  d8:'Hai ngày sau: sáng thứ Sáu.',
-  d9:'Linh tìm sữa rửa mặt đang thật sự cần.',
-  d10:'Trang sản phẩm báo món này vào chung kiện Chủ nhật, ship ₫0.',
-  d11:'Phí ship ₫0. Kiện giờ trị giá ₫204.000.',
-  d12:'Đơn mua: kiện đã vượt ₫200.000, ₫23.000 đang chờ hoàn.',
-  d13:'Qua 23:59 thứ Sáu. Kiện được chốt, ₫23.000 về lại ShopeePay.',
-  d14:'Chủ nhật: nhận một kiện duy nhất.',
-  d15:'Hai nhu cầu thật, một kiện, tiết kiệm ₫46.000 phí ship so với đặt riêng từng đơn.'
-});
-Object.assign(T.en, {
-  demoPlay:'Play auto demo · 2 scenarios',
-  sc1T:'Scenario 1 of 2', sc1H:'The parcel reaches ₫200,000', sc1P:'Linh orders shampoo now and a face wash 3 days later. Both ship in one parcel, free.',
-  sc2T:'Scenario 2 of 2', sc2H:'The parcel stays under ₫200,000', sc2P:'Linh orders only the shampoo. At the cut-off she chooses: ship it for ₫15,000 instead of ₫23,000, or cancel.',
-  capS1:'Scenario 1 · parcel reaches ₫200k', capS2:'Scenario 2 · parcel stays under ₫200k',
-  endT:'Demo complete', endH:'Real needs only, no pressure to buy more',
-  end1:'<b>Scenario 1: ₫204,000 parcel</b>Free shipping. Saved ₫46,000 vs two separate orders.',
-  end2:'<b>Scenario 2: ₫59,000 parcel</b>Shipped for ₫15,000 instead of ₫23,000, or cancel for a full refund.',
-  e1:'Linh orders only the shampoo and picks Sunday delivery.'
-});
-Object.assign(T.vi, {
-  demoPlay:'Chạy demo tự động · 2 kịch bản',
-  sc1T:'Kịch bản 1/2', sc1H:'Kiện đạt ₫200.000', sc1P:'Linh đặt dầu gội, 3 ngày sau đặt thêm sữa rửa mặt. Cả hai đi chung một kiện, miễn phí ship.',
-  sc2T:'Kịch bản 2/2', sc2H:'Kiện chưa đạt ₫200.000', sc2P:'Linh chỉ đặt dầu gội. Tới giờ chốt, Linh chọn: giao với ₫15.000 thay vì ₫23.000, hoặc hủy.',
-  capS1:'Kịch bản 1 · kiện đạt ₫200k', capS2:'Kịch bản 2 · kiện dưới ₫200k',
-  endT:'Hết demo', endH:'Chỉ nhu cầu thật, không ép mua thêm',
-  end1:'<b>Kịch bản 1: kiện ₫204.000</b>Miễn phí ship. Tiết kiệm ₫46.000 so với đặt riêng hai đơn.',
-  end2:'<b>Kịch bản 2: kiện ₫59.000</b>Giao với ₫15.000 thay vì ₫23.000, hoặc hủy và được hoàn đủ.',
-  e1:'Linh chỉ đặt dầu gội và chọn nhận Chủ nhật.'
-});
-const SCRIPT2 = [
-  {c:'e1', tap:'#app [data-coach="add"]'}, {tap:'#sheet [data-act="confirmAdd"]'}, {tap:'#app [data-act="openCart"]'}, {tap:'#app [data-act="toCheckout"]'},
-  {tap:'#app [data-act="sheetShip"]'}, {tap:'#sheet [data-dow="0"]'}, {tap:'#sheet [data-act="confirmShip"]'},
-  {c:'e2', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'},
-  {c:'e3', tap:'#guide [data-act="cutoff"]'},
-  {c:'e4', p:'#sheet .kv2.dec'},
-  {c:'e5', tap:'#sheet [data-act="decideShip"]'},
-  {tap:'#guide [data-act="deliver"]'}, {tap:'#app [data-tab="done"]'},
-  {c:'e6', p:'#app .ocard'}
-];
 const SCRIPT = [
-  {c:'d1', p:'#app .st-row'},
+  {c:'d1', tap:'#app [data-coach="tile-p1"]'},
+  {c:'d2', p:'#app .ship'},
   {tap:'#app [data-coach="add"]'}, {tap:'#sheet [data-act="confirmAdd"]'},
-  {c:'d2', tap:'#app [data-act="openCart"]'},
-  {c:'d3', p:'#app .cart-tip'},
+  {c:'d3', p:'#sheet .gom'}, {tap:'#sheet [data-act="openCart"]'},
+  {c:'d4', p:'#app .gom .gom-bar'},
+  {c:'d5', tap:'#app [data-cb="p2"]'},
+  {c:'d6', p:'#app .bingo'},
   {tap:'#app [data-act="toCheckout"]'},
-  {c:'d4', tap:'#app [data-act="sheetShip"]'},
-  {c:'d5', tap:'#sheet [data-dow="0"]'}, {tap:'#sheet [data-act="confirmShip"]'},
-  {c:'d6', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'},
-  {c:'d7', p:'#app .srow'},
-  {c:'d8', tap:'#guide [data-act="ff2"]'},
-  {c:'d9', tap:'#guide [data-act="search"]'},
-  {c:'d10', p:'#app .st-row'},
-  {tap:'#app [data-coach="buy"]'}, {tap:'#sheet [data-act="confirmAdd"]'},
-  {c:'d11', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'},
-  {tap:'#app .ok-hero [data-act="toOrders"]'},
-  {c:'d12', p:'#app .pd'},
-  {c:'d13', tap:'#guide [data-act="cutoff"]'}, {p:'#app .obanner'},
-  {c:'d14', tap:'#guide [data-act="deliver"]'}, {tap:'#app [data-tab="done"]'},
-  {c:'d15', p:'#app .ocard'}
+  {c:'d7', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'},
+  {tap:'#app [data-act="toOrders"]'},
+  {c:'d8', p:'#app .trip'}
+];
+const SCRIPT2 = [
+  {c:'e1', tap:'#app [data-coach="tile-p1"]'}, {tap:'#app [data-coach="buy"]'}, {tap:'#sheet [data-act="confirmAdd"]'},
+  {c:'e2', p:'#app .shipbox'},
+  {c:'e3', tap:'#app [data-act="coBack"]'},
+  {c:'e4', p:'#sheet .pop-h'},
+  {c:'e5', tap:'#sheet [data-act="popVoucher"]'},
+  {c:'e6', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'},
+  {c:'e7', p:'#app .ok-hero'}
 ];
 const demo = {on:false};
 const fingerEl = Object.assign(document.createElement('div'), {id:'finger'}); document.body.appendChild(fingerEl);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function dwait(ms){
-  const run = demo.run;
-  let left = demo.fast ? Math.min(ms, 15) : ms;
+  const run = demo.run; let left = demo.fast ? Math.min(ms, 15) : ms;
   if(demo.fast){ await sleep(left); if(!demo.on || demo.run!==run) throw 'stop'; return; }
-  while(left > 0 || demo.paused){
-    if(!demo.on || demo.run!==run) throw 'stop';
-    const step = Math.min(50, left > 0 ? left : 50);
-    await sleep(step);
-    if(!demo.paused) left -= step;
-  }
+  while(left > 0 || demo.paused){ if(!demo.on || demo.run!==run) throw 'stop'; const step = Math.min(50, left > 0 ? left : 50); await sleep(step); if(!demo.paused) left -= step; }
   if(!demo.on || demo.run!==run) throw 'stop';
 }
 function setPaused(v){
-  demo.paused = v;
-  document.body.classList.toggle('paused', v);
-  const f = document.getElementById('pauseFloat');
-  f.textContent = t(v ? 'demoResume' : 'demoPauseB') + ' · Space';
-  f.setAttribute('aria-pressed', v);
+  demo.paused = v; document.body.classList.toggle('paused', v);
+  const f = document.getElementById('pauseFloat'); f.textContent = t(v ? 'demoResume' : 'demoPauseB') + ' · Space'; f.setAttribute('aria-pressed', v);
   renderPanels();
 }
-const STEP_TO_DEMO = [1,3,4,6,8,9,12,13,14]; // manual step -> scenario 1 demo caption
-function capCount(sc){ try { return (sc===1 ? SCRIPT : SCRIPT2).filter(s=>s.c).length; } catch(e){ return sc===1 ? 15 : 6; } }
-function jumpHtml(){
-  return `<div class="jump"><div class="jump-h">${t('jumpH')}</div>${[1,2].map(sc=>`<div class="jump-l">${t('jumpSc',{n:sc})}</div><div class="jump-r">${Array.from({length:capCount(sc)},(_,i)=>`<button class="jn" data-act="demoJump" data-s="${sc}" data-n="${i+1}" aria-label="${t('jumpSc',{n:sc})}, ${i+1}">${i+1}</button>`).join('')}</div>`).join('')}</div>`;
-}
-function markJump(){
-  document.querySelectorAll('.jn').forEach(b => b.classList.toggle('cur', !!(demo.on && demo.cur && +b.dataset.s===demo.cur.s && +b.dataset.n===demo.cur.n)));
-}
-async function findEl(sel){
-  for(let i=0;i<30;i++){ const el = document.querySelector(sel); if(el && el.getClientRects().length) return el; await dwait(100); }
-  throw new Error('demo target missing: '+sel);
-}
+function capCount(sc){ return (sc===1 ? SCRIPT : SCRIPT2).filter(s=>s.c).length; }
+function markJump(){}
+async function findEl(sel){ for(let i=0;i<30;i++){ const el = document.querySelector(sel); if(el && el.getClientRects().length) return el; await dwait(100); } throw new Error('demo target missing: '+sel); }
 function scrollToEl(el){
   const sc = el.closest('.body, .sh-b, .panel'); if(!sc) return false;
   const r = el.getBoundingClientRect(), s = sc.getBoundingClientRect();
   if(r.top >= s.top + 40 && r.bottom <= s.bottom - 40) return false;
   const k = s.height / sc.clientHeight || 1;
-  sc.scrollTo({top: sc.scrollTop + (r.top + r.height/2 - (s.top + s.height/2)) / k, behavior:'smooth'});
-  return true;
+  sc.scrollTo({top: sc.scrollTop + (r.top + r.height/2 - (s.top + s.height/2)) / k, behavior:'smooth'}); return true;
 }
 function placeCaption(el){
   const cap = document.getElementById('cap'), scr = document.getElementById('screen').getBoundingClientRect();
@@ -1578,20 +1260,14 @@ function placeCaption(el){
   cap.classList.toggle('top', inPhone && (r.top + r.height/2) > scr.top + scr.height*0.5);
 }
 async function pointAt(sel){
-  const el = await findEl(sel);
-  if(scrollToEl(el)) await dwait(450);
-  placeCaption(el);
-  const r = el.getBoundingClientRect();
-  fingerEl.classList.add('on');
-  fingerEl.style.transform = `translate(${r.left + r.width/2}px, ${r.top + r.height/2}px)`;
-  await dwait(750);
-  return el;
+  const el = await findEl(sel); if(scrollToEl(el)) await dwait(450); placeCaption(el);
+  const r = el.getBoundingClientRect(); fingerEl.classList.add('on');
+  fingerEl.style.transform = `translate(${r.left + r.width/2}px, ${r.top + r.height/2}px)`; await dwait(750); return el;
 }
 function showCaption(n, total, key){
   const cap = document.getElementById('cap');
   cap.querySelector('.cap-s').textContent = demo.scen ? t(demo.scen) : '';
-  cap.querySelector('.cap-n').textContent = n ? `${n}/${total}` : '';
-  cap.querySelector('.cap-n').style.display = n ? '' : 'none';
+  cap.querySelector('.cap-n').textContent = n ? `${n}/${total}` : ''; cap.querySelector('.cap-n').style.display = n ? '' : 'none';
   cap.querySelector('.cap-t').textContent = t(key);
   if(document.getElementById('sheet').classList.contains('open')) cap.classList.add('top');
   cap.classList.add('on');
@@ -1599,123 +1275,77 @@ function showCaption(n, total, key){
 async function runDemo(script, sc){
   const total = script.filter(s=>s.c).length; let n = 0;
   for(const s of script){
-    if(s.c){
-      n++; demo.cur = {s:sc, n}; showCaption(n, total, s.c); markJump();
-      if(demo.target && demo.target.s===sc && demo.target.n===n){ demo.target = null; demo.fast = false; document.body.classList.remove('ff'); clearTimeout(toastT); document.getElementById('toast').classList.remove('on'); setPaused(true); markJump(); }
-      await dwait(1500);
-    }
-    if(s.p){ await pointAt(s.p); await dwait(1300); }
+    if(s.c){ n++; demo.cur = {s:sc, n}; showCaption(n, total, s.c);
+      if(demo.target && demo.target.s===sc && demo.target.n===n){ demo.target = null; demo.fast = false; document.body.classList.remove('ff'); clearTimeout(toastT); document.getElementById('toast').classList.remove('on'); setPaused(true); }
+      await dwait(1600); }
+    if(s.p){ await pointAt(s.p); await dwait(1400); }
     if(s.tap){ const el = await pointAt(s.tap); fingerEl.classList.remove('tap'); void fingerEl.offsetWidth; fingerEl.classList.add('tap'); await dwait(220); el.click(); await dwait(800); }
   }
 }
 async function showScene(tag, h, body){
-  const el = document.getElementById('scene');
-  document.getElementById('cap').classList.remove('on'); fingerEl.classList.remove('on');
-  el.innerHTML = `<span class="sc-t">${t(tag)}</span><h2>${t(h)}</h2>${body}`;
-  el.classList.add('on');
+  const el = document.getElementById('scene'); document.getElementById('cap').classList.remove('on'); fingerEl.classList.remove('on');
+  el.innerHTML = `<span class="sc-t">${t(tag)}</span><h2>${t(h)}</h2>${body}`; el.classList.add('on');
 }
 function hideScene(){ document.getElementById('scene').classList.remove('on'); }
 function endDemo(){
-  demo.on = false; demo.paused = false; document.body.classList.remove('paused'); document.body.classList.remove('playing');
-  fingerEl.classList.remove('on','tap'); document.getElementById('cap').classList.remove('on'); hideScene(); demo.scen = null;
-  renderPanels(); applyCoach();
+  demo.on = false; demo.paused = false; document.body.classList.remove('paused','playing');
+  fingerEl.classList.remove('on','tap'); document.getElementById('cap').classList.remove('on'); hideScene(); demo.scen = null; renderPanels(); applyCoach();
 }
-A.demoPlay = async (d) => {
+A.demoPlay = async () => {
   if(demo.on) return;
   demo.run = (demo.run||0) + 1; const myRun = demo.run;
   const tg = demo.target; demo.fast = !!tg; document.body.classList.toggle('ff', !!tg); demo.cur = null;
   A.reset(); demo.on = true; document.body.classList.add('playing');
   const scr = document.getElementById('screen').getBoundingClientRect();
-  fingerEl.style.transition = 'none'; fingerEl.style.transform = `translate(${scr.left+scr.width/2}px, ${scr.top+scr.height*0.6}px)`;
-  void fingerEl.offsetWidth; fingerEl.style.transition = '';
-  renderPanels();
-  document.querySelectorAll('.body, .panel').forEach(b=>b.scrollTop=0);
+  fingerEl.style.transition = 'none'; fingerEl.style.transform = `translate(${scr.left+scr.width/2}px, ${scr.top+scr.height*0.6}px)`; void fingerEl.offsetWidth; fingerEl.style.transition = '';
+  renderPanels(); document.querySelectorAll('.body, .panel').forEach(b=>b.scrollTop=0);
   try{
     if(!tg || tg.s===1){
-      showScene('sc1T','sc1H',`<p>${t('sc1P')}</p>`); await dwait(3200); hideScene(); await dwait(350);
+      showScene('sc1T','sc1H',`<p>${t('sc1P')}</p>`); await dwait(3400); hideScene(); await dwait(350);
       demo.scen = 'capS1'; await runDemo(SCRIPT, 1); await dwait(1200);
       showScene('sc2T','sc2H',`<p>${t('sc2P')}</p>`); await dwait(1200);
     }
-    A.reset(); document.querySelectorAll('.body').forEach(b=>b.scrollTop=0); await dwait(2000); hideScene(); await dwait(350);
+    A.reset(); document.querySelectorAll('.body').forEach(b=>b.scrollTop=0);
+    if(tg && tg.s===2) showScene('sc2T','sc2H',`<p>${t('sc2P')}</p>`);
+    await dwait(2200); hideScene(); await dwait(350);
     demo.scen = 'capS2'; await runDemo(SCRIPT2, 2); await dwait(1500);
     demo.scen = null;
-    showScene('endT','endH',`<ul><li>${t('end1')}</li><li>${t('end2')}</li></ul>`); await dwait(6500);
+    showScene('endT','endH',`<ul><li>${t('end1')}</li><li>${t('end2')}</li></ul>`); await dwait(7000);
   } catch(err){ if(err!=='stop') console.error(err); }
   if(demo.run===myRun){ demo.fast = false; demo.target = null; document.body.classList.remove('ff'); endDemo(); }
 };
-A.demoStop = () => endDemo();
 A.resetAll = () => { if(demo.on){ demo.run = (demo.run||0) + 1; endDemo(); } A.reset(); };
-A.demoJump = (d) => {
-  demo.target = {s:+d.s, n:+d.n};
-  demo.on = false; demo.paused = false; document.body.classList.remove('paused');
-  A.demoPlay();
-};
+A.demoJump = d => { demo.target = {s:+d.s, n:+d.n}; demo.run = (demo.run||0) + 1; demo.on = false; demo.paused = false; document.body.classList.remove('paused'); A.demoPlay(); };
 A.demoPause = () => { if(demo.on) setPaused(!demo.paused); };
 function stepMove(dir){
-  if(!demo.on || !demo.cur) return;
-  let {s, n} = demo.cur; n += dir;
+  if(!demo.on || !demo.cur) return; let {s, n} = demo.cur; n += dir;
   if(n < 1){ if(s===1) return; s = 1; n = capCount(1); }
   if(n > capCount(s)){ if(s===2) return; s = 2; n = 1; }
   A.demoJump({s, n});
 }
 A.demoPrev = () => stepMove(-1);
 A.demoNext = () => stepMove(1);
-Object.assign(T.en, {demoPauseB:'Pause', demoResume:'Resume', demoPausedTxt:'Demo paused'});
-Object.assign(T.vi, {demoPauseB:'Tạm dừng', demoResume:'Tiếp tục', demoPausedTxt:'Đang tạm dừng'});
 A.evToggle = () => { state.evOpen = !state.evOpen; renderPanels(); };
-Object.assign(T.en, {hoodH:'Money check', hoodSub:'Live numbers so you can verify every total in the phone.',
-  hShipFree:'Free (parcel ≥ ₫200,000)', hShipOpen:'₫0 now · {fee} or cancel at cut-off', hShipWait:'Waiting for her choice', hShipPaid:'{fee} paid',
-  rulesShort:'Parcel ≥ ₫200,000 → free shipping. Under ₫200,000 at cut-off → ship for ₫15,000 or cancel. Standard shipping is ₫23,000 per order.',
-  eventsSum:'Analytics events ({n})'});
-Object.assign(T.vi, {hoodH:'Kiểm tra tiền', hoodSub:'Số liệu trực tiếp để đối chiếu mọi con số trên điện thoại.',
-  hShipFree:'Miễn phí (kiện ≥ ₫200.000)', hShipOpen:'₫0 lúc này · {fee} hoặc hủy khi chốt', hShipWait:'Chờ Linh chọn', hShipPaid:'Đã trả {fee}',
-  rulesShort:'Kiện ≥ ₫200.000 → miễn phí ship. Dưới ₫200.000 khi chốt → giao với ₫15.000 hoặc hủy. Giao tiêu chuẩn ₫23.000 mỗi đơn.',
-  eventsSum:'Sự kiện analytics ({n})'});
-
-Object.assign(T.en, {
-  guideLead:'Linh is a 20-year-old student in Thu Duc. She wants a ₫59,000 bottle of shampoo, but shipping adds ₫23,000, 39% of the order, so she would probably leave it in the cart. Follow her week with Shipping Together.',
-  stepsH:'Step by step', hoodH:'Cost check', hoodSub:'Updates live as you tap through the phone.',
-  dotJump:'Jump the demo to this step', scExpH:'The demo plays two cases:', jumpH:'Click a number to jump to that demo step (it pauses there):', jumpSc:'Case {n}',
-  scExp1:'Linh later orders a face wash she needs, the parcel passes ₫200,000 and ships free.',
-  scExp2:'Linh orders nothing else, the parcel stays under ₫200,000 and she ships it for ₫15,000 instead of ₫23,000 (or cancels).', scExpTip:'Tip: click a step number below to jump the demo there.',
-  cmpH:'Standard vs Shipping Together', cmpEmpty:'Place an order with Shipping Together to see the before and after cost.',
-  cmpStd:'Standard ({n} order{s})', cmpTog:'Shipping Together', cmpItems:'Items', cmpShip:'Shipping', cmpTotal:'Total',
-  cmpSave:'Linh saves {v} on shipping', cmpNoteOpen:'If the parcel reaches ₫200,000 before the cut-off, shipping drops to ₫0.', cmpNoteDecide:'Or she cancels for a full refund.'
-});
-Object.assign(T.vi, {
-  guideLead:'Linh 20 tuổi, là sinh viên ở Thủ Đức. Linh muốn mua một chai dầu gội giá ₫59.000, nhưng phí ship tới ₫23.000, bằng 39% tiền hàng, nên nhiều khả năng Linh sẽ bỏ lại trong giỏ. Cùng theo dõi một tuần mua sắm của Linh khi có Gom đơn ship cùng.',
-  stepsH:'Tự bấm từng bước', hoodH:'So sánh chi phí', hoodSub:'Tự cập nhật theo từng thao tác trên điện thoại.',
-  dotJump:'Nhảy demo tới bước này', scExpH:'Demo chạy lần lượt 2 trường hợp:', jumpH:'Bấm số để nhảy tới bước đó trong demo (demo sẽ dừng ở đó):', jumpSc:'Trường hợp {n}',
-  scExp1:'Vài ngày sau Linh mua thêm sữa rửa mặt đang cần, kiện vượt ₫200.000 nên được miễn phí ship.',
-  scExp2:'Linh không mua thêm gì, kiện dưới ₫200.000 nên Linh trả ₫15.000 thay vì ₫23.000 (hoặc hủy đơn).', scExpTip:'Mẹo: bấm vào số thứ tự của bước bên dưới để demo nhảy tới bước đó.',
-  cmpH:'Giao thường và Gom đơn ship cùng', cmpEmpty:'Đặt một đơn bằng Gom đơn ship cùng để xem chi phí trước và sau.',
-  cmpStd:'Giao thường ({n} đơn)', cmpTog:'Gom đơn', cmpItems:'Tiền hàng', cmpShip:'Phí ship', cmpTotal:'Tổng',
-  demoPlay:'Chạy demo tự động · 2 trường hợp', sc1T:'Trường hợp 1/2', sc2T:'Trường hợp 2/2', capS1:'Trường hợp 1 · kiện đạt ₫200k', capS2:'Trường hợp 2 · kiện dưới ₫200k', try2:'Trường hợp 2 của demo tự động chạy trọn nhánh này.',
-  cmpSave:'Linh tiết kiệm {v} phí ship', cmpNoteOpen:'Nếu kiện đạt ₫200.000 trước giờ chốt, phí ship còn ₫0.', cmpNoteDecide:'Hoặc Linh hủy đơn và được hoàn tiền toàn bộ.'
-});
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if(!el) return;
-  if(demo.on && e.isTrusted && el.dataset.act!=='demoStop' && el.dataset.act!=='resetAll' && el.dataset.act!=='demoPause' && el.dataset.act!=='demoJump' && el.dataset.act!=='demoPrev' && el.dataset.act!=='demoNext') return;
-  if(el.disabled || el.getAttribute('aria-disabled')==='true' && el.dataset.act!=='toCheckout') return;
+  const ctl = ['resetAll','demoPause','demoJump','demoPrev','demoNext','evToggle'];
+  if(demo.on && e.isTrusted && !ctl.includes(el.dataset.act)) return;
+  if(el.disabled) return;
   const fn = A[el.dataset.act]; if(fn){ e.preventDefault(); fn(el.dataset); }
 });
 document.addEventListener('keydown', e => {
-  if((e.key==='Enter'||e.key===' ') && e.target.matches('[role="radio"][tabindex],[role="button"][tabindex]')){ e.preventDefault(); e.target.click(); }
   if(e.key===' ' && demo.on){ e.preventDefault(); A.demoPause(); return; }
   if(e.key==='ArrowLeft' && demo.on){ e.preventDefault(); A.demoPrev(); return; }
   if(e.key==='ArrowRight' && demo.on){ e.preventDefault(); A.demoNext(); return; }
   if(e.key==='Escape' && demo.on){ A.demoPause(); return; }
-  if(e.key==='Escape' && state.sheet) closeSheet();
+  if(e.key==='Escape' && state.sheet && state.sheet.name!=='pop') closeSheet();
 });
-
-/* fit phone to viewport */
 function fit(){
   const w = document.getElementById('phoneWrap');
   if(innerWidth<=760){ w.style.transform=''; w.style.height=''; return; }
   const s = Math.min(1, (innerHeight-70)/868);
   w.style.transform = `scale(${s})`; w.style.height = (868*s)+'px'; w.style.width = '414px';
-  w.style.marginBottom = '0';
 }
 addEventListener('resize', fit); fit();
 render();

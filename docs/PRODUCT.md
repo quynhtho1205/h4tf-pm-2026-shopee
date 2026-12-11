@@ -17,15 +17,15 @@ Secondary audience for this prototype: H4TF PMA 2026 judges, who operate it once
 
 ## Product Purpose
 
-"Shipping Together" lets a shopper order now with ₫0 shipping, pick a delivery day within 5 days, and receive everything ordered before the cut-off (the night before delivery) in one parcel. If the parcel reaches 200,000 VND, shipping is free. If not, at the cut-off the shopper chooses: ship it for a reduced ₫15,000 (instead of the standard ₫23,000, as a reward for waiting) or cancel for a full refund. Success = higher Cart -> Order placed rate for 18-24 without a rise in 24h cancellations (baseline 5.9%) or returns.
+"Shipping Together" (v2, after mentor review on 10 Dec 2026) groups items that are already in the shopper's cart and ship from the same hub, so they are picked up in one trip and pay one shipping fee. The cart shows the group with a progress bar to 200,000 VND. Fee for a trip of 2+ items: under 100k −30%, 100–149k −50%, 150–199k −75%, from 200k free. Orders from the same hub within 24 hours join the same trip, and any better tier is refunded to ShopeePay. If a shopper taps back at checkout while shipping is at least 15% of the order, an exit popup (max once per 24h, no timer) offers a shipping voucher that caps shipping at 15% of the order (min ₫5,000) or grouping with same-hub cart items. Tier % and the 15% cap are A/B parameters. Success = higher Cart -> Checkout -> Order rate for 18-24 without a rise in cancellations or returns.
 
 ## Positioning
 
-Shipping cost is lowered by removing parcels, not by subsidising each order, and nobody is asked to buy more to qualify.
+Shipping cost is lowered by sharing pickup trips by hub, not by subsidising each order, and nobody is asked to buy items that are not already in their cart.
 
 ## Operating Context
 
-Lives inside the existing Shopee app flow: Product page -> Cart -> Checkout (shipping option) -> Order placed -> My purchases. Judges open it on a laptop; the shopper surface is a phone.
+Lives inside the existing Shopee app flow: Home -> Product page -> Add to cart -> Cart (Shipping Together group) -> Checkout (exit popup) -> Order placed -> My purchases. Judges open it on a laptop; the shopper surface is a phone.
 
 ## Capabilities and Constraints
 
@@ -44,7 +44,8 @@ Case dataset (simulated) in the team repo `data/raw/Shopee_Case_Dataset.xlsx`; t
 
 ## Product Principles
 
-1. Real needs only: never suggest extra items to reach the threshold.
-2. Say the cost up front: shipping, date and refund rule visible before the order is placed.
-3. The shopper stays in control: change day, cancel or ship standard at any time.
-4. Familiar over novel: one new shipping option inside screens shoppers already know.
+1. Real needs only: group only items already in the cart; never suggest new items to reach the threshold.
+2. Say the cost up front: progress to 200k, tier and fee visible in the cart before checkout.
+3. The shopper stays in control: cancellations and returns work exactly as Shopee's current policy.
+4. Logistics-aware: group by hub, keep the window to 24h (Shopee's pickup cycle), no long holding in a warehouse.
+5. No pressure: no countdown timers; the exit popup shows at most once per 24 hours.
