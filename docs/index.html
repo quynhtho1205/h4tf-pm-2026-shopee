@@ -786,6 +786,7 @@ const T = {
   guideTitle:'Try Shipping Together', guideSub:'Order Conversion · Cart → Checkout · H1 2027',
   guideLead:'Linh, 20, a student in Thu Duc, opens Shopee at 20:30. She needs a ₫59,000 shampoo, but shipping alone is ₫23,000 (39% of the order). Her cart already holds a face wash she saved two days ago from a shop in the same hub.',
   lang:'Language', annot:'Show what is new', reset:'Reset', stepsH:'Step by step', tryH:'Try the edge cases',
+  n1:'<b>View product 1 (shampoo).</b> The product page shows "Ships from Thu Duc hub" and the expected shipping fee.', n2:'<b>Add to cart.</b> A panel shows the same-hub items already in the cart.', n3:'<b>Open the cart.</b> Same-hub items sit in one Shipping Together group with a progress bar.', n4:'<b>Tick product 2 (face wash).</b> The total reaches ₫204,000: free shipping.', n5:'<b>Check out.</b> Both items ship in one trip, shipping ₫0 instead of ₫46,000.', n6:'<b>Open Notifications.</b> See "Grouped order placed" and the amount saved.',
   s1:'<b>Open the app</b> and tap the shampoo.', s2:'<b>Add to cart.</b> A panel shows which items already in her cart ship from the same hub.',
   s3:'<b>Open the cart.</b> Same-hub items sit in one Shipping Together group with a progress bar.',
   s4:'<b>Tick the face wash.</b> The bar reaches ₫200,000: free shipping.', s5:'<b>Check out.</b> One trip, shipping ₫0 instead of ₫46,000.',
@@ -870,6 +871,7 @@ const T = {
   guideTitle:'Trải nghiệm Shipping Together', guideSub:'Order Conversion · Giỏ hàng → Thanh toán · H1 2027',
   guideLead:'Linh 20 tuổi, sinh viên ở Thủ Đức, mở Shopee lúc 20:30. Linh cần chai dầu gội ₫59.000, nhưng riêng phí ship đã ₫23.000 (39% đơn). Trong giỏ của Linh có sẵn một chai sữa rửa mặt Linh lưu từ 2 ngày trước, của một shop cùng kho.',
   lang:'Ngôn ngữ', annot:'Đánh dấu phần mới', reset:'Làm lại', stepsH:'Tự bấm từng bước', tryH:'Thử thêm các tình huống khác',
+  n1:'<b>Xem sản phẩm 1 (dầu gội).</b> Trang sản phẩm ghi "Gửi từ Kho Thủ Đức" và phí ship dự kiến.', n2:'<b>Thêm vào giỏ.</b> Bảng nhỏ hiện các món cùng kho đã có sẵn trong giỏ.', n3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Shipping Together, có thanh tiến độ.', n4:'<b>Tick chọn sản phẩm 2 (sữa rửa mặt).</b> Tổng đạt ₫204.000, được freeship.', n5:'<b>Thanh toán.</b> Hai món đi một chuyến, phí ship ₫0 thay vì ₫46.000.', n6:'<b>Mở Thông báo.</b> Thấy "Gom đơn thành công" và số tiền tiết kiệm.',
   s1:'<b>Mở app</b> và bấm vào dầu gội.', s2:'<b>Thêm vào giỏ.</b> Bảng nhỏ hiện các món đã có trong giỏ cùng kho.',
   s3:'<b>Mở giỏ hàng.</b> Các món cùng kho nằm chung nhóm Shipping Together, có thanh tiến độ.',
   s4:'<b>Tick sữa rửa mặt.</b> Thanh chạm ₫200.000: miễn phí ship.', s5:'<b>Thanh toán.</b> Một chuyến, phí ship ₫0 thay vì ₫46.000.',
@@ -1308,7 +1310,7 @@ function vCheckout(){
 
 function tabbar(on){
   const unread = state.notifs.filter(n=>!n.read).length;
-  return `<nav class="tabbar"><button class="${on==='home'?'on':''}" data-act="goHome">${ic('homeI')}${t('home')}</button><button data-act="outScope">${ic('mallI')}${t('mall')}</button><button data-act="outScope">${ic('live')}${t('live')}</button><button class="${on==='notif'?'on':''} nf-tab" data-act="toNotif">${ic('bell')}${t('notif')}${unread?`<em class="nf-badge">${unread}</em>`:''}</button><button data-act="toOrders">${ic('user')}${t('me')}</button></nav>`;
+  return `<nav class="tabbar"><button class="${on==='home'?'on':''}" data-act="goHome">${ic('homeI')}${t('home')}</button><button data-act="outScope">${ic('mallI')}${t('mall')}</button><button data-act="outScope">${ic('live')}${t('live')}</button><button class="${on==='notif'?'on':''} nf-tab" data-act="toNotif" data-coach="notif">${ic('bell')}${t('notif')}${unread?`<em class="nf-badge">${unread}</em>`:''}</button><button data-act="toOrders">${ic('user')}${t('me')}</button></nav>`;
 }
 function allTrips(){ return [...Object.values(state.trips), ...state.oldTrips]; }
 function notifList(){
@@ -1421,7 +1423,7 @@ function renderSheet(){
 /* ============ actions ============ */
 const A = {
   back: () => back(), goHome: () => resetTo('home'), closeSheet: () => closeSheet(),
-  openPdp: d => { go('pdp', {pid:d.pid}); log('pdp_view', {pid:d.pid, hub:hubOf(d.pid)}); },
+  openPdp: d => { if(d.pid==='p1') state.flags.pdp1 = true; go('pdp', {pid:d.pid}); log('pdp_view', {pid:d.pid, hub:hubOf(d.pid)}); },
   info: () => { openSheet('info'); log('gom_info_open'); },
   openCart: () => { state.flags.cart = true; go('cart'); state.m.view++; log('gom_section_view', {groups:1}); },
   sheetAdd: d => openSheet('add', {pid:d.pid, mode:d.mode}),
@@ -1498,12 +1500,11 @@ function placeOrder(){
 function progress(){
   const f = state.flags;
   return [
-    {k:'s0', done: f.prog}, {k:'s1', done: f.added}, {k:'s2', done: f.added}, {k:'s3', done: f.cart}, {k:'s4', done: f.bingo},
-    {k:'s5', done: f.placed1}, {k:'s9', done: f.notif}, {k:'s8', done: f.trip}, {k:'s6', done: f.buyAlone}, {k:'s7', done: f.popped}
+    {k:'n1', done: f.pdp1}, {k:'n2', done: f.added}, {k:'n3', done: f.cart}, {k:'n4', done: f.bingo}, {k:'n5', done: f.placed1}, {k:'n6', done: f.notif}
   ];
 }
 function currentStep(){ return progress().findIndex(s=>!s.done); }
-const STEP_TO_DEMO = [[1,1],[1,3],[1,6],[1,7],[1,8],[1,10],[1,11],[1,12],[2,2],[2,4]];
+const STEP_TO_DEMO = [[1,1],[1,4],[1,5],[1,6],[1,8],[1,9]];
 function cmpBlock(){
   const v = top_().v;
   if(v!=='checkout' || !state.co) return `<div class="cmp"><h3>${t('cmpH')}</h3><p class="cmp-empty">${t('cmpEmpty')}</p></div>`;
@@ -1535,7 +1536,7 @@ function renderPanels(){
    <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s btn-play" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
    <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p>${t('rule2')}<p style="margin-top:6px">${t('rule3')}</p></div>`;
 }
-const COACH = [['banner'],['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['openTrip'],['buy'],['coBack']];
+const COACH = [['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['notif']];
 function applyCoach(){
   document.querySelectorAll('.coach').forEach(e=>e.classList.remove('coach'));
   if(demo.on) return;
@@ -1566,10 +1567,6 @@ function render(){
 
 /* ============ auto demo ============ */
 const SCRIPT = [
-  {c:'d0', p:'#app .hslide.st'},
-  {tap:'#app .hslide.st'},
-  {c:'dP', p:'#app .pg-cart .pg-grp'},
-  {tap:'#app .hdr [data-act="back"]'},
   {c:'d1', tap:'#app [data-coach="tile-p1"]'},
   {c:'d2', p:'#app .ship'},
   {c:'dS', p:'#app .near-row'},
