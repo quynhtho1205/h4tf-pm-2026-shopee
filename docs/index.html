@@ -648,6 +648,27 @@ body.paused #finger{animation-play-state:paused}
 .tdisc{position:absolute;top:0;right:0;background:#FFE97A;color:var(--orange-600);font-size:11px;font-weight:700;padding:2px 4px}
 .tloc{display:flex;align-items:center;gap:2px;padding:0 8px 8px;font-size:11px;color:var(--muted)}
 .tloc svg.i{width:12px;height:12px}
+.near-c{display:flex;flex-direction:column}.near-o{display:block;width:100%;text-align:left}
+.tlab{display:flex;align-items:flex-start;gap:3px;margin:6px 6px 0;padding:3px 5px;border-radius:2px;background:var(--teal-50);border:1px solid var(--teal-line);color:var(--teal-strong);font-size:10.5px;line-height:1.3;text-align:left}
+.tlab svg.i{flex:none;width:12px;height:12px;margin-top:1px}.tlab b{display:block;font-weight:700}
+.trip-sh .gom-msg{display:none}.near-c{width:128px}
+.tlab.in{background:#F5F5F5;border-color:#E5E5E5;color:var(--muted)}
+.tile-o{display:block;width:100%;text-align:left}.tl-w{padding:0 2px 8px}.tl-w .tlab{margin:0 6px}
+.home-top .sbox{text-align:left}
+.srh{gap:6px;padding-right:8px}.srh .sin{flex:1;height:34px;border:1.5px solid var(--orange);border-radius:2px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:13.5px}.srh .sin svg.i{width:16px;height:16px;color:#999}
+.srec{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;background:#fff;font-size:12px;color:var(--muted)}.srec span{width:100%}
+.srec button{padding:4px 10px;border-radius:12px;background:#F5F5F5;font-size:12px;color:var(--ink-2)}.srec button.on{background:var(--orange-50);color:var(--orange)}
+.sfil{display:flex;gap:6px;padding:8px 12px;background:#fff;border-top:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none}
+.sfil button{flex:none;height:30px;padding:0 10px;border:1px solid #E5E5E5;border-radius:2px;font-size:12px;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
+.sfil button.on{border-color:var(--orange);color:var(--orange)}
+.sfil .mchip{color:var(--teal-strong);border-color:var(--teal-line);background:var(--teal-50)}.sfil .mchip.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.sfil .mchip svg.i{width:14px;height:14px}
+.mth{display:inline-flex;margin-left:2px}.mth i{width:20px;height:20px;border-radius:3px;overflow:hidden;border:1.5px solid #fff;margin-left:-5px;background:#F2F0EC;display:block}.mth i:first-child{margin-left:0}.mth svg,.mth img{display:block;width:100%;height:100%;object-fit:cover}
+.snote{padding:8px 12px 2px;font-size:12px;color:var(--muted)}
+.trip-sh .ts-p{padding:8px 12px 2px;font-size:12.5px;color:var(--ink-2)}
+.ts-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 12px 0}.ts-cmp div{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink-2)}
+.ts-cmp s{color:var(--muted);font-size:15px}.ts-cmp .on{border-color:var(--teal-line);background:var(--teal-50)}.ts-cmp b{color:var(--teal-strong);font-size:15px}
+.ts-save{display:flex;align-items:center;gap:5px;margin:8px 12px 4px;font-size:12.5px;font-weight:600;color:var(--teal-strong)}.ts-save svg.i{width:15px;height:15px}
 
 /* ---------- v3: program page ---------- */
 .pg-hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 16px;background:linear-gradient(115deg,#F53D2D,#FF6533 60%,#FF8A3D);color:#fff}
@@ -737,47 +758,73 @@ const POP_FLOOR = 5000;         // popup voucher: shipping capped at 15% of orde
 const WIN_H = 24;               // orders from the same hub within 24h join one pickup trip
 const START = () => new Date(2026, 11, 8, 20, 30); // Tue 8 Dec 2026, 20:30 (peak shopping hour)
 
-const HUBS = { td:{en:'Thu Duc hub', vi:'Kho Thủ Đức'}, hn:{en:'Ha Noi hub', vi:'Kho Hà Nội'} };
+const HUBS = { td:{en:'Thu Duc hub', vi:'Kho Thủ Đức'}, hn:{en:'Ha Noi hub', vi:'Kho Hà Nội'}, dn:{en:'Da Nang hub', vi:'Kho Đà Nẵng'} };
 const SHOPS = {
   s1:{name:'Ela De Pure Official', badge:'mall', hub:'td'},
   s2:{name:'Skin Lab Store', badge:'fav', hub:'td'},
   s3:{name:'Papery Hà Nội', badge:'fav', hub:'hn'},
-  s4:{name:'Green Leaf Home', badge:'fav', hub:'td'}
+  s4:{name:'Green Leaf Home', badge:'fav', hub:'td'},
+  s5:{name:'Hanoi Daily Goods', badge:'fav', hub:'hn'},
+  s6:{name:'Mực Tím Studio', badge:'fav', hub:'dn'}
 };
 const PRODUCTS = {
   p1:{cat:'care', shop:'s1', price:59000, orig:79000, sold:'12,4k', rating:'4.9', reviews:'3,2k',
       img:'https://images.unsplash.com/photo-1747858989102-cca0f4dc4a11?w=800&h=800&fit=crop&q=80',
-      name:{en:'Ela De Pure Moisturizing Shampoo 400ml, sulfate-free for dry hair', vi:'Dầu gội dưỡng ẩm Ela De Pure 400ml, không sulfate cho tóc khô'},
+      name:{en:'Ela De Pure Moisturizing Shampoo 400ml, sulfate-free for dry hair', vi:'Dầu gội dưỡng ẩm Ela De Pure 400ml, không sulfate cho tóc khô'}, short:{en:'Shampoo', vi:'Dầu gội'},
       variant:{en:'400ml', vi:'400ml'},
       desc:{en:'Sulfate-free formula for daily washing. Suits dry and damaged hair. One 400ml bottle lasts about 6 weeks.', vi:'Công thức không sulfate, gội hằng ngày được. Phù hợp tóc khô và hư tổn. Chai 400ml dùng khoảng 6 tuần.'}},
-  p2:{cat:'care', shop:'s2', price:145000, orig:179000, sold:'5,8k', rating:'4.8', reviews:'1,1k',
+  p2:{rec:6, cat:'care', shop:'s2', price:145000, orig:179000, sold:'5,8k', rating:'4.8', reviews:'1,1k',
       img:'https://images.unsplash.com/photo-1745133035248-044f76c40507?w=800&h=800&fit=crop&q=80',
-      name:{en:'Gel Facial Cleanser 150ml, low pH for sensitive skin', vi:'Gel rửa mặt 150ml, pH thấp cho da nhạy cảm'},
+      name:{en:'Gel Facial Cleanser 150ml, low pH for sensitive skin', vi:'Gel rửa mặt 150ml, pH thấp cho da nhạy cảm'}, short:{en:'Face wash', vi:'Gel rửa mặt'},
       variant:{en:'150ml', vi:'150ml'},
       desc:{en:'pH 5.5 gel cleanser. Fragrance-free, dermatologist tested.', vi:'Gel rửa mặt pH 5.5. Không hương liệu, đã kiểm nghiệm da liễu.'}},
-  p3:{cat:'care', shop:'s1', price:35000, orig:42000, sold:'20k+', rating:'4.9', reviews:'6,4k',
+  p3:{rec:7, cat:'care', shop:'s1', price:35000, orig:42000, sold:'20k+', rating:'4.9', reviews:'6,4k',
       img:'https://images.unsplash.com/photo-1588774583125-bac783343696?w=800&h=800&fit=crop&crop=focalpoint&fp-x=0.62&fp-y=0.62&fp-z=1.5&q=80',
-      name:{en:'Herbal Mint Toothpaste 120g', vi:'Kem đánh răng thảo mộc bạc hà 120g'},
+      name:{en:'Herbal Mint Toothpaste 120g', vi:'Kem đánh răng thảo mộc bạc hà 120g'}, short:{en:'Toothpaste', vi:'Kem đánh răng'},
       variant:{en:'120g', vi:'120g'}, desc:{en:'', vi:''}},
   p4:{cat:'stat', shop:'s3', price:69000, orig:85000, sold:'2,1k', rating:'4.7', reviews:'540', art:'#8C6B4A',
-      name:{en:'A5 Leather Notebook, 160 dotted pages', vi:'Sổ tay A5 bìa da, 160 trang chấm'},
+      name:{en:'A5 Leather Notebook, 160 dotted pages', vi:'Sổ tay A5 bìa da, 160 trang chấm'}, short:{en:'A5 notebook', vi:'Sổ tay A5'},
       variant:{en:'Brown', vi:'Nâu'}, desc:{en:'', vi:''}},
-  p5:{shop:'s1', cat:'care', price:65000, orig:85000, sold:'8,7k', rating:'4.9', reviews:'2,1k',
+  p5:{rec:1, shop:'s1', cat:'care', price:65000, orig:85000, sold:'8,7k', rating:'4.9', reviews:'2,1k',
       svg:'<rect width="100" height="100" fill="#EFE6DA"/><ellipse cx="50" cy="90" rx="22" ry="3" fill="rgba(0,0,0,.08)"/><rect x="46" y="10" width="8" height="10" fill="#3A3A3A"/><path d="M54 12h12v4H54z" fill="#3A3A3A"/><rect x="40" y="20" width="20" height="8" rx="2" fill="#3A3A3A"/><rect x="33" y="28" width="34" height="61" rx="6" fill="#F7F3EC"/><rect x="33" y="28" width="6" height="61" rx="3" fill="rgba(0,0,0,.06)"/><rect x="40" y="48" width="20" height="20" rx="2" fill="#fff" stroke="#D8CFC2"/><text x="50" y="57" font-size="5" text-anchor="middle" fill="#6B5B45" font-family="Georgia">Ela De Pure</text><text x="50" y="63" font-size="3.6" text-anchor="middle" fill="#9A8A74" font-family="Arial">CONDITIONER</text>',
-      name:{en:'Ela De Pure Moisturizing Conditioner 400ml', vi:'Dầu xả dưỡng ẩm Ela De Pure 400ml'},
+      name:{en:'Ela De Pure Moisturizing Conditioner 400ml', vi:'Dầu xả dưỡng ẩm Ela De Pure 400ml'}, short:{en:'Conditioner', vi:'Dầu xả'},
       variant:{en:'400ml', vi:'400ml'}, desc:{en:'Pairs with the Ela De Pure shampoo. Softens dry hair.', vi:'Dùng cùng dầu gội Ela De Pure. Giúp tóc khô mềm mượt.'}},
-  p6:{shop:'s4', cat:'care', price:89000, orig:110000, sold:'3,4k', rating:'4.8', reviews:'870',
+  p6:{rec:3, shop:'s4', cat:'care', price:89000, orig:110000, sold:'3,4k', rating:'4.8', reviews:'870',
       svg:'<rect width="100" height="100" fill="#E6EFE4"/><circle cx="78" cy="22" r="9" fill="#F4D35E"/><path d="M78 13c2 2 2 4 0 6" stroke="#7BA05B" stroke-width="2" fill="none"/><ellipse cx="46" cy="90" rx="20" ry="3" fill="rgba(0,0,0,.08)"/><rect x="40" y="10" width="12" height="9" rx="2" fill="#5E8C4A"/><path d="M33 22q13-6 26 0v62q0 6-6 6H39q-6 0-6-6z" fill="#9CC48A"/><path d="M33 22q13-6 26 0v62q0 6-6 6H39q-6 0-6-6z" fill="url(#g6)"/><defs><linearGradient id="g6" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="37" y="46" width="18" height="22" rx="2" fill="#fff"/><text x="46" y="55" font-size="4.6" text-anchor="middle" fill="#3F6B30" font-family="Arial" font-weight="bold">BƯỞI</text><text x="46" y="62" font-size="3.4" text-anchor="middle" fill="#6B8F5C" font-family="Arial">Body wash</text>',
-      name:{en:'Pomelo Body Wash 500ml, gentle and fresh', vi:'Sữa tắm hương bưởi 500ml, dịu nhẹ'},
+      name:{en:'Pomelo Body Wash 500ml, gentle and fresh', vi:'Sữa tắm hương bưởi 500ml, dịu nhẹ'}, short:{en:'Body wash', vi:'Sữa tắm'},
       variant:{en:'500ml', vi:'500ml'}, desc:{en:'Natural pomelo scent. Mild formula for daily use.', vi:'Hương bưởi tự nhiên. Công thức dịu nhẹ, dùng hằng ngày.'}},
-  p7:{shop:'s2', cat:'care', price:99000, orig:129000, sold:'6,2k', rating:'4.8', reviews:'1,5k',
+  p7:{rec:2, shop:'s2', cat:'care', price:99000, orig:129000, sold:'6,2k', rating:'4.8', reviews:'1,5k',
       svg:'<rect width="100" height="100" fill="#F6E6E8"/><ellipse cx="50" cy="90" rx="20" ry="3" fill="rgba(0,0,0,.08)"/><rect x="43" y="14" width="14" height="10" rx="2" fill="#E59AA8"/><rect x="34" y="24" width="32" height="65" rx="5" fill="#FCEFF1" stroke="#EBC3CA"/><rect x="36" y="50" width="28" height="37" rx="3" fill="#F7C6CF" opacity=".7"/><rect x="38" y="34" width="24" height="12" rx="2" fill="#fff"/><text x="50" y="41.5" font-size="4.2" text-anchor="middle" fill="#B5576A" font-family="Arial" font-weight="bold">MICELLAR</text><circle cx="44" cy="60" r="1.6" fill="#fff"/><circle cx="55" cy="70" r="1.2" fill="#fff"/><circle cx="48" cy="78" r="1" fill="#fff"/>',
-      name:{en:'Micellar Cleansing Water 300ml for sensitive skin', vi:'Nước tẩy trang Micellar 300ml cho da nhạy cảm'},
+      name:{en:'Micellar Cleansing Water 300ml for sensitive skin', vi:'Nước tẩy trang Micellar 300ml cho da nhạy cảm'}, short:{en:'Micellar water', vi:'Nước tẩy trang'},
       variant:{en:'300ml', vi:'300ml'}, desc:{en:'Removes makeup without rinsing. Fragrance-free.', vi:'Làm sạch lớp trang điểm, không cần rửa lại. Không hương liệu.'}},
-  p8:{shop:'s2', cat:'care', price:129000, orig:159000, sold:'4,9k', rating:'4.9', reviews:'1,2k',
+  p8:{rec:4, shop:'s2', cat:'care', price:129000, orig:159000, sold:'4,9k', rating:'4.9', reviews:'1,2k',
       svg:'<rect width="100" height="100" fill="#E7ECF3"/><ellipse cx="50" cy="80" rx="27" ry="4" fill="rgba(0,0,0,.08)"/><rect x="25" y="38" width="50" height="14" rx="4" fill="#2F4A6D"/><path d="M27 52h46v20q0 7-7 7H34q-7 0-7-7z" fill="#F4F7FB" stroke="#CBD6E4"/><rect x="36" y="58" width="28" height="12" rx="2" fill="#fff" stroke="#DCE4EE"/><text x="50" y="65.5" font-size="4.2" text-anchor="middle" fill="#2F4A6D" font-family="Arial" font-weight="bold">HYDRA 50ml</text><path d="M62 30q4-8 10-6" stroke="#9FB3CC" stroke-width="2" fill="none" stroke-linecap="round"/>',
-      name:{en:'Hydra Moisturizing Cream 50ml', vi:'Kem dưỡng ẩm Hydra 50ml'},
-      variant:{en:'50ml', vi:'50ml'}, desc:{en:'Light gel cream, 24h hydration.', vi:'Kem dạng gel mỏng nhẹ, cấp ẩm 24h.'}}
+      name:{en:'Hydra Moisturizing Cream 50ml', vi:'Kem dưỡng ẩm Hydra 50ml'}, short:{en:'Moisturiser', vi:'Kem dưỡng'},
+      variant:{en:'50ml', vi:'50ml'}, desc:{en:'Light gel cream, 24h hydration.', vi:'Kem dạng gel mỏng nhẹ, cấp ẩm 24h.'}},
+  p9:{shop:'s3', cat:'stat', price:35000, orig:45000, sold:'9,1k', rating:'4.9', reviews:'2,4k', rec:1,
+      svg:'<rect width="100" height="100" fill="#EEF0F6"/><ellipse cx="50" cy="86" rx="30" ry="3" fill="rgba(0,0,0,.08)"/><g transform="rotate(-12 50 50)"><rect x="22" y="18" width="7" height="60" rx="3" fill="#2F4A6D"/><rect x="33" y="18" width="7" height="60" rx="3" fill="#C0392B"/><rect x="44" y="18" width="7" height="60" rx="3" fill="#2E8B57"/><rect x="55" y="18" width="7" height="60" rx="3" fill="#8E44AD"/><rect x="66" y="18" width="7" height="60" rx="3" fill="#222"/><path d="M22 78h7l-3.5 7zM33 78h7l-3.5 7zM44 78h7l-3.5 7zM55 78h7l-3.5 7zM66 78h7l-3.5 7z" fill="#B8BEC8"/><rect x="20" y="40" width="55" height="12" fill="#fff" opacity=".9"/><text x="47.5" y="48.5" font-size="5.5" text-anchor="middle" fill="#2F4A6D" font-family="Arial" font-weight="bold">GEL 0.5</text></g>',
+      name:{en:'Gel Pen Set 0.5mm, 5 colours', vi:'Bộ bút gel 0.5mm, 5 màu'}, short:{en:'Gel pens', vi:'Bút gel'},
+      variant:{en:'5 colours', vi:'5 màu'}, desc:{en:'Smooth quick-dry ink for notes and journaling.', vi:'Mực ra đều, khô nhanh, hợp ghi chép và viết sổ.'}},
+  p10:{shop:'s3', cat:'stat', price:29000, orig:39000, sold:'7,6k', rating:'4.8', reviews:'1,9k', rec:2,
+      svg:'<rect width="100" height="100" fill="#FBF3EA"/><ellipse cx="50" cy="86" rx="30" ry="3" fill="rgba(0,0,0,.08)"/><g><rect x="18" y="24" width="12" height="56" rx="3" fill="#F7C6CF"/><rect x="33" y="24" width="12" height="56" rx="3" fill="#BFE3D0"/><rect x="48" y="24" width="12" height="56" rx="3" fill="#FFE9A8"/><rect x="63" y="24" width="12" height="56" rx="3" fill="#C9D7F2"/><rect x="18" y="16" width="12" height="10" rx="2" fill="#E59AA8"/><rect x="33" y="16" width="12" height="10" rx="2" fill="#7BC4A0"/><rect x="48" y="16" width="12" height="10" rx="2" fill="#E0B84F"/><rect x="63" y="16" width="12" height="10" rx="2" fill="#8FA8DB"/></g><text x="46.5" y="56" font-size="5" text-anchor="middle" fill="#7A6A55" font-family="Arial" font-weight="bold">PASTEL</text>',
+      name:{en:'Pastel Highlighters, set of 6', vi:'Bút highlight pastel, bộ 6 cây'}, short:{en:'Highlighters', vi:'Bút highlight'},
+      variant:{en:'6 pcs', vi:'6 cây'}, desc:{en:'Soft colours that do not bleed through thin paper.', vi:'Màu nhẹ, không lem qua giấy mỏng.'}},
+  p11:{shop:'s5', cat:'home', price:79000, orig:99000, sold:'5,3k', rating:'4.8', reviews:'1,3k', rec:3,
+      svg:'<rect width="100" height="100" fill="#E8F1F2"/><ellipse cx="50" cy="90" rx="18" ry="3" fill="rgba(0,0,0,.08)"/><rect x="42" y="8" width="16" height="10" rx="3" fill="#355C66"/><rect x="38" y="18" width="24" height="6" rx="2" fill="#4E7E8A"/><rect x="36" y="24" width="28" height="64" rx="8" fill="#A9D3DB"/><rect x="36" y="24" width="7" height="64" rx="4" fill="#fff" opacity=".35"/><rect x="40" y="48" width="20" height="14" rx="2" fill="#fff"/><text x="50" y="57" font-size="5" text-anchor="middle" fill="#355C66" font-family="Arial" font-weight="bold">500ml</text>',
+      name:{en:'Insulated Water Bottle 500ml', vi:'Bình giữ nhiệt 500ml'}, short:{en:'Water bottle', vi:'Bình nước'},
+      variant:{en:'Mint', vi:'Xanh mint'}, desc:{en:'Keeps drinks cold for 12 hours. Fits a backpack side pocket.', vi:'Giữ lạnh 12 giờ. Vừa túi hông balo.'}},
+  p12:{shop:'s5', cat:'fashion', price:99000, orig:129000, sold:'4,2k', rating:'4.7', reviews:'960', rec:4,
+      svg:'<rect width="100" height="100" fill="#F3EEE4"/><ellipse cx="50" cy="90" rx="28" ry="3" fill="rgba(0,0,0,.08)"/><path d="M38 34q0-18 12-18t12 18" stroke="#8C6B4A" stroke-width="3" fill="none"/><path d="M24 34h52l-4 54H28z" fill="#E7DCC8"/><path d="M24 34h52l-1 8H25z" fill="#D8CAB0"/><text x="50" y="66" font-size="7" text-anchor="middle" fill="#8C6B4A" font-family="Georgia">tote</text>',
+      name:{en:'Canvas Tote Bag, fits A4', vi:'Túi tote canvas, vừa khổ A4'}, short:{en:'Tote bag', vi:'Túi tote'},
+      variant:{en:'Beige', vi:'Be'}, desc:{en:'Thick canvas with an inner pocket.', vi:'Vải canvas dày, có túi nhỏ bên trong.'}},
+  p13:{shop:'s4', cat:'stat', price:25000, orig:32000, sold:'15k+', rating:'4.9', reviews:'4,8k', rec:5,
+      svg:'<rect width="100" height="100" fill="#EAF3EC"/><ellipse cx="50" cy="86" rx="30" ry="3" fill="rgba(0,0,0,.08)"/><g transform="rotate(10 50 50)"><rect x="20" y="20" width="60" height="58" rx="4" fill="#fff" stroke="#BFD8C5"/><g fill="#2F6FB5"><rect x="26" y="26" width="5" height="46" rx="2"/><rect x="34" y="26" width="5" height="46" rx="2"/><rect x="42" y="26" width="5" height="46" rx="2"/><rect x="50" y="26" width="5" height="46" rx="2"/><rect x="58" y="26" width="5" height="46" rx="2"/><rect x="66" y="26" width="5" height="46" rx="2"/></g><rect x="20" y="44" width="60" height="10" fill="#5E8C4A"/><text x="50" y="51.5" font-size="5" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">x10</text></g>',
+      name:{en:'Ballpoint Pens 0.7mm, pack of 10', vi:'Bút bi 0.7mm, hộp 10 cây'}, short:{en:'Ballpoint pens', vi:'Bút bi'},
+      variant:{en:'Blue', vi:'Xanh'}, desc:{en:'Everyday pens for class notes.', vi:'Bút dùng hằng ngày để ghi bài.'}},
+  p14:{shop:'s6', cat:'stat', price:45000, orig:59000, sold:'1,8k', rating:'4.8', reviews:'410', rec:6,
+      svg:'<rect width="100" height="100" fill="#F1ECF5"/><ellipse cx="50" cy="86" rx="28" ry="3" fill="rgba(0,0,0,.08)"/><g transform="rotate(-35 50 50)"><rect x="44" y="10" width="12" height="52" rx="5" fill="#4B3A66"/><rect x="44" y="30" width="12" height="4" fill="#D4AF37"/><path d="M45 62h10l-5 22z" fill="#D4AF37"/><path d="M50 66v14" stroke="#4B3A66" stroke-width="1"/></g>',
+      name:{en:'Calligraphy Fountain Pen, fine nib', vi:'Bút máy luyện chữ, ngòi nét thanh'}, short:{en:'Fountain pen', vi:'Bút máy'},
+      variant:{en:'Purple', vi:'Tím'}, desc:{en:'Fine nib for handwriting practice.', vi:'Ngòi nét thanh, hợp luyện chữ đẹp.'}}
 };
 
 /* ============ i18n ============ */
@@ -829,8 +876,7 @@ const T = {
   nfPlainH:'Order placed', nfPlainV:'Shipping voucher applied, shipping is now {fee}.', nfPlainP:'Waiting for the shop to confirm. Shipping {fee}.',
   nfDoneH:'Order completed', nfDoneP:'Order {id} is complete. Rate it before 07-01-2027 to earn Xu.',
   nfL1:'Your favourite shop is live now, come watch!', nfL1s:'Live deals up to 50% off', nfL2:'12.12 Birthday Sale starts tomorrow', nfL2s:'Save vouchers now',
-  nearH:'Same hub as this item · {hub}', nearP:'Add any of these and they ship in the same trip, so shipping drops with the trip total.',
-  tierLeft:'pay {v}', solH:'The solution', solP:'Shipping Together groups items in your cart from the same hub into one delivery trip, so you pay shipping once, and the higher the trip total, the lower the shipping fee, free from ₫200,000. Orders placed from the same hub within 24 hours join the same trip, and any shipping you overpaid is refunded.', userH:'The user in this demo',
+    tierLeft:'pay {v}', solH:'The solution', solP:'Shipping Together groups items in your cart from the same hub into one delivery trip, so you pay shipping once, and the higher the trip total, the lower the shipping fee, free from ₫200,000. Orders placed from the same hub within 24 hours join the same trip, and any shipping you overpaid is refunded.', userH:'The user in this demo',
   scTagK1:'Scenario 1', scTagK2:'Scenario 2', scTagK3:'Scenario 3', scTagK4:'Scenario 4',
   scRun:'Tap a scenario and the demo plays it.', scMore:'Details', scLess:'Hide', scNote:'Cancellations and returns work as on Shopee today.', scTag:'Scenario {n}', xs1H:'Second order the next day (still within 24h)', xs1D:'Linh orders a ₫59,000 shampoo and pays ₫23,000 shipping. The next morning she adds a ₫145,000 face wash from the same Thu Duc hub.', xs1R:'Both orders ship in one trip, ₫204,000 in total, so shipping is free. Shopee refunds the earlier ₫23,000 to ShopeePay.', xs2H:'Adding an item from another hub', xs2D:'Linh also ticks the notebook, which ships from the Ha Noi hub.', xs2R:'The notebook does not qualify for Shipping Together because it is in a different hub, so it ships on its own at the normal fee.', xs3H:'The buyer is about to leave checkout', xs3D:'Shipping is 15% of the order or more and Linh taps back.', xs3R:'Shopee shows a popup with a shipping voucher that caps shipping at 15% of the order. It shows at most once every 24 hours.', xs4H:'Shipping refund when paying upfront', xs4D:'Linh pays upfront with ShopeePay or a bank account, so shipping is charged at order.', xs4R:'When the trip reaches a bigger discount, the overpaid shipping goes straight back to ShopeePay, with a notification.', x1a:'20:30, Linh buys only the shampoo.', x1b:'Order 1 is on its own, so shipping is ₫23,000.', x1c:'Tap "Next morning": the clock jumps to 09:00, still within 24 hours.', x1d:'Linh adds a ₫145,000 face wash from the same Thu Duc hub.', x1e:'Order 2 joins the trip: ₫204,000 total, free shipping, ₫23,000 back from order 1.', x1f:'A notification confirms the new order joined the trip.', x2a:'Linh’s cart has items from two hubs: Thu Duc and Ha Noi.', x2b:'Tick the face wash and toothpaste: same Thu Duc hub, so they group.', x2c:'Also tick the notebook, which ships from Ha Noi.', x2d:'The notebook sits in its own group and does not count toward the Thu Duc bar.', x2e:'Checkout: the notebook ships separately at the normal fee.', x3a:'Linh buys only the ₫59,000 shampoo.', x3b:'Shipping is ₫23,000, 39% of the order.', x3c:'Linh taps back to leave.', x3d:'The popup offers a voucher that caps shipping at 15%. Linh chooses to leave.', x3e:'Linh goes back to checkout and taps back again.', x3f:'The second time there is no popup: at most once every 24 hours.', x4a:'Linh buys the shampoo and pays upfront with her bank account.', x4b:'Order placed: the bank is charged ₫82,000 now, including ₫23,000 shipping.', x4c:'Next morning, still within 24 hours.', x4d:'Linh adds a ₫35,000 toothpaste from the same hub, also paid by bank.', x4e:'The ₫94,000 trip reaches the 35% tier: shipping for the trip is ₫15,000, so order 1 overpaid ₫8,000.', x4f:'The ₫8,000 is refunded straight to the ShopeePay wallet.', x4g:'The notification says exactly how much came back.', shipSep:'Ships separately from {hub}', shipSepN:'Does not qualify for Shipping Together because it is in a different hub, so it ships on its own at the normal fee.',
   okH:'Order placed', okP:'Shopee will update you as your order moves.', okHome:'Home', okOrders:'My orders',
@@ -859,7 +905,7 @@ const T = {
   end1:'<b>Case 1: ₫204,000 trip</b>Two items she already wanted, one trip, ₫0 shipping. Saved ₫46,000.',
   end2:'<b>Case 2: ₫59,000 order</b>Popup voucher: shipping ₫9,000 instead of ₫23,000. She checks out instead of leaving.',
   d1:'20:30, Linh opens Shopee and taps the shampoo she needs.', d2:'Shipping is ₫23,000. The page says which hub it ships from and that same-hub items can ship free together.',
-  d3:'After adding, a panel shows her same-hub cart items and how close the trip is to ₫200,000.', dS:'Scrolling down, the page suggests products in the same category from the same hub. Any of them ships in the same trip.', dN:'Notifications: "Shipping Together confirmed" confirms the trip and how much she saved.',
+  d3:'After adding, a panel shows her same-hub cart items and how close the trip is to ₫200,000.', dS:'Scrolling down, the page suggests items she often searches for and views, across categories. Each same-hub item says which cart item it ships with and the trip fee.', dN:'Notifications: "Shipping Together confirmed" confirms the trip and how much she saved.',
   d4:'In the cart, same-hub items form one Shipping Together group with a progress bar to ₫200,000.',
   d5:'She ticks the face wash she saved two days ago.', d6:'₫204,000: the bar reaches the free tier.',
   d7:'Checkout: one trip, shipping ₫0 instead of ₫23,000 × 2.', d8:'My purchases: both orders sit in one pickup trip.',
@@ -913,8 +959,7 @@ const T = {
   nfPlainH:'Đặt hàng thành công', nfPlainV:'Đã áp voucher ship, phí ship còn {fee}.', nfPlainP:'Đơn hàng đang chờ shop xác nhận. Phí ship {fee}.',
   nfDoneH:'Đơn hàng đã hoàn tất', nfDoneP:'Đơn hàng {id} đã hoàn thành. Đánh giá sản phẩm trước 07-01-2027 để nhận Xu.',
   nfL1:'Shop bạn theo dõi đang live, xem ngay nào!', nfL1s:'Deal live giảm đến 50%', nfL2:'Sale sinh nhật 12.12 bắt đầu ngày mai', nfL2s:'Lưu voucher ngay',
-  nearH:'Cùng kho với sản phẩm này · {hub}', nearP:'Thêm món nào dưới đây cũng được giao chung một chuyến, tổng tiền càng cao phí ship càng giảm.',
-  tierLeft:'còn {v}', solH:'Giải pháp', solP:'Shipping Together gom các món trong giỏ đến từ cùng một kho thành một chuyến giao nên chỉ tính một lần phí ship, và tổng tiền cả chuyến càng cao thì phí ship càng giảm, từ ₫200.000 được miễn phí. Nếu đặt thêm đơn từ cùng kho trong 24 giờ, đơn đó vào chung chuyến và phần phí ship trả dư được hoàn lại.', userH:'Người dùng trong demo',
+    tierLeft:'còn {v}', solH:'Giải pháp', solP:'Shipping Together gom các món trong giỏ đến từ cùng một kho thành một chuyến giao nên chỉ tính một lần phí ship, và tổng tiền cả chuyến càng cao thì phí ship càng giảm, từ ₫200.000 được miễn phí. Nếu đặt thêm đơn từ cùng kho trong 24 giờ, đơn đó vào chung chuyến và phần phí ship trả dư được hoàn lại.', userH:'Người dùng trong demo',
   scTagK1:'Tình huống 1', scTagK2:'Tình huống 2', scTagK3:'Tình huống 3', scTagK4:'Tình huống 4',
   scRun:'Bấm một tình huống, demo sẽ tự chạy.', scMore:'Xem mô tả', scLess:'Thu gọn', scNote:'Hủy đơn và trả hàng vẫn như Shopee hiện tại.', scTag:'Tình huống {n}', xs1H:'Đặt thêm đơn thứ 2 vào hôm sau (vẫn trong 24h)', xs1D:'Linh đặt dầu gội ₫59.000 và trả ₫23.000 phí ship. Sáng hôm sau, Linh đặt thêm sữa rửa mặt ₫145.000 cùng Kho Thủ Đức.', xs1R:'Hai đơn đi chung một chuyến, tổng ₫204.000 được freeship. Shopee hoàn ₫23.000 phí ship của đơn trước vào ShopeePay.', xs2H:'Mua thêm món ở kho khác', xs2D:'Linh tick thêm cuốn sổ, gửi từ Kho Hà Nội.', xs2R:'Cuốn sổ không đủ điều kiện Shipping Together vì không cùng kho với các món còn lại, nên được giao riêng và tính phí ship như bình thường.', xs3H:'Người mua định rời trang Thanh toán', xs3D:'Phí ship chiếm từ 15% giá trị đơn trở lên và Linh bấm quay lại.', xs3R:'Shopee hiện popup tặng voucher giảm phí ship, chỉ còn tối đa 15% giá trị đơn. Popup chỉ hiện 1 lần mỗi 24 giờ.', xs4H:'Hoàn phí ship khi thanh toán trước', xs4D:'Linh trả trước bằng ShopeePay hoặc ngân hàng, phí ship bị trừ ngay lúc đặt.', xs4R:'Khi chuyến gom lên mức giảm cao hơn, phần phí ship đã trả dư được hoàn ngay vào ShopeePay, kèm thông báo.', x1a:'20:30, Linh chỉ mua dầu gội.', x1b:'Đơn 1 đứng một mình nên phí ship ₫23.000.', x1c:'Bấm "Sáng hôm sau": đồng hồ nhảy sang 9:00, vẫn trong 24 giờ.', x1d:'Linh mua thêm sữa rửa mặt ₫145.000, cùng Kho Thủ Đức.', x1e:'Đơn 2 tự vào chung chuyến: tổng ₫204.000, miễn phí ship, hoàn ₫23.000 của đơn trước.', x1f:'Thông báo xác nhận đơn mới đã vào chung chuyến.', x2a:'Giỏ của Linh có món từ 2 kho: Thủ Đức và Hà Nội.', x2b:'Tick sữa rửa mặt và kem đánh răng: cùng Kho Thủ Đức nên gom chung.', x2c:'Tick thêm cuốn sổ, gửi từ Kho Hà Nội.', x2d:'Cuốn sổ nằm nhóm riêng, không cộng vào thanh tiến độ Thủ Đức.', x2e:'Thanh toán: cuốn sổ giao riêng và tính phí ship như bình thường.', x3a:'Linh mua lẻ dầu gội ₫59.000.', x3b:'Phí ship ₫23.000, bằng 39% đơn.', x3c:'Linh bấm quay lại để rời trang.', x3d:'Popup gợi ý voucher đưa phí ship còn tối đa 15% đơn. Linh chọn rời trang.', x3e:'Linh vào thanh toán lại rồi bấm quay lại lần nữa.', x3f:'Lần 2 popup không hiện: tối đa 1 lần mỗi 24 giờ.', x4a:'Linh mua dầu gội và chọn trả trước bằng tài khoản ngân hàng.', x4b:'Đặt hàng: ngân hàng bị trừ ngay ₫82.000, gồm ₫23.000 phí ship.', x4c:'Sáng hôm sau, vẫn trong 24 giờ.', x4d:'Linh mua thêm kem đánh răng ₫35.000 cùng kho, cũng trả bằng ngân hàng.', x4e:'Chuyến ₫94.000 lên bậc giảm 35%: phí ship cả chuyến còn ₫15.000, đơn trước đã trả dư ₫8.000.', x4f:'₫8.000 trả dư được hoàn ngay vào Ví ShopeePay.', x4g:'Thông báo ghi rõ số tiền được hoàn.', shipSep:'Giao riêng từ {hub}', shipSepN:'Không đủ điều kiện Shipping Together vì khác kho với các món còn lại, nên giao riêng và tính phí ship như bình thường.',
   okH:'Đặt hàng thành công', okP:'Shopee sẽ cập nhật khi đơn hàng được giao.', okHome:'Trang chủ', okOrders:'Đơn mua',
@@ -942,7 +987,7 @@ const T = {
   end1:'<b>Trường hợp 1: chuyến ₫204.000</b>Hai món Linh vốn đã muốn mua, một chuyến, phí ship ₫0. Tiết kiệm ₫46.000.',
   end2:'<b>Trường hợp 2: đơn ₫59.000</b>Voucher từ popup: phí ship ₫9.000 thay vì ₫23.000. Linh đặt hàng thay vì bỏ đi.',
   d1:'20:30, Linh mở Shopee và bấm vào dầu gội đang cần.', d2:'Phí ship ₫23.000. Trang sản phẩm cho biết hàng gửi từ kho nào và món cùng kho có thể giao chung miễn phí.',
-  d3:'Sau khi thêm, bảng nhỏ hiện các món cùng kho đã có trong giỏ và chuyến còn cách ₫200.000 bao nhiêu.', dS:'Lướt xuống, trang gợi ý thêm sản phẩm cùng ngành hàng, cùng kho. Thêm món nào cũng đi chung chuyến.', dN:'Thông báo: "Shipping Together thành công" xác nhận chuyến gom và số tiền Linh tiết kiệm.',
+  d3:'Sau khi thêm, bảng nhỏ hiện các món cùng kho đã có trong giỏ và chuyến còn cách ₫200.000 bao nhiêu.', dS:'Lướt xuống, trang gợi ý món Linh hay tìm và xem, không chỉ một ngành hàng. Món cùng kho có nhãn ghi rõ đi chung với món nào trong giỏ và phí ship cả chuyến.', dN:'Thông báo: "Shipping Together thành công" xác nhận chuyến gom và số tiền Linh tiết kiệm.',
   d4:'Trong giỏ, các món cùng kho thành một nhóm Shipping Together, có thanh tiến độ tới ₫200.000.',
   d5:'Linh tick chai sữa rửa mặt đã lưu từ 2 ngày trước.', d6:'₫204.000: thanh chạm mốc miễn phí.',
   d7:'Thanh toán: một chuyến, phí ship ₫0 thay vì ₫23.000 × 2.', d8:'Đơn mua: hai đơn nằm chung một chuyến lấy hàng.',
@@ -1005,12 +1050,16 @@ Object.assign(I, {
  refund:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/><path d="M12 8.5v7M14 10h-3a1.3 1.3 0 0 0 0 2.6h2a1.3 1.3 0 0 1 0 2.6h-3"/>'
 });
 Object.assign(T.en, {
+ nearH:'Picked for you · ships with your cart', nearP:'Based on what you often search for and view, across categories. Items from {hub} show which cart item they ship with and the trip fee.',
+ tlWith:'Ships with {x}', tlMore:'{x} + {n} more', tlFee:'trip shipping {fee}', tlFree:'free trip shipping', tlThis:'this item', tlIn:'Already in your cart',
+ tsH:'One trip · {hub}', tsP:'Add this item and it ships in the same trip as these:', tsNew:'Adding', tsView:'Viewing', tsSep:'Bought separately', tsTog:'In one trip', tsSave:'You save {v} on shipping', tsAdd:'Add to cart', tsClose:'Not now', tsAdded:'Added. It ships with {x}.',
+ srQ:'pen', srRecent:'Your recent searches', srRel:'Relevant', srFree:'Free Ship', srMatch:'Ships with your cart', srMatchP:'Only items that ship in the same trip as your cart.', srNone:'No item here ships with your cart.', srN:'{n} results',
  bnH:'Shipping Together', bnP:'Items in your cart from one hub ship in one trip. Free from ₫200,000.', bnCta:'See your cart groups', bn2H:'Shopee Mall', bn2P:'Authentic brands, 15-day free returns', bn3H:'Daily vouchers', bn3P:'Save codes to your voucher wallet',
  qGom:'Ship Together', qVch:'Vouchers', qMall:'Shopee Mall', qFree:'Free Ship', qIntl:'Global', newB:'New', savedW:'Saved {v}', outScope:'Outside this prototype',
  pgHeroP:'Shops in the same hub share one pickup trip, so your cart items pay one fee, or none from ₫200,000.',
  pgCartH:'Your cart, grouped by hub', pgItems:'In cart: {n}', pgInHub:'All cart items from this hub', pgAllNote:'All items in this hub are counted here. You choose which ones to buy in the cart.', pgOneNote:'Only one item ships from this hub, so it ships on its own.', pgGoCart:'Pick items in my cart',
  pgHowH:'How it works', pgS1:'Keep using your cart', pgS1t:'Add things you need, as you do today.', pgS2:'Tick items from one hub', pgS2t:'The bar shows the trip value and your shipping tier.', pgS3:'One trip, one fee', pgS3t:'Orders within 24 hours join the same pickup. Better tiers are refunded.',
- pgTierH:'Shipping by trip value', pgPromH:'What stays the same', pgP1:'Only items already in your cart are grouped. We never suggest extras to reach ₫200,000.', pgP2:'No countdowns. The 24-hour window follows Shopee\'s pickup cycle.', pgP3:'Cancel and return exactly as you do today.', pgP4:'Prefer separate delivery? Untick the items and they ship as usual.',
+ pgTierH:'Shipping by trip value', pgPromH:'What stays the same', pgP1:'Suggestions come only from what you search for and view, and each one says plainly which cart item it ships with. No push to reach ₫200,000.', pgP2:'No countdowns. The 24-hour window follows Shopee\'s pickup cycle.', pgP3:'Cancel and return exactly as you do today.', pgP4:'Prefer separate delivery? Untick the items and they ship as usual.',
  tripDet:'Trip details', okSave:'You saved {v} on shipping',
  tdT:'Trip details', tdStat:'Waiting for one pickup', tdStatP:'The shipper collects all orders before {t}', tdOrd:'Order placed · {shop}', tdPick:'Shipper picks up {n} orders in one trip', tdPickT:'Before {t} · {hub}', tdShip:'In transit', tdDel:'Delivered to you',
  tdSaveH:'Shipping on this trip', tdVal:'Trip value', tdStd:'Standard shipping ({n} orders)', tdPaid:'You paid', tdSaved:'You saved',
@@ -1021,12 +1070,16 @@ Object.assign(T.en, {
  m7:'Program page views', m8:'Helpful answers (CSAT)'
 });
 Object.assign(T.vi, {
+ nearH:'Gợi ý cho bạn · đi chung chuyến với giỏ', nearP:'Dựa trên món bạn hay tìm và xem, không chỉ một ngành hàng. Món từ {hub} có nhãn ghi rõ đi chung với món nào trong giỏ và phí ship cả chuyến.',
+ tlWith:'Đi chung với {x}', tlMore:'{x} + {n} món', tlFee:'ship cả chuyến {fee}', tlFree:'freeship cả chuyến', tlThis:'món đang xem', tlIn:'Đã có trong giỏ',
+ tsH:'Một chuyến · {hub}', tsP:'Thêm món này thì nó đi chung chuyến với các món sau:', tsNew:'Thêm mới', tsView:'Đang xem', tsSep:'Mua riêng', tsTog:'Đi chung một chuyến', tsSave:'Tiết kiệm {v} phí ship', tsAdd:'Thêm vào giỏ', tsClose:'Để sau', tsAdded:'Đã thêm. Món này đi chung với {x}.',
+ srQ:'bút', srRecent:'Bạn tìm gần đây', srRel:'Liên quan', srFree:'Freeship', srMatch:'Ghép với giỏ của bạn', srMatchP:'Chỉ hiện món đi chung chuyến với giỏ của bạn.', srNone:'Chưa có món nào đi chung chuyến với giỏ.', srN:'{n} kết quả',
  bnH:'Shipping Together', bnP:'Món trong giỏ cùng một kho được giao chung một chuyến. Từ ₫200.000 miễn phí ship.', bnCta:'Xem nhóm trong giỏ của bạn', bn2H:'Shopee Mall', bn2P:'Hàng chính hãng, trả hàng miễn phí 15 ngày', bn3H:'Mã giảm giá mỗi ngày', bn3P:'Lưu mã vào Ví voucher',
  qGom:'Ship Together', qVch:'Mã giảm giá', qMall:'Shopee Mall', qFree:'Freeship', qIntl:'Hàng quốc tế', newB:'Mới', savedW:'Đã tiết kiệm {v}', outScope:'Ngoài phạm vi prototype',
  pgHeroP:'Các shop cùng kho dùng chung một chuyến lấy hàng, nên các món trong giỏ chỉ trả một phí ship, hoặc miễn phí từ ₫200.000.',
  pgCartH:'Giỏ của bạn, chia theo kho', pgItems:'{n} món trong giỏ', pgInHub:'Tất cả món trong giỏ của kho này', pgAllNote:'Tính tất cả món trong kho này. Bạn tự chọn món muốn mua ở giỏ hàng.', pgOneNote:'Chỉ có một món gửi từ kho này nên sẽ giao riêng.', pgGoCart:'Chọn món trong giỏ hàng',
  pgHowH:'Cách hoạt động', pgS1:'Vẫn dùng giỏ như bình thường', pgS1t:'Thêm món bạn cần như hiện tại.', pgS2:'Tick các món cùng kho', pgS2t:'Thanh tiến độ cho biết giá trị chuyến và bậc phí ship.', pgS3:'Một chuyến, một phí', pgS3t:'Đơn đặt trong 24 giờ vào chung chuyến. Lên bậc tốt hơn thì được hoàn phần chênh.',
- pgTierH:'Phí ship theo giá trị chuyến', pgPromH:'Những điều không thay đổi', pgP1:'Chỉ gom món đã có trong giỏ. Shopee không gợi ý mua thêm cho đủ ₫200.000.', pgP2:'Không đếm ngược. Khung 24 giờ theo chu kỳ lấy hàng của Shopee.', pgP3:'Hủy đơn và trả hàng như hiện tại.', pgP4:'Muốn giao riêng? Bỏ tick là món đó giao như bình thường.',
+ pgTierH:'Phí ship theo giá trị chuyến', pgPromH:'Những điều không thay đổi', pgP1:'Gợi ý chỉ dựa trên món bạn hay tìm và xem, và ghi rõ đi chung với món nào trong giỏ. Không ép mua cho đủ ₫200.000.', pgP2:'Không đếm ngược. Khung 24 giờ theo chu kỳ lấy hàng của Shopee.', pgP3:'Hủy đơn và trả hàng như hiện tại.', pgP4:'Muốn giao riêng? Bỏ tick là món đó giao như bình thường.',
  tripDet:'Xem chi tiết chuyến', okSave:'Bạn tiết kiệm {v} phí ship',
  tdT:'Chi tiết chuyến gom', tdStat:'Chờ lấy hàng một chuyến', tdStatP:'Shipper lấy tất cả đơn trước {t}', tdOrd:'Đặt hàng · {shop}', tdPick:'Shipper lấy {n} đơn trong một chuyến', tdPickT:'Trước {t} · {hub}', tdShip:'Đang vận chuyển', tdDel:'Giao hàng thành công',
  tdSaveH:'Phí ship của chuyến', tdVal:'Giá trị chuyến', tdStd:'Giao thường ({n} đơn)', tdPaid:'Bạn đã trả', tdSaved:'Bạn tiết kiệm',
@@ -1037,7 +1090,7 @@ Object.assign(T.vi, {
  m7:'Lượt xem trang chương trình', m8:'Phản hồi hữu ích (CSAT)'
 });
 
-const CITY = {td:{en:'Ho Chi Minh City', vi:'TP. Hồ Chí Minh'}, hn:{en:'Ha Noi', vi:'Hà Nội'}};
+const CITY = {td:{en:'Ho Chi Minh City', vi:'TP. Hồ Chí Minh'}, hn:{en:'Ha Noi', vi:'Hà Nội'}, dn:{en:'Da Nang', vi:'Đà Nẵng'}};
 const SLIDES = ['st','mall','voucher'];
 function truckArt(){
   return `<svg class="st-art" viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="34" width="62" height="34" rx="5" fill="#fff"/><path d="M70 42h20l14 14v12H70z" fill="#fff"/><path d="M76 46h12l9 9H76z" fill="#B9E9E1"/>
@@ -1058,7 +1111,7 @@ function vHome(){
     return `<button class="tile" data-act="openPdp" data-pid="${pid}" data-coach="tile-${pid}"><div class="ti">${art(pid)}<span class="tdisc">-${off}%</span></div><div class="tn">${SHOPS[p.shop].badge==='mall'?'<span class="mall">Mall</span>':''}${esc(p.name[state.lang])}</div><div class="tp">${priceH(p.price)}<small>${t('sold')} ${p.sold}</small></div><div class="tloc">${ic('loc')}${CITY[SHOPS[p.shop].hub][state.lang]}</div></button>`; }).join('');
   const quick = [['qGom','trip','openProgram','#00A58E',true],['qVch','ticket','outScope','#EE4D2D'],['qMall','mallI','outScope','#D0011B'],['qFree','truck','outScope','#26AA99'],['qIntl','globe','outScope','#2673DD']];
   return `<div class="view">
-   <div class="home-top"><div class="sbox">${ic('search')}<span>${t('search')}</span>${ic('cam','cam')}</div><button class="ib" data-act="openCart" aria-label="${t('cartT')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button><button class="ib" aria-label="${t('chat')}">${ic('chat')}</button></div>
+   <div class="home-top"><button class="sbox" data-act="openSearch" data-coach="search">${ic('search')}<span>${t('search')}</span>${ic('cam','cam')}</button><button class="ib" data-act="openCart" aria-label="${t('cartT')}">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button><button class="ib" aria-label="${t('chat')}">${ic('chat')}</button></div>
    <div class="body home-body">
     <div class="hcar" id="hcar">${carouselHtml()}</div>
     <div class="quick">${quick.map(q=>`<button class="qk" data-act="${q[2]}" ${q[4]?'data-new="'+t('gomTag')+'"':''}><span class="qi" style="background:${q[3]}">${ic(q[1])}${q[4]?`<em>${t('newB')}</em>`:''}</span><span>${t(q[0])}</span></button>`).join('')}</div>
@@ -1171,16 +1224,82 @@ function statusBar(light){
 }
 const cartCount = () => state.cart.reduce((s,c)=>s+c.qty,0);
 
+/* "Ships with" label: one teal label, names the cart item(s) a product would share a trip with */
+const shortN = pid => (PRODUCTS[pid].short || PRODUCTS[pid].name)[state.lang];
+function tripMates(pid, viewPid){
+  const hub = hubOf(pid);
+  const m = state.cart.filter(c => c.pid!==pid && hubOf(c.pid)===hub).map(c => ({pid:c.pid, qty:c.qty, src:'cart'}));
+  if(viewPid && viewPid!==pid && hubOf(viewPid)===hub && !m.some(x=>x.pid===viewPid)) m.push({pid:viewPid, qty:1, src:'view'});
+  return m.sort((a,b) => (a.src==='view')-(b.src==='view') || PRODUCTS[b.pid].price*b.qty - PRODUCTS[a.pid].price*a.qty);
+}
+function tripPreview(pid, viewPid){
+  if(state.cart.some(c=>c.pid===pid)) return {inCart:true};
+  const mates = tripMates(pid, viewPid); const tr = openTrip(hubOf(pid));
+  if(!mates.length && !tr) return null;
+  const items = mates.map(m=>({pid:m.pid, qty:m.qty})); const add = {pid, qty:1};
+  const before = (items.length ? shipFor(items).ship : 0) + shipFor([add]).ship;
+  const after = shipFor([...items, add]).ship;
+  const value = items.reduce((a,i)=>a+PRODUCTS[i.pid].price*i.qty,0) + PRODUCTS[pid].price + (tr ? tripValue(tr) : 0);
+  const n = items.reduce((a,i)=>a+i.qty,0) + 1 + (tr ? tripOrders(tr).length : 0);
+  return {mates, before, after, value, n, hub:hubOf(pid)};
+}
+function mateText(mates){
+  if(!mates.length) return '';
+  const nm = m => m.src==='view' ? t('tlThis') : shortN(m.pid);
+  return mates.length===1 ? nm(mates[0]) : t('tlMore', {x:nm(mates[0]), n:mates.length-1});
+}
+function tripLabel(pid, viewPid){
+  const pv = tripPreview(pid, viewPid); if(!pv) return '';
+  if(pv.inCart) return `<span class="tlab in">${ic('check')}${t('tlIn')}</span>`;
+  const who = pv.mates.length ? t('tlWith',{x:mateText(pv.mates)}) : t('tlWith',{x:t('tlThis')});
+  return `<button class="tlab" data-act="tripSheet" data-pid="${pid}" data-view="${viewPid||''}" data-coach="tlab-${pid}" data-new="${t('gomTag')}">${ic('trip')}<span>${esc(who)}<b>${pv.after ? t('tlFee',{fee:vnd(pv.after)}) : t('tlFree')}</b></span></button>`;
+}
+const recRank = k => PRODUCTS[k].rec || 99;
 function nearbyHtml(pid){
   const p = PRODUCTS[pid], hub = SHOPS[p.shop].hub;
-  const list = Object.keys(PRODUCTS).filter(k => k!==pid && PRODUCTS[k].cat===p.cat && SHOPS[PRODUCTS[k].shop].hub===hub);
-  const inC = k => state.cart.some(c=>c.pid===k) ? 1 : 0; list.sort((x,y)=>inC(x)-inC(y));
+  const list = Object.keys(PRODUCTS).filter(k => k!==pid && SHOPS[PRODUCTS[k].shop].hub===hub);
+  const inC = k => state.cart.some(c=>c.pid===k) ? 1 : 0; list.sort((x,y)=>inC(x)-inC(y) || recRank(x)-recRank(y));
   if(!list.length) return '';
-  return `<div class="card near" data-new="${t('gomTag')}"><div class="near-h"><span class="tg">${ic('trip')}${t('nearH',{hub:hubName(hub)})}</span></div><p class="near-p">${t('nearP')}</p>
+  return `<div class="card near" data-new="${t('gomTag')}"><div class="near-h"><span class="tg">${ic('trip')}${t('nearH')}</span></div><p class="near-p">${t('nearP',{hub:hubName(hub)})}</p>
    <div class="near-row">${list.map(k => { const q = PRODUCTS[k]; const inCart = state.cart.some(c=>c.pid===k);
-     return `<button class="near-c" data-act="openPdp" data-pid="${k}"><div class="ti">${art(k)}${inCart?`<span class="near-in">${t('inCart')}</span>`:''}</div><div class="tn">${esc(q.name[state.lang])}</div>${priceH(q.price)}<small>${ic('loc')}${hubName(hub)}</small></button>`; }).join('')}</div></div>
+     return `<div class="near-c"><button class="near-o" data-act="openPdp" data-pid="${k}"><div class="ti">${art(k)}${inCart?`<span class="near-in">${t('inCart')}</span>`:''}</div><div class="tn">${esc(q.name[state.lang])}</div>${priceH(q.price)}<small>${ic('loc')}${hubName(hub)}</small></button>${inCart?'':tripLabel(k, pid)}</div>`; }).join('')}</div></div>
    <div class="gap"></div>`;
 }
+
+/* ============ search ============ */
+const SEARCH_KW = {
+  'bút':['p9','p10','p13','p14'], 'pen':['p9','p10','p13','p14'],
+  'sổ':['p4','p9','p10'], 'notebook':['p4','p9','p10'],
+  'bình nước':['p11'], 'water bottle':['p11'],
+  'túi tote':['p12'], 'tote bag':['p12'],
+  'dầu gội':['p1','p5'], 'shampoo':['p1','p5']
+};
+const RECENT = {vi:['bút','sổ','bình nước','túi tote'], en:['pen','notebook','water bottle','tote bag']};
+function hubGap(h){ /* how far a cart hub is from its next shipping tier: smaller = label it first */
+  const v = state.cart.filter(c=>hubOf(c.pid)===h).reduce((a,c)=>a+PRODUCTS[c.pid].price*c.qty,0) + (openTrip(h) ? tripValue(openTrip(h)) : 0);
+  const nx = nextTier(v); return nx ? nx.min - v : Infinity;
+}
+function vSearch(){
+  const q = state.sq || t('srQ'); const all = SEARCH_KW[q] || [];
+  const ok = k => { const pv = tripPreview(k); return pv && !pv.inCart; };
+  let res = state.sOnly ? all.filter(ok) : all;
+  /* chip thumbnails: cart items that the results could ship with, nearest-to-next-tier trip first */
+  const hubs = [...new Set(all.filter(ok).map(hubOf))].sort((a,b)=>hubGap(a)-hubGap(b));
+  const thumbs = hubs.flatMap(h => state.cart.filter(c=>hubOf(c.pid)===h).map(c=>c.pid)).slice(0,3);
+  const tiles = res.map(k => { const p = PRODUCTS[k]; const off = Math.round((1-p.price/p.orig)*100);
+    return `<div class="tile"><button class="tile-o" data-act="openPdp" data-pid="${k}"><div class="ti">${art(k)}<span class="tdisc">-${off}%</span></div><div class="tn">${SHOPS[p.shop].badge==='mall'?'<span class="mall">Mall</span>':''}${esc(p.name[state.lang])}</div><div class="tp">${priceH(p.price)}<small>${t('sold')} ${p.sold}</small></div><div class="tloc">${ic('loc')}${CITY[SHOPS[p.shop].hub][state.lang]}</div></button>${tripLabel(k) ? `<div class="tl-w">${tripLabel(k)}</div>` : ''}</div>`; }).join('');
+  return `<div class="view">
+   <div class="hdr srh"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button><div class="sin">${ic('search')}<span>${esc(q)}</span></div><button class="ib" data-act="openCart" aria-label="${t('cartT')}" style="color:var(--orange)">${ic('cart')}${cartCount()?`<span class="badge">${cartCount()}</span>`:''}</button></div>
+   <div class="body">
+    <div class="srec"><span>${t('srRecent')}</span>${RECENT[state.lang].map(w=>`<button class="${w===q?'on':''}" data-act="sq" data-q="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+    <div class="sfil"><button class="mchip ${state.sOnly?'on':''}" data-act="sOnly" data-v="${state.sOnly?0:1}" data-coach="mchip" data-new="${t('gomTag')}">${ic('trip')}${t('srMatch')}${thumbs.length?`<span class="mth">${thumbs.map(k=>`<i>${art(k)}</i>`).join('')}</span>`:''}</button>
+     <button class="${state.sOnly?'':'on'}" data-act="sOnly" data-v="0">${t('srRel')}</button><button data-act="outScope">Mall</button><button data-act="outScope">${t('srFree')}</button></div>
+    ${state.sOnly ? `<p class="snote">${res.length ? t('srMatchP') : t('srNone')}</p>` : `<p class="snote">${t('srN',{n:res.length})}</p>`}
+    <div class="hgrid">${tiles}</div>
+   </div>
+  </div>`;
+}
+
 function vPDP(pid){
   const p = PRODUCTS[pid], sh = SHOPS[p.shop], hub = sh.hub; const off = Math.round((1-p.price/p.orig)*100);
   const stars = Array(5).fill(STAR).join('');
@@ -1392,6 +1511,17 @@ function sheetHTML(){
       ${same.length>=2 ? `<p style="padding:4px 12px 0;font-size:12.5px;color:var(--ink-2)">${t('addedGomH')}</p>${rows}${gomBar(val, same.length, 0, t('gomAll',{n:same.length}))}` : `<p style="padding:8px 12px 12px;font-size:12.5px;color:var(--ink-2)">${t('addedGomNone',{hub:hubName(hub)})}</p>`}</div>
       <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="closeSheet">${t('keepShopping')}</button><button class="btn-full" data-act="openCart">${t('seeGroup')}</button></div></div></div>`;
   }
+  if(s.name==='trip'){
+    const pv = tripPreview(s.pid, s.view); if(!pv || pv.inCart) return '';
+    const row = (pid, tag, cls) => `<div class="mini"><div class="thumb">${art(pid)}</div><div><div class="n">${esc(PRODUCTS[pid].name[state.lang])}</div><small>${cls?`<span class="new">${tag}</span>`:tag}</small></div>${priceH(PRODUCTS[pid].price)}</div>`;
+    const rows = pv.mates.map(m => row(m.pid, m.src==='view' ? t('tsView') : t('inCart'), false)).join('') + row(s.pid, t('tsNew'), true);
+    return `<div class="scrim" data-act="closeSheet"></div><div class="sh" role="dialog" aria-modal="true"><div class="sh-h">${t('tsH',{hub:hubName(pv.hub)})}<button class="ib x" data-act="closeSheet" aria-label="Close">${ic('x')}</button></div>
+      <div class="sh-b trip-sh"><p class="ts-p">${t('tsP')}</p>${rows}
+       ${gomBar(pv.value, pv.n, 0, t('gomAll',{n:pv.n}))}
+       <div class="ts-cmp"><div><span>${t('tsSep')}</span><s>${vnd(pv.before)}</s></div><div class="on"><span>${t('tsTog')}</span><b>${pv.after ? vnd(pv.after) : t('freeTxt')}</b></div></div>
+       ${pv.before>pv.after ? `<p class="ts-save">${ic('check')}${t('tsSave',{v:vnd(pv.before-pv.after)})}</p>` : ''}</div>
+      <div class="sh-f"><div class="btn-pair"><button class="btn-full sec" data-act="closeSheet">${t('tsClose')}</button><button class="btn-full" data-act="tripAdd" data-coach="tripAdd">${t('tsAdd')}</button></div></div></div>`;
+  }
   if(s.name==='info'){
     const rows = TIERS.map((x,i) => { const hi = TIERS[i+1]; const fee = round1k(FEE*(1-x.off));
       return `<li><span>${!hi ? t('tierTop') : i===0 ? t('tierLow',{b:vnd(hi.min)}) : t('tierRow',{a:vnd(x.min), b:vnd(hi.min-1000)})}</span><span>${x.off===1?t('freeTxt'):t('infoOff',{p:Math.round(x.off*100)})}</span></li>`; }).join('');
@@ -1456,6 +1586,13 @@ const A = {
   place: () => placeOrder(),
   openProgram: () => { state.flags.prog = true; state.m.prog++; log('gom_program_view', {from:top_().v}); go('program'); },
   outScope: () => toast(t('outScope')),
+  openSearch: () => { state.sq = state.sq || t('srQ'); go('search'); log('search_view', {q:state.sq}); },
+  sq: d => { state.sq = d.q; log('search_query', {q:d.q}); render(); },
+  sOnly: d => { state.sOnly = !!+d.v; log('search_filter_ship_with_cart', {on:state.sOnly}); render(); },
+  tripSheet: d => { openSheet('trip', {pid:d.pid, view:d.view||null}); log('ship_with_label_open', {pid:d.pid, hub:hubOf(d.pid)}); },
+  tripAdd: () => { const {pid, view} = state.sheet; const pv = tripPreview(pid, view);
+    if(!state.cart.some(c=>c.pid===pid)) state.cart.unshift({pid, qty:1, on:false, ago:'agoNow'});
+    log('add_to_cart', {pid, from:'ship_with_label'}); closeSheet(); render(); toast(t('tsAdded',{x: pv && pv.mates.length ? mateText(pv.mates) : t('tlThis')})); },
   slide: d => { state.slide = +d.i; const el = document.getElementById('hcar'); if(el) el.innerHTML = carouselHtml(); },
   openTrip: d => { state.flags.trip = true; log('trip_detail_view', {trip:d.id}); go('trip', {id:d.id}); },
   csat: d => { state.csat[d.id] = +d.v; if(+d.v) state.m.cs++; log('gom_csat', {helpful:!!+d.v}); render(); },
@@ -1463,7 +1600,7 @@ const A = {
   payM: d => { if(!state.co) return; state.co.pm = d.m; log('pay_method_select', {m:d.m}); render(); },
   toOrders: () => go('orders'),
   toNotif: () => { state.flags.notif = true; log('notif_view', {unread:state.notifs.filter(n=>!n.read).length}); if(top_().v==='notif') return; resetTo('home'); go('notif'); },
-  lang: d => { state.lang = d.l; render(); renderSheet(); },
+  lang: d => { const i = RECENT[state.lang].indexOf(state.sq); state.lang = d.l; if(i>=0) state.sq = RECENT[state.lang][i]; render(); renderSheet(); },
   annot: () => { state.annotate = !state.annotate; render(); },
   morning: () => { const d = new Date(state.now); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); if(d > state.now) state.now = d; state.cart.forEach(c=>c.on=false); log('time_jump', {to:'09:00'}); resetTo('home'); toast(t('ffMorning')); },
   reset: () => { const l = state.lang, a = state.annotate; state = freshState(l, a); closeSheet(true); render(); }
@@ -1558,6 +1695,7 @@ function render(){
   else if(v.v==='program') html = vProgram();
   else if(v.v==='trip') html = vTrip(v.id);
   else if(v.v==='notif') html = vNotif();
+  else if(v.v==='search') html = vSearch();
   document.getElementById('app').innerHTML = html;
   document.getElementById('screen').classList.toggle('annot', state.annotate);
   statusBar(light || v.v==='home');

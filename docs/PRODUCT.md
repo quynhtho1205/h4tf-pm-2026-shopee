@@ -17,7 +17,7 @@ Secondary audience for this prototype: H4TF PMA 2026 judges, who operate it once
 
 ## Product Purpose
 
-"Shipping Together" (v2, after mentor review on 10 Dec 2026) groups items that are already in the shopper's cart and ship from the same hub, so they are picked up in one trip and pay one shipping fee. The cart shows the group with a progress bar to 200,000 VND. Fee for a trip of 2+ items: under 100k −35%, 100–149k −50%, 150–199k −75%, from 200k free. Orders from the same hub within 24 hours join the same trip, and any better tier is refunded to ShopeePay. If a shopper taps back at checkout while shipping is at least 15% of the order, an exit popup (max once per 24h, no timer) offers a shipping voucher that caps shipping at 15% of the order (min ₫5,000) or grouping with same-hub cart items. Tier % and the 15% cap are A/B parameters. Success = higher Cart -> Checkout -> Order rate for 18-24 without a rise in cancellations or returns.
+"Shipping Together" (v2, after mentor review on 10 Dec 2026) groups items that are already in the shopper's cart and ship from the same hub, so they are picked up in one trip and pay one shipping fee. The cart shows the group with a progress bar to 200,000 VND. Fee for a trip of 2+ items: under 100k −35%, 100–149k −50%, 150–199k −75%, from 200k free. Orders from the same hub within 24 hours join the same trip, and any better tier is refunded to ShopeePay. If a shopper taps back at checkout while shipping is at least 15% of the order, an exit popup (max once per 24h, no timer) offers a shipping voucher that caps shipping at 15% of the order (min ₫5,000) or grouping with same-hub cart items. Tier % and the 15% cap are A/B parameters. Discovery layer (12 Dec 2026, mentor feedback): suggestions on the product page and in search come from the shopper's search and view history across categories (Shopee already personalises this); Shipping Together only ranks same-hub items first and adds one teal label that names the cart item it would ship with and the trip fee ("Ships with A5 notebook · trip shipping ₫12,000"). No colour per hub: the shopper never needs to know the hub, only which cart item it ships with. Tapping the label opens a sheet with the cart items in that trip, the progress bar, and separate vs together shipping. Search has a "Ships with your cart" filter chip showing thumbnails of the cart items, ordered by the trip closest to its next tier. Success = higher Cart -> Checkout -> Order rate for 18-24 without a rise in cancellations or returns.
 
 ## Positioning
 
@@ -44,7 +44,7 @@ Case dataset (simulated) in the team repo `data/raw/Shopee_Case_Dataset.xlsx`; t
 
 ## Product Principles
 
-1. Real needs only: group only items already in the cart; never suggest new items to reach the threshold.
+1. Real needs only: suggestions come only from what the shopper already searches for and views; the label states facts (which cart item, trip fee) and never pushes to reach the threshold.
 2. Say the cost up front: progress to 200k, tier and fee visible in the cart before checkout.
 3. The shopper stays in control: cancellations and returns work exactly as Shopee's current policy.
 4. Logistics-aware: group by hub, keep the window to 24h (Shopee's pickup cycle), no long holding in a warehouse.
