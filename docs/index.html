@@ -648,6 +648,15 @@ body.paused #finger{animation-play-state:paused}
 .tdisc{position:absolute;top:0;right:0;background:#FFE97A;color:var(--orange-600);font-size:11px;font-weight:700;padding:2px 4px}
 .tloc{display:flex;align-items:center;gap:2px;padding:0 8px 8px;font-size:11px;color:var(--muted)}
 .tloc svg.i{width:12px;height:12px}
+#pushB{position:absolute;left:8px;right:8px;top:44px;z-index:60;display:flex;align-items:flex-start;background:rgba(248,248,248,.98);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translateY(-140%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#pushB.on{transform:none}
+#pushB .pb-main{flex:1;display:flex;gap:10px;padding:11px 4px 11px 12px;text-align:left}
+#pushB .pb-ic{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;background:var(--orange)}
+#pushB.zalo .pb-ic{background:#0068FF;font-size:10.5px}#pushB.sms .pb-ic{background:#34C759}#pushB.sms .pb-ic svg{width:20px;height:20px}
+#pushB .pb-tx{display:flex;flex-direction:column;gap:1px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+#pushB .pb-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}#pushB .pb-top b{font-weight:600;color:var(--muted)}
+#pushB .pb-x{flex:none;padding:10px 10px 0 2px;color:var(--muted)}#pushB .pb-x svg{width:14px;height:14px}
+.chan{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#555}
 .near-c{display:flex;flex-direction:column}.near-o{display:block;width:100%;text-align:left}
 .tlab{display:flex;align-items:flex-start;gap:3px;margin:6px 6px 0;padding:3px 5px;border-radius:2px;background:var(--teal-50);border:1px solid var(--teal-line);color:var(--teal-strong);font-size:10.5px;line-height:1.3;text-align:left}
 .tlab svg.i{flex:none;width:12px;height:12px;margin-top:1px}.tlab b{display:block;font-weight:700}.tlab{align-items:center;font-weight:600}.tlab span{flex:1}.tlab .tchev{width:10px!important;height:10px!important;margin:0!important}
@@ -755,6 +764,11 @@ const TIERS = [                 // Shipping Together: one fee for the whole trip
 ];
 const POP_RATIO = .15;          // exit popup shows when shipping is at least 15% of the order
 const POP_FLOOR = 5000;         // popup voucher: shipping capped at 15% of order, never below 5,000
+const REM_APP_H = 12;           // reminder 1: in-app push when 12h of the trip window are left
+const REM_LAST_H = 2;           // reminder 2: Zalo (ZNS, opt-in) or SMS fallback when 2h are left
+const QUIET = [22, 7];          // no reminders 22:00-07:00 (Decree 91/2020 ad window); moved back to 21:00
+const QUIET_SHIFT = 21;
+const RECENT_OPEN_H = 1;        // skip a reminder if the shopper used the app within the last hour
 const WIN_H = 24;               // orders from the same hub within 24h join one pickup trip
 const START = () => new Date(2026, 11, 8, 20, 30); // Tue 8 Dec 2026, 20:30 (peak shopping hour)
 
@@ -1086,6 +1100,12 @@ Object.assign(I, {
  refund:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/><path d="M12 8.5v7M14 10h-3a1.3 1.3 0 0 0 0 2.6h2a1.3 1.3 0 0 1 0 2.6h-3"/>'
 });
 Object.assign(T.en, {
+ remH:'Shipping Together · {hub}', rem1:'Your trip is at {v}. {gap} more for free shipping, 12 hours left.', rem2:'2 hours left to add to your trip. After that, your order ships at the current shipping fee.',
+ remApp:'Shopee', remZalo:'Zalo · Shopee Vietnam', remSms:'Messages · SHOPEE', remNow:'now', ffRem:'Next reminder', ffRemT:'Jumped to {t}',
+ chanH:'Outside the app, Linh agreed to get messages via', chanZ:'Zalo', chanS:'SMS', chanN:'None',
+ scTagK5:'Scenario 5', xs5H:'Reminders before the trip closes', xs5D:'Linh orders a ₫59,000 shampoo alone at 20:30. Her trip stays open 24 hours but is below ₫200,000.',
+ xs5R:'12 hours left: an in-app push. 2 hours left: a Zalo message if she opted in, else SMS if she opted in, else in-app only. Nothing is sent 22:00-07:00 (moved to 21:00), nothing if she used the app in the last hour, and nothing once the trip reaches ₫200,000.',
+ x5a:'20:30, Linh buys only the ₫59,000 shampoo.', x5b:'Order placed. Her trip is open until 20:30 tomorrow.', x5c:'Jump to the next reminder: 08:30, 12 hours left.', x5d:'An in-app push says how far the trip is from free shipping. No pressure, just the numbers.', x5e:'Jump again: 18:30, 2 hours left.', x5f:'The last reminder goes through Zalo, so she sees it even without opening Shopee.', x5g:'Tapping it opens the trip.',
  nearH:'Picked for you · ships with your cart', nearP:'Ships with your cart, so shipping costs less.',
  tlWith:'Ships with {x}', tlMore:'{x} + {n} more', tlFee:'trip shipping {fee}', tlFree:'free trip shipping', tlThis:'this item', tlIn:'Already in your cart',
  tsH:'One trip · {hub}', tsP:'Add this item and it ships in the same trip as these:', tsNew:'Adding', tsView:'Viewing', tsSep:'Bought separately', tsTog:'In one trip', tsSave:'You save {v} on shipping', tsAdd:'Add to cart', tsClose:'Not now', tsAdded:'Added. It ships with {x}.',
@@ -1106,6 +1126,12 @@ Object.assign(T.en, {
  m7:'Program page views', m8:'Helpful answers (CSAT)'
 });
 Object.assign(T.vi, {
+ remH:'Shipping Together · {hub}', rem1:'Chuyến của bạn đang {v}, còn {gap} nữa là freeship, còn 12 tiếng.', rem2:'Còn 2 tiếng để gom thêm vào chuyến, sau đó đơn sẽ được giao với phí ship hiện tại.',
+ remApp:'Shopee', remZalo:'Zalo · Shopee Việt Nam', remSms:'Tin nhắn · SHOPEE', remNow:'bây giờ', ffRem:'Tới lời nhắc kế tiếp', ffRemT:'Đã tua tới {t}',
+ chanH:'Ngoài app, Linh đã đồng ý nhận tin qua', chanZ:'Zalo', chanS:'SMS', chanN:'Không',
+ scTagK5:'Tình huống 5', xs5H:'Nhắc trước khi chuyến đóng', xs5D:'Linh đặt lẻ dầu gội ₫59.000 lúc 20:30. Chuyến mở 24 giờ nhưng chưa tới ₫200.000.',
+ xs5R:'Còn 12 tiếng: noti trong app. Còn 2 tiếng: tin Zalo nếu Linh đã đồng ý, không thì SMS nếu đã đồng ý, không nữa thì chỉ trong app. Không gửi từ 22h đến 7h (dời về 21h), không gửi nếu Linh vừa mở app trong 1 giờ, và không gửi khi chuyến đã đủ ₫200.000.',
+ x5a:'20:30, Linh chỉ mua dầu gội ₫59.000.', x5b:'Đặt hàng xong. Chuyến mở đến 20:30 ngày mai.', x5c:'Tua tới lời nhắc kế tiếp: 08:30, còn 12 tiếng.', x5d:'Noti trong app cho biết chuyến còn cách freeship bao nhiêu. Chỉ nêu con số, không ép.', x5e:'Tua tiếp: 18:30, còn 2 tiếng.', x5f:'Lời nhắc cuối gửi qua Zalo để Linh thấy kể cả khi không mở Shopee.', x5g:'Bấm vào là mở chi tiết chuyến.',
  nearH:'Gợi ý cho bạn · đi chung chuyến với giỏ', nearP:'Giao chung với giỏ của bạn, phí ship rẻ hơn.',
  tlWith:'Đi chung với {x}', tlMore:'{x} + {n} món', tlFee:'ship cả chuyến {fee}', tlFree:'freeship cả chuyến', tlThis:'món đang xem', tlIn:'Đã có trong giỏ',
  tsH:'Một chuyến · {hub}', tsP:'Thêm món này thì nó đi chung chuyến với các món sau:', tsNew:'Thêm mới', tsView:'Đang xem', tsSep:'Mua riêng', tsTog:'Đi chung một chuyến', tsSave:'Tiết kiệm {v} phí ship', tsAdd:'Thêm vào giỏ', tsClose:'Để sau', tsAdded:'Đã thêm. Món này đi chung với {x}.',
@@ -1207,7 +1233,7 @@ function freshState(lang=DEFAULT_LANG, annotate=false){
   return {lang, annotate, now:START(), stack:[{v:'home'}],
     cart:[{pid:'p2', qty:1, on:false, ago:'ago2'}, {pid:'p3', qty:1, on:false, ago:'ago5'}, {pid:'p4', qty:1, on:false, ago:'ago5'}],
     co:null, orders:[], notifs:[], trips:{}, oldTrips:[], events:[], slide:0, saved:0, lastSave:0, csat:{}, spay:300000, sheet:null, popAt:null, seq:0,
-    flags:{prog:false, trip:false, added:false, cart:false, bingo:false, placed1:false, buyAlone:false, popped:false}, m:{prog:0, cs:0, view:0, tick:0, free:0, fromGroup:0, popShow:0, popOk:0}};
+    chan:'zalo', flags:{prog:false, trip:false, added:false, cart:false, bingo:false, placed1:false, buyAlone:false, popped:false}, m:{prog:0, cs:0, view:0, tick:0, free:0, fromGroup:0, popShow:0, popOk:0}};
 }
 state = freshState();
 function log(name, props={}){ state.events.unshift({at:new Date(state.now), name, props}); if(state.events.length>40) state.events.pop(); }
@@ -1484,6 +1510,7 @@ function nfCard(n){
   if(n.k==='gom'){ h = t('nfGomH'); p = t('nfGomP',{n:n.n, hub:hubName(n.hub), v:vnd(n.v)}); }
   else if(n.k==='join'){ h = t('nfJoinH'); p = n.v ? t('nfJoinP',{hub:hubName(n.hub), v:vnd(n.v)}) : n.cod ? t(n.codFee?'nfJoinCod':'nfJoinCod0',{hub:hubName(n.hub), fee:vnd(n.codFee)}) : t('nfJoinP0',{hub:hubName(n.hub)}); }
   else if(n.k==='close'){ h = t('nfCloseH'); p = t('nfCloseP',{n:n.n, hub:hubName(n.hub), d:`${pad(n.d.getDate())}/${pad(n.d.getMonth()+1)}`}); }
+  else if(n.k==='rem'){ h = t('remH',{hub:hubName(n.hub)}); p = remText(n); }
   else if(n.k==='plain'){ h = t('nfPlainH'); p = n.cod ? t('nfPlainCod',{v:vnd(n.tot), fee:vnd(n.fee)}) : n.vch ? t('nfPlainV',{fee:vnd(n.fee)}) : t('nfPlainP',{fee:vnd(n.fee)}); }
   else { h = t('nfDoneH'); p = t('nfDoneP',{id:n.id}); }
   const act = n.trip ? `data-act="openTrip" data-id="${n.trip}"` : (n.k==='plain' ? 'data-act="toOrders"' : 'data-act="outScope"');
@@ -1642,17 +1669,63 @@ const A = {
   toNotif: () => { state.flags.notif = true; log('notif_view', {unread:state.notifs.filter(n=>!n.read).length}); if(top_().v==='notif') return; resetTo('home'); go('notif'); },
   lang: d => { const i = RECENT[state.lang].indexOf(state.sq); state.lang = d.l; if(i>=0) state.sq = RECENT[state.lang][i]; render(); renderSheet(); },
   annot: () => { state.annotate = !state.annotate; render(); },
-  morning: () => { const d = new Date(state.now); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); if(d > state.now) state.now = d; state.cart.forEach(c=>c.on=false); log('time_jump', {to:'09:00'}); resetTo('home'); toast(t('ffMorning')); },
-  reset: () => { const l = state.lang, a = state.annotate; state = freshState(l, a); closeSheet(true); render(); }
+  morning: () => { const d = new Date(state.now); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); const pn = advanceTo(d); state.cart.forEach(c=>c.on=false); log('time_jump', {to:'09:00'}); resetTo('home'); toast(t('ffMorning')); if(pn) showPush(pn); },
+  ffRem: () => { const r = pendingRems()[0]; if(!r) return; const pn = advanceTo(r.at); log('time_jump', {to:ftm(r.at)}); resetTo('home'); if(pn) showPush(pn); else toast(t('ffRemT',{t:fdt(r.at)})); },
+  pushOpen: d => { hidePush(); A.openTrip(d); },
+  pushClose: () => hidePush(),
+  chan: d => { state.chan = d.c; log('reminder_channel_optin', {c:d.c}); renderPanels(); },
+  reset: () => { const l = state.lang, a = state.annotate; state = freshState(l, a); hidePush(); closeSheet(true); render(); }
 };
 function startCheckout(items, from){ state.co = {items, from, voucher:null, pm:'spay'}; const s = shipFor(items); log('checkout_view', {from, ship:s.ship, ratio:+(s.ship/s.merch).toFixed(2), gom:s.parts.some(p=>p.gom)}); go('checkout'); }
+/* ============ trip reminders ============ */
+function remAt(tr, hLeft){
+  let d = addH(tr.until, -hLeft); const h = d.getHours();
+  if(h >= QUIET[0] || h < QUIET[1]){ d = new Date(d); if(h < QUIET[1]) d.setDate(d.getDate()-1); d.setHours(QUIET_SHIFT,0,0,0); }
+  return d;
+}
+function pendingRems(){
+  const L = [];
+  Object.values(state.trips).forEach(tr => {
+    if(state.now >= tr.until) return; tr.rem = tr.rem || {};
+    [[1, REM_APP_H], [2, REM_LAST_H]].forEach(([k, h]) => { if(tr.rem[k]) return; const at = remAt(tr, h);
+      if(at > tr.opened) L.push({tr, k, at}); else tr.rem[k] = 'skip'; });
+  });
+  return L.sort((a,b)=>a.at-b.at);
+}
+function advanceTo(to){
+  const lastActive = new Date(state.now); let shown = null;
+  for(const r of pendingRems()){
+    if(r.at > to) continue;
+    const v = tripValue(r.tr);
+    if(v >= FREE){ r.tr.rem[r.k] = 'skip'; log('trip_reminder_skip', {k:r.k, why:'free'}); continue; }
+    if(r.at - lastActive < RECENT_OPEN_H*36e5){ r.tr.rem[r.k] = 'skip'; log('trip_reminder_skip', {k:r.k, why:'recent_open'}); continue; }
+    const ch = r.k===1 ? 'app' : state.chan==='zalo' ? 'zalo' : state.chan==='sms' ? 'sms' : 'app';
+    r.tr.rem[r.k] = ch;
+    const n = {k:'rem', rk:r.k, ch, at:new Date(r.at), trip:r.tr.id, hub:r.tr.hub, v, gap:FREE-v, pid:tripOrders(r.tr)[0].items[0].pid, read:false};
+    if(ch==='app') state.notifs.unshift(n);
+    log('trip_reminder_send', {k:r.k, channel:ch, value:v}); shown = n;
+  }
+  if(to > state.now) state.now = to;
+  return shown;
+}
+function remText(n){ return n.rk===1 ? t('rem1',{v:vnd(n.v), gap:vnd(n.gap)}) : t('rem2'); }
+function showPush(n){
+  let el = document.getElementById('pushB');
+  if(!el){ el = document.createElement('div'); el.id = 'pushB'; document.getElementById('screen').appendChild(el); }
+  const src = n.ch==='zalo' ? ['zalo', t('remZalo'), 'Zalo'] : n.ch==='sms' ? ['sms', t('remSms'), ic('chat')] : ['app', t('remApp'), 'S'];
+  el.className = 'on '+src[0];
+  el.innerHTML = `<button class="pb-main" data-act="pushOpen" data-id="${n.trip}"><span class="pb-ic">${src[2]}</span><span class="pb-tx"><span class="pb-top"><b>${src[1]}</b><small>${ftm(n.at)}</small></span><b>${t('remH',{hub:hubName(n.hub)})}</b><span>${remText(n)}</span></span></button><button class="pb-x" data-act="pushClose" aria-label="Close">${ic('x')}</button>`;
+  clearTimeout(showPush.t); showPush.t = setTimeout(()=>el.classList.remove('on'), 9000);
+}
+function hidePush(){ const el = document.getElementById('pushB'); if(el) el.classList.remove('on'); }
+
 function placeOrder(){
   const co = state.co; const s = shipFor(co.items, co.voucher);
   const byHub = {}; s.L.forEach(l => { const h = SHOPS[l.p.shop].hub; (byHub[h] = byHub[h] || []).push(l); });
   let vLeft = s.vDisc;
   for(const part of s.parts){
     const h = part.hub; let tr = openTrip(h);
-    if(!tr){ if(state.trips[h]) state.oldTrips.push(state.trips[h]); tr = state.trips[h] = {id:'T'+(++state.seq), hub:h, until:addH(state.now, WIN_H), paid:0}; }
+    if(!tr){ if(state.trips[h]) state.oldTrips.push(state.trips[h]); tr = state.trips[h] = {id:'T'+(++state.seq), hub:h, until:addH(state.now, WIN_H), opened:new Date(state.now), paid:0, rem:{}}; }
     const v = Math.min(vLeft, part.pay); vLeft -= v; const pay = part.pay - v;
     if(part.back){ let r = part.back, toW = 0; for(const o of tripOrders(tr)){ const x = Math.min(o.ship, r); o.ship -= x; r -= x; if(o.pm!=='cod') toW += x; } state.spay += toW; part.toW = toW; if(toW) toast(t('toastRefund',{v:vnd(toW)})); log('trip_refund', {v:part.back, wallet:toW}); }
     const byShop = {}; byHub[h].forEach(l => (byShop[l.p.shop] = byShop[l.p.shop] || []).push(l));
@@ -1709,8 +1782,9 @@ function renderPanels(){
   document.getElementById('hood').innerHTML = `
    <h1 style="font-size:16px">${t('hoodH')}</h1>
    ${cmpBlock()}
-   <div class="cmp try-box"><h3>${t('tryH')}</h3><p class="sc-run">${t('scRun')}</p><div class="sc-grid">${[1,2,3,4].map(k=>{ const op = state.scOpen===k; return `<div class="sc-card ${demo.on&&demo.sc===k?'on':''} ${op?'open':''}"><button class="sc-main" data-act="demoSc" data-k="${k}"><span class="sc-n">${k}</span><b>${t('xs'+k+'H')}</b><span class="sc-play">${ic('play')}</span></button><button class="sc-more" data-act="scInfo" data-k="${k}" aria-expanded="${!!op}">${t(op?'scLess':'scMore')} ${ic('chev')}</button></div>`; }).join('')}</div>${state.scOpen?`<div class="sc-tx"><b><span class="sc-n">${state.scOpen}</span>${t('xs'+state.scOpen+'H')}</b><span>${t('xs'+state.scOpen+'D')}</span><em>→ ${t('xs'+state.scOpen+'R')}</em></div>`:''}<p class="sc-note">${t('scNote')}</p>
-   <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s btn-play" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
+   <div class="cmp try-box"><h3>${t('tryH')}</h3><p class="sc-run">${t('scRun')}</p><div class="sc-grid">${[1,2,3,4,5].map(k=>{ const op = state.scOpen===k; return `<div class="sc-card ${demo.on&&demo.sc===k?'on':''} ${op?'open':''}"><button class="sc-main" data-act="demoSc" data-k="${k}"><span class="sc-n">${k}</span><b>${t('xs'+k+'H')}</b><span class="sc-play">${ic('play')}</span></button><button class="sc-more" data-act="scInfo" data-k="${k}" aria-expanded="${!!op}">${t(op?'scLess':'scMore')} ${ic('chev')}</button></div>`; }).join('')}</div>${state.scOpen?`<div class="sc-tx"><b><span class="sc-n">${state.scOpen}</span>${t('xs'+state.scOpen+'H')}</b><span>${t('xs'+state.scOpen+'D')}</span><em>→ ${t('xs'+state.scOpen+'R')}</em></div>`:''}<p class="sc-note">${t('scNote')}</p>
+   <div class="row-ctl" style="margin-top:12px"><button class="btn-s" data-act="morning" ${state.orders.length?'':'disabled'}>${ic('sun')}${t('ffBtn')}</button><button class="btn-s" data-act="ffRem" ${pendingRems().length?'':'disabled'}>${ic('bell')}${t('ffRem')}</button><button class="btn-s btn-play" data-act="resetAll">${ic('reset')}${t('reset')}</button></div></div>
+   <div class="chan"><span>${t('chanH')}</span><span class="seg">${[['zalo','chanZ'],['sms','chanS'],['none','chanN']].map(([c,k])=>`<button data-act="chan" data-c="${c}" aria-pressed="${state.chan===c}">${t(k)}</button>`).join('')}</span></div>
    <div class="rule" style="margin-top:14px"><b>${t('ruleH')}</b><p style="margin-top:4px">${t('rule1')}</p>${t('rule2')}<p style="margin-top:6px">${t('rule3')}</p></div>`;
 }
 const COACH = [['tile-p1'],['add'],['openCartBtn'],['cb-p2'],['toCheckout'],['notif']];
@@ -1790,7 +1864,12 @@ const SCN = {
       {c:'x4c', tap:'#hood [data-act="morning"]'},
       {c:'x4d', tap:'#app [data-coach="tile-p3"]'}, {tap:'#app [data-coach="buy"]'}, {tap:'#sheet [data-act="confirmAdd"]'}, {tap:'#app .pm-row[data-m="bank"]'},
       {c:'x4e', p:'#app .shipbox'}, {tap:'#app [data-act="place"]'}, {tap:'#app .ok-hero [data-act="goHome"]'},
-      {c:'x4f', p:'#app .wallet'}, {c:'x4g', tap:'#app .nf-tab'}, {p:'#app .nf-card.join'} ]
+      {c:'x4f', p:'#app .wallet'}, {c:'x4g', tap:'#app .nf-tab'}, {p:'#app .nf-card.join'} ],
+ 5: [ {c:'x5a', tap:'#app [data-coach="tile-p1"]'}, {tap:'#app [data-coach="buy"]'}, {tap:'#sheet [data-act="confirmAdd"]'},
+      {c:'x5b', tap:'#app [data-act="place"]'}, {tap:'#app .ok-hero [data-act="goHome"]'},
+      {c:'x5c', tap:'#hood [data-act="ffRem"]'}, {c:'x5d', p:'#pushB .pb-tx'}, {tap:'#pushB [data-act="pushClose"]'},
+      {c:'x5e', tap:'#hood [data-act="ffRem"]'}, {c:'x5f', p:'#pushB .pb-tx'},
+      {c:'x5g', tap:'#pushB .pb-main'}, {p:'#app .tl'} ]
 };
 const demo = {on:false};
 const fingerEl = Object.assign(document.createElement('div'), {id:'finger'}); document.body.appendChild(fingerEl);
