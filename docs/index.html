@@ -1100,7 +1100,7 @@ Object.assign(I, {
  refund:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/><path d="M12 8.5v7M14 10h-3a1.3 1.3 0 0 0 0 2.6h2a1.3 1.3 0 0 1 0 2.6h-3"/>'
 });
 Object.assign(T.en, {
- remH:'Shipping Together · {hub}', rem1:'Your trip is at {v}. {gap} more for free shipping, 12 hours left.', rem2:'2 hours left to add to your trip. After that, your order ships at the current shipping fee.',
+ remH:'Shipping Together · {hub}', rem1:'Need anything else? {h} hours left to add to your {x} trip. {offer}', rem2:'Need anything else? {h} hours left to add to your {x} trip. {offer}', remOffTier:'Add {gap} more from the same hub for {p}% off shipping.', remOffFree:'Add {gap} more from the same hub for free shipping.',
  remApp:'Shopee', remZalo:'Zalo · Shopee Vietnam', remSms:'Messages · SHOPEE', remNow:'now', ffRem:'Next reminder', ffRemT:'Jumped to {t}',
  chanH:'Outside the app, Linh agreed to get messages via', chanZ:'Zalo', chanS:'SMS', chanN:'None',
  scTagK5:'Scenario 5', xs5H:'Reminders before the trip closes', xs5D:'Linh orders a ₫59,000 shampoo alone at 20:30. Her trip stays open 24 hours but is below ₫200,000.',
@@ -1126,7 +1126,7 @@ Object.assign(T.en, {
  m7:'Program page views', m8:'Helpful answers (CSAT)'
 });
 Object.assign(T.vi, {
- remH:'Shipping Together · {hub}', rem1:'Chuyến của bạn đang {v}, còn {gap} nữa là freeship, còn 12 tiếng.', rem2:'Còn 2 tiếng để gom thêm vào chuyến, sau đó đơn sẽ được giao với phí ship hiện tại.',
+ remH:'Shipping Together · {hub}', rem1:'Bạn còn cần mua gì nữa không? Còn {h} tiếng để gom vào chuyến đơn {x}. {offer}', rem2:'Bạn còn cần mua gì nữa không? Còn {h} tiếng để gom vào chuyến đơn {x}. {offer}', remOffTier:'Thêm {gap} cùng kho là được giảm {p}% phí ship.', remOffFree:'Thêm {gap} cùng kho là được freeship.',
  remApp:'Shopee', remZalo:'Zalo · Shopee Việt Nam', remSms:'Tin nhắn · SHOPEE', remNow:'bây giờ', ffRem:'Tới lời nhắc kế tiếp', ffRemT:'Đã tua tới {t}',
  chanH:'Ngoài app, Linh đã đồng ý nhận tin qua', chanZ:'Zalo', chanS:'SMS', chanN:'Không',
  scTagK5:'Tình huống 5', xs5H:'Nhắc trước khi chuyến đóng', xs5D:'Linh đặt lẻ dầu gội ₫59.000 lúc 20:30. Chuyến mở 24 giờ nhưng chưa tới ₫200.000.',
@@ -1701,14 +1701,19 @@ function advanceTo(to){
     if(r.at - lastActive < RECENT_OPEN_H*36e5){ r.tr.rem[r.k] = 'skip'; log('trip_reminder_skip', {k:r.k, why:'recent_open'}); continue; }
     const ch = r.k===1 ? 'app' : state.chan==='zalo' ? 'zalo' : state.chan==='sms' ? 'sms' : 'app';
     r.tr.rem[r.k] = ch;
-    const n = {k:'rem', rk:r.k, ch, at:new Date(r.at), trip:r.tr.id, hub:r.tr.hub, v, gap:FREE-v, pid:tripOrders(r.tr)[0].items[0].pid, read:false};
+    const n = {k:'rem', rk:r.k, ch, left:Math.round((r.tr.until - r.at)/36e5), at:new Date(r.at), trip:r.tr.id, hub:r.tr.hub, v, gap:FREE-v, pid:tripOrders(r.tr)[0].items[0].pid, read:false};
     if(ch==='app') state.notifs.unshift(n);
     log('trip_reminder_send', {k:r.k, channel:ch, value:v}); shown = n;
   }
   if(to > state.now) state.now = to;
   return shown;
 }
-function remText(n){ return n.rk===1 ? t('rem1',{v:vnd(n.v), gap:vnd(n.gap)}) : t('rem2'); }
+function remText(n){
+  const nx = nextTier(n.v) || TIERS[TIERS.length-1]; const gap = vnd(nx.min - n.v);
+  const offer = nx.off===1 ? t('remOffFree',{gap}) : t('remOffTier',{gap, p:Math.round(nx.off*100)});
+  let x = shortN(n.pid); if(state.lang==='vi') x = x.charAt(0).toLowerCase() + x.slice(1);
+  return t(n.rk===1 ? 'rem1' : 'rem2', {h: n.left || (n.rk===1 ? REM_APP_H : REM_LAST_H), x, offer});
+}
 function showPush(n){
   let el = document.getElementById('pushB');
   if(!el){ el = document.createElement('div'); el.id = 'pushB'; document.getElementById('screen').appendChild(el); }
