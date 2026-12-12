@@ -650,7 +650,7 @@ body.paused #finger{animation-play-state:paused}
 .tloc svg.i{width:12px;height:12px}
 .near-c{display:flex;flex-direction:column}.near-o{display:block;width:100%;text-align:left}
 .tlab{display:flex;align-items:flex-start;gap:3px;margin:6px 6px 0;padding:3px 5px;border-radius:2px;background:var(--teal-50);border:1px solid var(--teal-line);color:var(--teal-strong);font-size:10.5px;line-height:1.3;text-align:left}
-.tlab svg.i{flex:none;width:12px;height:12px;margin-top:1px}.tlab b{display:block;font-weight:700}
+.tlab svg.i{flex:none;width:12px;height:12px;margin-top:1px}.tlab b{display:block;font-weight:700}.tlab{align-items:center;font-weight:600}.tlab span{flex:1}.tlab .tchev{width:10px!important;height:10px!important;margin:0!important}
 .trip-sh .gom-msg{display:none}.near-c{width:128px}
 .tlab.in{background:#F5F5F5;border-color:#E5E5E5;color:var(--muted)}
 .tile-o{display:block;width:100%;text-align:left}.tl-w{padding:0 2px 8px}.tl-w .tlab{margin:0 6px}
@@ -1050,7 +1050,7 @@ Object.assign(I, {
  refund:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8"/><path d="M12 8.5v7M14 10h-3a1.3 1.3 0 0 0 0 2.6h2a1.3 1.3 0 0 1 0 2.6h-3"/>'
 });
 Object.assign(T.en, {
- nearH:'Picked for you · ships with your cart', nearP:'Based on what you often search for and view, across categories. Items from {hub} show which cart item they ship with and the trip fee.',
+ nearH:'Picked for you · ships with your cart', nearP:'Based on what you often search for and view, across categories. Items from {hub} show which cart item they ship with. Tap the label to see the trip fee.',
  tlWith:'Ships with {x}', tlMore:'{x} + {n} more', tlFee:'trip shipping {fee}', tlFree:'free trip shipping', tlThis:'this item', tlIn:'Already in your cart',
  tsH:'One trip · {hub}', tsP:'Add this item and it ships in the same trip as these:', tsNew:'Adding', tsView:'Viewing', tsSep:'Bought separately', tsTog:'In one trip', tsSave:'You save {v} on shipping', tsAdd:'Add to cart', tsClose:'Not now', tsAdded:'Added. It ships with {x}.',
  srQ:'pen', srRecent:'Your recent searches', srRel:'Relevant', srFree:'Free Ship', srMatch:'Ships with your cart', srMatchP:'Only items that ship in the same trip as your cart.', srNone:'No item here ships with your cart.', srN:'{n} results',
@@ -1070,7 +1070,7 @@ Object.assign(T.en, {
  m7:'Program page views', m8:'Helpful answers (CSAT)'
 });
 Object.assign(T.vi, {
- nearH:'Gợi ý cho bạn · đi chung chuyến với giỏ', nearP:'Dựa trên món bạn hay tìm và xem, không chỉ một ngành hàng. Món từ {hub} có nhãn ghi rõ đi chung với món nào trong giỏ và phí ship cả chuyến.',
+ nearH:'Gợi ý cho bạn · đi chung chuyến với giỏ', nearP:'Dựa trên món bạn hay tìm và xem, không chỉ một ngành hàng. Món từ {hub} có nhãn ghi rõ đi chung với món nào trong giỏ, bấm vào nhãn để xem phí ship.',
  tlWith:'Đi chung với {x}', tlMore:'{x} + {n} món', tlFee:'ship cả chuyến {fee}', tlFree:'freeship cả chuyến', tlThis:'món đang xem', tlIn:'Đã có trong giỏ',
  tsH:'Một chuyến · {hub}', tsP:'Thêm món này thì nó đi chung chuyến với các món sau:', tsNew:'Thêm mới', tsView:'Đang xem', tsSep:'Mua riêng', tsTog:'Đi chung một chuyến', tsSave:'Tiết kiệm {v} phí ship', tsAdd:'Thêm vào giỏ', tsClose:'Để sau', tsAdded:'Đã thêm. Món này đi chung với {x}.',
  srQ:'bút', srRecent:'Bạn tìm gần đây', srRel:'Liên quan', srFree:'Freeship', srMatch:'Ghép với giỏ của bạn', srMatchP:'Chỉ hiện món đi chung chuyến với giỏ của bạn.', srNone:'Chưa có món nào đi chung chuyến với giỏ.', srN:'{n} kết quả',
@@ -1252,7 +1252,7 @@ function tripLabel(pid, viewPid){
   const pv = tripPreview(pid, viewPid); if(!pv) return '';
   if(pv.inCart) return `<span class="tlab in">${ic('check')}${t('tlIn')}</span>`;
   const who = pv.mates.length ? t('tlWith',{x:mateText(pv.mates)}) : t('tlWith',{x:t('tlThis')});
-  return `<button class="tlab" data-act="tripSheet" data-pid="${pid}" data-view="${viewPid||''}" data-coach="tlab-${pid}" data-new="${t('gomTag')}">${ic('trip')}<span>${esc(who)}<b>${pv.after ? t('tlFee',{fee:vnd(pv.after)}) : t('tlFree')}</b></span></button>`;
+  return `<button class="tlab" data-act="tripSheet" data-pid="${pid}" data-view="${viewPid||''}" data-coach="tlab-${pid}" data-new="${t('gomTag')}">${ic('trip')}<span>${esc(who)}</span>${ic('chev','tchev')}</button>`;
 }
 const recRank = k => PRODUCTS[k].rec || 99;
 function nearbyHtml(pid){
@@ -1262,7 +1262,7 @@ function nearbyHtml(pid){
   if(!list.length) return '';
   return `<div class="card near" data-new="${t('gomTag')}"><div class="near-h"><span class="tg">${ic('trip')}${t('nearH')}</span></div><p class="near-p">${t('nearP',{hub:hubName(hub)})}</p>
    <div class="near-row">${list.map(k => { const q = PRODUCTS[k]; const inCart = state.cart.some(c=>c.pid===k);
-     return `<div class="near-c"><button class="near-o" data-act="openPdp" data-pid="${k}"><div class="ti">${art(k)}${inCart?`<span class="near-in">${t('inCart')}</span>`:''}</div><div class="tn">${esc(q.name[state.lang])}</div>${priceH(q.price)}<small>${ic('loc')}${hubName(hub)}</small></button>${inCart?'':tripLabel(k, pid)}</div>`; }).join('')}</div></div>
+     return `<div class="near-c"><button class="near-o" data-act="openPdp" data-pid="${k}"><div class="ti">${art(k)}${inCart?`<span class="near-in">${t('inCart')}</span>`:''}</div><div class="tn">${esc(q.name[state.lang])}</div>${priceH(q.price)}</button>${inCart?'':tripLabel(k, pid)}</div>`; }).join('')}</div></div>
    <div class="gap"></div>`;
 }
 
