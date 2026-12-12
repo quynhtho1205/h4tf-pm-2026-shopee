@@ -765,7 +765,11 @@ const SHOPS = {
   s3:{name:'Papery Hà Nội', badge:'fav', hub:'hn'},
   s4:{name:'Green Leaf Home', badge:'fav', hub:'td'},
   s5:{name:'Hanoi Daily Goods', badge:'fav', hub:'hn'},
-  s6:{name:'Mực Tím Studio', badge:'fav', hub:'dn'}
+  s6:{name:'Mực Tím Studio', badge:'fav', hub:'dn'},
+  s7:{name:'Techie Corner', badge:'fav', hub:'td'},
+  s8:{name:'Ăn Vặt Sài Gòn', badge:'fav', hub:'td'},
+  s9:{name:'Basic Tee Studio', badge:'mall', hub:'td'},
+  s10:{name:'Nhà Xinh Đà Nẵng', badge:'fav', hub:'dn'}
 };
 const PRODUCTS = {
   p1:{cat:'care', shop:'s1', price:59000, orig:79000, sold:'12,4k', rating:'4.9', reviews:'3,2k',
@@ -824,7 +828,39 @@ const PRODUCTS = {
   p14:{shop:'s6', cat:'stat', price:45000, orig:59000, sold:'1,8k', rating:'4.8', reviews:'410', rec:6,
       svg:'<rect width="100" height="100" fill="#F1ECF5"/><ellipse cx="50" cy="86" rx="28" ry="3" fill="rgba(0,0,0,.08)"/><g transform="rotate(-35 50 50)"><rect x="44" y="10" width="12" height="52" rx="5" fill="#4B3A66"/><rect x="44" y="30" width="12" height="4" fill="#D4AF37"/><path d="M45 62h10l-5 22z" fill="#D4AF37"/><path d="M50 66v14" stroke="#4B3A66" stroke-width="1"/></g>',
       name:{en:'Calligraphy Fountain Pen, fine nib', vi:'Bút máy luyện chữ, ngòi nét thanh'}, short:{en:'Fountain pen', vi:'Bút máy'},
-      variant:{en:'Purple', vi:'Tím'}, desc:{en:'Fine nib for handwriting practice.', vi:'Ngòi nét thanh, hợp luyện chữ đẹp.'}}
+      variant:{en:'Purple', vi:'Tím'}, desc:{en:'Fine nib for handwriting practice.', vi:'Ngòi nét thanh, hợp luyện chữ đẹp.'}},
+  p15:{shop:'s7', cat:'tech', price:39000, orig:59000, sold:'18k+', rating:'4.8', reviews:'5,1k', rec:1.5,
+      svg:'<rect width="100" height="100" fill="#ECEFF3"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><path d="M30 30q-10 25 10 40t30 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 30q-10 25 10 40t30 10" stroke="#D5DBE3" stroke-width="1" fill="none"/><rect x="24" y="16" width="12" height="16" rx="2" fill="#fff" stroke="#C5CDD8"/><rect x="27" y="10" width="6" height="7" rx="1" fill="#9AA6B5"/><rect x="66" y="74" width="16" height="10" rx="2" fill="#fff" stroke="#C5CDD8"/><rect x="82" y="76.5" width="6" height="5" rx="1" fill="#9AA6B5"/><text x="58" y="40" font-size="6" fill="#55606E" font-family="Arial" font-weight="bold">USB-C</text>',
+      name:{en:'USB-C Charging Cable 1m, fast charge', vi:'Cáp sạc USB C 1m, sạc nhanh'}, short:{en:'Charging cable', vi:'Cáp sạc'},
+      variant:{en:'1m', vi:'1m'}, desc:{en:'Braided cable, 60W fast charge.', vi:'Dây bọc dù, sạc nhanh 60W.'}},
+  p16:{shop:'s7', cat:'tech', price:45000, orig:65000, sold:'11k', rating:'4.7', reviews:'3,3k', rec:4.5,
+      svg:'<rect width="100" height="100" fill="#F0F2F5"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><rect x="32" y="12" width="36" height="74" rx="8" fill="#DDE6EF" opacity=".6" stroke="#B9C6D4" stroke-width="1.5"/><rect x="37" y="17" width="14" height="14" rx="4" fill="none" stroke="#9AA9BA" stroke-width="1.5"/><circle cx="44" cy="24" r="3" fill="#9AA9BA"/>',
+      name:{en:'Clear Phone Case, shockproof corners', vi:'Ốp lưng điện thoại trong suốt, chống sốc'}, short:{en:'Phone case', vi:'Ốp lưng'},
+      variant:{en:'Clear', vi:'Trong suốt'}, desc:{en:'Anti-yellowing, raised camera edge.', vi:'Chống ố vàng, viền cao bảo vệ camera.'}},
+  p17:{shop:'s8', cat:'food', price:55000, orig:69000, sold:'25k+', rating:'4.9', reviews:'8,7k', rec:3.5,
+      svg:'<rect width="100" height="100" fill="#FFF3E2"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><rect x="20" y="30" width="60" height="50" rx="4" fill="#F28C28"/><rect x="20" y="30" width="60" height="12" rx="4" fill="#D9731A"/><circle cx="50" cy="60" r="12" fill="#FFE3B8"/><path d="M42 58q4-4 8 0t8 0M42 63q4-4 8 0t8 0" stroke="#E0A800" stroke-width="2" fill="none"/><text x="50" y="39" font-size="6" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="bold">x5</text>',
+      name:{en:'Spicy Mixed Noodles, pack of 5', vi:'Mì trộn cay, lốc 5 gói'}, short:{en:'Mixed noodles', vi:'Mì trộn'},
+      variant:{en:'Spicy', vi:'Vị cay'}, desc:{en:'Quick dinner for late study nights.', vi:'Bữa tối nhanh cho những đêm ôn bài.'}},
+  p18:{shop:'s9', cat:'fashion', price:119000, orig:159000, sold:'9,4k', rating:'4.8', reviews:'2,6k', rec:2.5,
+      svg:'<rect width="100" height="100" fill="#EDEDEA"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><path d="M36 18l-18 10 6 14 8-4v44h36V38l8 4 6-14-18-10q-6 7-14 7t-14-7z" fill="#fff" stroke="#D6D6D0"/><path d="M42 18q8 8 16 0" stroke="#D6D6D0" fill="none"/>',
+      name:{en:'Basic Cotton T-shirt, oversized fit', vi:'Áo thun basic cotton, form rộng'}, short:{en:'T-shirt', vi:'Áo thun'},
+      variant:{en:'White, M', vi:'Trắng, M'}, desc:{en:'100% cotton, does not shrink after washing.', vi:'100% cotton, giặt không co rút.'}},
+  p19:{shop:'s5', cat:'home', price:129000, orig:169000, sold:'3,9k', rating:'4.8', reviews:'1,1k', rec:1.5,
+      svg:'<rect width="100" height="100" fill="#F4F1E8"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><rect x="38" y="80" width="24" height="7" rx="2" fill="#4A4A4A"/><path d="M50 80V50l18-20" stroke="#4A4A4A" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 22l20 14-6 6-20-12z" fill="#4A4A4A"/><path d="M60 36l14 8-30 30z" fill="#FFE9A8" opacity=".6"/>',
+      name:{en:'Clip-on LED Desk Lamp, 3 light modes', vi:'Đèn bàn LED kẹp, 3 chế độ sáng'}, short:{en:'Desk lamp', vi:'Đèn bàn'},
+      variant:{en:'Black', vi:'Đen'}, desc:{en:'Clips onto a bed frame or desk. USB rechargeable.', vi:'Kẹp được thành giường hoặc bàn. Sạc USB.'}},
+  p20:{shop:'s5', cat:'tech', price:89000, orig:119000, sold:'7,2k', rating:'4.7', reviews:'2,0k', rec:2.5,
+      svg:'<rect width="100" height="100" fill="#EEF0F4"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><path d="M34 30q0-12 16-12t16 12" stroke="#333" stroke-width="3" fill="none"/><circle cx="34" cy="34" r="7" fill="#333"/><circle cx="66" cy="34" r="7" fill="#333"/><path d="M34 41q2 20 16 28t16-28" stroke="#333" stroke-width="2" fill="none"/><path d="M50 69v14" stroke="#333" stroke-width="2"/><rect x="47" y="82" width="6" height="6" rx="1" fill="#777"/>',
+      name:{en:'Wired Earphones with Mic, 3.5mm', vi:'Tai nghe có dây kèm mic, jack 3.5mm'}, short:{en:'Earphones', vi:'Tai nghe'},
+      variant:{en:'Black', vi:'Đen'}, desc:{en:'Clear calls for online classes.', vi:'Mic rõ khi học online.'}},
+  p21:{shop:'s5', cat:'food', price:49000, orig:59000, sold:'14k', rating:'4.9', reviews:'4,2k', rec:3.5,
+      svg:'<rect width="100" height="100" fill="#E8F0E6"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><rect x="22" y="26" width="56" height="56" rx="4" fill="#2E5E3A"/><rect x="28" y="44" width="44" height="20" rx="2" fill="#fff"/><text x="50" y="57" font-size="6.5" text-anchor="middle" fill="#2E5E3A" font-family="Arial" font-weight="bold">RONG BIỂN</text><text x="50" y="37" font-size="6" text-anchor="middle" fill="#fff" font-family="Arial">x10</text>',
+      name:{en:'Roasted Seaweed Snack, box of 10', vi:'Snack rong biển, hộp 10 gói'}, short:{en:'Seaweed snack', vi:'Snack rong biển'},
+      variant:{en:'Original', vi:'Vị truyền thống'}, desc:{en:'Light snack between classes.', vi:'Ăn vặt nhẹ giữa giờ học.'}},
+  p22:{shop:'s10', cat:'fashion', price:59000, orig:79000, sold:'6,1k', rating:'4.8', reviews:'1,7k', rec:2,
+      svg:'<rect width="100" height="100" fill="#F3ECEF"/><ellipse cx="50" cy="88" rx="26" ry="3" fill="rgba(0,0,0,.08)"/><ellipse cx="38" cy="55" rx="12" ry="28" fill="#E7B8C6"/><ellipse cx="64" cy="55" rx="12" ry="28" fill="#E7B8C6"/><path d="M28 45q10-8 20 0v8H28zM54 45q10-8 20 0v8H54z" fill="#C98AA0"/>',
+      name:{en:'Soft Indoor Slippers', vi:'Dép đi trong nhà đế mềm'}, short:{en:'Slippers', vi:'Dép'},
+      variant:{en:'Pink, 38', vi:'Hồng, 38'}, desc:{en:'Non-slip sole, quiet on tiles.', vi:'Đế chống trơn, đi không gây tiếng ồn.'}}
 };
 
 /* ============ i18n ============ */
@@ -1268,13 +1304,17 @@ function nearbyHtml(pid){
 
 /* ============ search ============ */
 const SEARCH_KW = {
+  'cáp sạc':['p15','p16','p20'], 'charging cable':['p15','p16','p20'],
+  'áo thun':['p18','p12','p22'], 't-shirt':['p18','p12','p22'],
+  'đèn bàn':['p19','p11'], 'desk lamp':['p19','p11'],
+  'snack':['p21','p17'], 'dép':['p22'], 'slippers':['p22'],
   'bút':['p9','p10','p13','p14'], 'pen':['p9','p10','p13','p14'],
   'sổ':['p4','p9','p10'], 'notebook':['p4','p9','p10'],
   'bình nước':['p11'], 'water bottle':['p11'],
   'túi tote':['p12'], 'tote bag':['p12'],
   'dầu gội':['p1','p5'], 'shampoo':['p1','p5']
 };
-const RECENT = {vi:['bút','sổ','bình nước','túi tote'], en:['pen','notebook','water bottle','tote bag']};
+const RECENT = {vi:['bút','cáp sạc','áo thun','đèn bàn','snack','sổ'], en:['pen','charging cable','t-shirt','desk lamp','snack','notebook']};
 function hubGap(h){ /* how far a cart hub is from its next shipping tier: smaller = label it first */
   const v = state.cart.filter(c=>hubOf(c.pid)===h).reduce((a,c)=>a+PRODUCTS[c.pid].price*c.qty,0) + (openTrip(h) ? tripValue(openTrip(h)) : 0);
   const nx = nextTier(v); return nx ? nx.min - v : Infinity;
